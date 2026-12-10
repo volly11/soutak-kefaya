@@ -55,7 +55,9 @@ class PhonemeNormalizerTest {
     @Test
     fun slowSoloNumbers() {
         // rec9 'سِتتَت' (ستة, twice) — clean slow form, not the rapid-fire smear.
-        assertEquals("ستت", PhonemeNormalizer.normalize("سِتتَت"))
+        // Collapse rule: "ستتت" -> "ست". The registry form "ستت" collapses
+        // to "ست" too, so the matcher still pairs them (see RegistryMatcherTest).
+        assertEquals("ست", PhonemeNormalizer.normalize("سِتتَت"))
         // rec8 'سِككِۦۦن' (ستين -> سكّين)
         assertEquals("سكين", PhonemeNormalizer.normalize("سِككِۦۦن"))
     }
