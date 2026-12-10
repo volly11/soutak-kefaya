@@ -1,0 +1,26 @@
+# Android / Gradle
+*.iml
+.gradle/
+local.properties
+/build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# Signing — NEVER commit the keystore or passwords
+*.keystore
+*.jks
+keystore-password.txt
+*.p12
+
+# Model files over the GitHub 100 MB limit are NOT committed (stage 5 adds them
+# via CI download or vendoring under the limit)
+*.onnx
+*.ort
+
+# OS / editor
+.DS_Store
+.idea/
+*.swp

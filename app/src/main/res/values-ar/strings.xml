@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- نصوص عربية — نفس المعنى والترتيب والمكان زي Voice Access (PLAN §8.3). -->
+<resources>
+    <string name="app_name">صوتك كفايه</string>
+    <string name="accessibility_service_description">تحكم صوتي عربي كامل في الهاتف — أوفلاين بالكامل.</string>
+    <string name="open_accessibility_settings">افتح إعدادات الوصول</string>
+    <string name="skeleton_note">هيكل أولي — المحرك والخدمة والواجهة الكاملة في المراحل الجاية.</string>
+
+    <!-- الأوامر والشاشات الأساسية (PLAN §8.3) -->
+    <string name="stop_listening">وقف الاستماع</string>
+    <string name="tap_to_pause">اضغط للإيقاف المؤقت</string>
+    <string name="show_numbers">اظهر الأرقام</string>
+    <string name="hide_numbers">اخفي الأرقام</string>
+    <string name="show_labels">اظهر التسميات</string>
+    <string name="hide_labels">اخفي التسميات</string>
+    <string name="show_grid">اظهر الشبكة</string>
+    <string name="hide_grid">اخفي الشبكة</string>
+    <string name="what_can_i_say">أقول إيه؟</string>
+    <string name="show_all_commands">اظهر كل الأوامر</string>
+    <string name="open_tutorial">افتح الشرح</string>
+    <string name="voice_access_settings">إعدادات الوصول الصوتي</string>
+    <string name="which_one">أي واحد؟</string>
+    <string name="listening">بسمع…</string>
+    <string name="try_saying_tap_7">جرّب تقول «اضغط 7»</string>
+    <string name="model_on_device">نموذج السمع موجود على تليفونك — مش محتاج نت</string>
+
+    <!-- دروس الشرح (PLAN §5.1 خطوة 8) -->
+    <string name="tutorial_basics">تعلّم الأساسيات</string>
+    <string name="tutorial_scroll">التمرير</string>
+    <string name="tutorial_typing">الكتابة وتعديل النص</string>
+    <string name="tutorial_grid">اختيار الشبكة</string>
+    <string name="tutorial_icons">تعلّم أسماء الأيقونات</string>
+    <string name="tutorial_help">المساعدة</string>
+    <string name="tutorial_listening">تفضيل الاستماع</string>
+    <string name="tutorial_calls">إعدادات المكالمات</string>
+</resources>

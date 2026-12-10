@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default strings (Arabic is the app's language; this is the fallback). -->
+<resources>
+    <string name="app_name">صوتك كفايه</string>
+    <string name="accessibility_service_description">تحكم صوتي عربي كامل في الهاتف — أوفلاين بالكامل.</string>
+    <string name="open_accessibility_settings">افتح إعدادات الوصول</string>
+    <string name="skeleton_note">هيكل أولي — المحرك والخدمة والواجهة الكاملة في المراحل الجاية.</string>
+</resources>
