@@ -33,10 +33,10 @@ class NotesActivity : AppCompatActivity() {
             text = "ملاحظاتك"
             textSize = 28f
             setTypeface(typeface, android.graphics.Typeface.BOLD)
-            setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.soutak_green))
+            setTextColor(androidx.core.content.ContextCompat.getColor(this@NotesActivity, R.color.soutak_green))
         })
         root.addView(android.view.View(this).apply {
-            setBackgroundColor(androidx.core.content.ContextCompat.getColor(this, R.color.gold))
+            setBackgroundColor(androidx.core.content.ContextCompat.getColor(this@NotesActivity, R.color.gold))
             layoutParams = LinearLayout.LayoutParams(dp(64), dp(4)).apply {
                 setMargins(0, dp(6), 0, dp(14))
             }
@@ -44,7 +44,7 @@ class NotesActivity : AppCompatActivity() {
         root.addView(TextView(this).apply {
             text = "اكتب أي ملاحظة عن البرنامج — بتتحفظ على تليفونك بس، ومش بتتبعت لأي حد."
             textSize = 19f
-            setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.ink))
+            setTextColor(androidx.core.content.ContextCompat.getColor(this@NotesActivity, R.color.ink))
             setPadding(0, 0, 0, dp(10))
         })
         field = EditText(this).apply {
@@ -73,7 +73,7 @@ class NotesActivity : AppCompatActivity() {
         root.addView(TextView(this).apply {
             text = "ملاحظاتك محلية 100% — مفيش إنترنت في البرنامج أصلًا."
             textSize = 17f
-            setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.ink_muted))
+            setTextColor(androidx.core.content.ContextCompat.getColor(this@NotesActivity, R.color.ink_muted))
         })
         setContentView(root)
     }

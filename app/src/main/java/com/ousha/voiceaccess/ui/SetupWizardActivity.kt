@@ -334,7 +334,7 @@ class SetupWizardActivity : AppCompatActivity() {
             text = "اتسجّل: $done من 3"
             textSize = 24f
             setTypeface(typeface, android.graphics.Typeface.BOLD)
-            setTextColor(ContextCompat.getColor(this, R.color.soutak_green_dark))
+            setTextColor(ContextCompat.getColor(this@SetupWizardActivity, R.color.soutak_green_dark))
         })
         progressCard.addView(TextView(this).apply {
             text = when (done) {
@@ -343,7 +343,7 @@ class SetupWizardActivity : AppCompatActivity() {
                 else -> "كمّل — باقي ${3 - done} ${if (3 - done == 1) "تسجيل" else "تسجيلات"}"
             }
             textSize = 17f
-            setTextColor(ContextCompat.getColor(this, R.color.ink))
+            setTextColor(ContextCompat.getColor(this@SetupWizardActivity, R.color.ink))
         })
         column.addView(progressCard)
         for (slot in 0..2) {
@@ -354,7 +354,7 @@ class SetupWizardActivity : AppCompatActivity() {
                 text = if (wakeForms[slot] != null) "✓ تم التسجيل" else "تسجيل ${slot + 1}"
                 textSize = 19f
                 setTypeface(typeface, android.graphics.Typeface.BOLD)
-                setTextColor(ContextCompat.getColor(this, R.color.ink))
+                setTextColor(ContextCompat.getColor(this@SetupWizardActivity, R.color.ink))
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
             val button = Button(this).apply {

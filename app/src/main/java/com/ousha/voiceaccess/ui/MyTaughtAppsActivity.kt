@@ -37,10 +37,10 @@ class MyTaughtAppsActivity : AppCompatActivity() {
             text = "برامجي اللي علّمتها"
             textSize = 28f
             setTypeface(typeface, android.graphics.Typeface.BOLD)
-            setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.soutak_green))
+            setTextColor(androidx.core.content.ContextCompat.getColor(this@MyTaughtAppsActivity, R.color.soutak_green))
         })
         root.addView(android.view.View(this).apply {
-            setBackgroundColor(androidx.core.content.ContextCompat.getColor(this, R.color.gold))
+            setBackgroundColor(androidx.core.content.ContextCompat.getColor(this@MyTaughtAppsActivity, R.color.gold))
             layoutParams = LinearLayout.LayoutParams(dp(64), dp(4)).apply {
                 setMargins(0, dp(6), 0, dp(14))
             }
@@ -48,7 +48,7 @@ class MyTaughtAppsActivity : AppCompatActivity() {
         root.addView(TextView(this).apply {
             text = "دوس على أي برنامج عشان تعدّل اسمه أو تمسحه."
             textSize = 19f
-            setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.ink))
+            setTextColor(androidx.core.content.ContextCompat.getColor(this@MyTaughtAppsActivity, R.color.ink))
             setPadding(0, 0, 0, dp(10))
         })
         listView = ListView(this).apply {
