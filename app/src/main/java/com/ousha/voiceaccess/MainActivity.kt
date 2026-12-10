@@ -2,23 +2,27 @@ package com.ousha.voiceaccess
 
 import android.content.Intent
 import android.os.Bundle
-import android.provider.Settings
-import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
+import com.ousha.voiceaccess.data.SoutakPrefs
+import com.ousha.voiceaccess.ui.SettingsActivity
+import com.ousha.voiceaccess.ui.SetupWizardActivity
 
 /**
- * Stage 1 placeholder launcher.
- * Opens the system Accessibility settings so the user can enable
- * «صوتك كفايه». The real setup wizard (PLAN §5.1) comes in a later stage.
+ * اللانشر: أول تشغيل يفتح معالج الإعداد (PLAN §5.1)، وبعد اكتماله يفتح
+ * شاشة الإعدادات. لا واجهة هنا — توجيه بس.
  */
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-
-        findViewById<Button>(R.id.btn_open_accessibility_settings).setOnClickListener {
-            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        val setupDone = SoutakPrefs.shared(this)
+            .getBoolean(SoutakPrefs.KEY_SETUP_COMPLETED, false)
+        val target = if (setupDone) {
+            Intent(this, SettingsActivity::class.java)
+        } else {
+            Intent(this, SetupWizardActivity::class.java)
         }
+        startActivity(target)
+        finish()
     }
 }

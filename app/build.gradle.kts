@@ -49,4 +49,7 @@ dependencies {
     // sherpa-onnx 2.0.4 — public ASR library (same as the Radar build used).
     // Vendored AAR; CI verifies MD5 d994283a86670a9bfb74fe9e6d86795a.
     implementation(files("libs/sherpa-onnx-2.0.4.aar"))
+
+    // Unit tests (engine matcher / normalizer / energy gate).
+    testImplementation("junit:junit:4.13.2")
 }

@@ -39,6 +39,38 @@ jobs:
         run: |
           echo "d994283a86670a9bfb74fe9e6d86795a  app/libs/sherpa-onnx-2.0.4.aar" | md5sum -c -
 
+      - name: Verify Zipformer model checksum
+        run: |
+          echo "bf0829d45bf6bf7ec42f5c515231a9ce  app/src/main/assets/ousha_sherpa/zipformer_p_arabic_v3.1.int8.onnx" | md5sum -c -
+
+      - name: Download Moonshine dictation models (build-time, hash-checked)
+        run: |
+          # The Moonshine models (135 MB; decoder alone 105 MB) exceed
+          # GitHub's 100 MB single-file limit, so they are NOT committed:
+          # they are downloaded here from the public sherpa-onnx release,
+          # verified, and placed under app/src/main/assets/moonshine/.
+          # The tarball itself is never committed.
+          set -euo pipefail
+          URL="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-base-ar-quantized-2026-02-27.tar.bz2"
+          TARBALL_SHA256="4d3f16fe354d8536d3323d3eaf4c12fafb1976b5dc0a12862ab25934da94285b"
+          curl -fsSL -o "$RUNNER_TEMP/moonshine.tar.bz2" "$URL"
+          echo "$TARBALL_SHA256  $RUNNER_TEMP/moonshine.tar.bz2" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/moonshine-x" app/src/main/assets/moonshine
+          tar -xjf "$RUNNER_TEMP/moonshine.tar.bz2" -C "$RUNNER_TEMP/moonshine-x"
+          SRC="$RUNNER_TEMP/moonshine-x/sherpa-onnx-moonshine-base-ar-quantized-2026-02-27"
+          cp "$SRC/encoder_model.ort" app/src/main/assets/moonshine/encoder_model.ort
+          cp "$SRC/decoder_model_merged.ort" app/src/main/assets/moonshine/decoder_model_merged.ort
+          cp "$SRC/tokens.txt" app/src/main/assets/moonshine/tokens.txt
+          # Verify each extracted file against the staged hashes
+          # (~/workspace/arabic-voice-access/build/dictation/).
+          echo "68e50ebe0317ce909f098044a5dda2a76e6b86dc882829a317771fbafc5826ae  app/src/main/assets/moonshine/encoder_model.ort" | sha256sum -c -
+          echo "8f272cb50818e28ad86bbffc21e1450a4d57155e95f099ca6a236f38f4d9eafb  app/src/main/assets/moonshine/decoder_model_merged.ort" | sha256sum -c -
+          echo "2870d843e14c1e187bf1913a521562a63b53933814bd7f2145120468f494a049  app/src/main/assets/moonshine/tokens.txt" | sha256sum -c -
+          ls -la app/src/main/assets/moonshine/
+
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
       - name: Decode keystore from secret
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}

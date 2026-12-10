@@ -51,6 +51,15 @@
             </intent-filter>
         </activity>
 
+        <!-- Worker D screens (stage 4) — all internal, never exported. -->
+        <activity android:name=".ui.SetupWizardActivity" android:exported="false" />
+        <activity android:name=".ui.SettingsActivity" android:exported="false" />
+        <activity android:name=".ui.CommandsActivity" android:exported="false" />
+        <activity android:name=".ui.TeachAppActivity" android:exported="false" />
+        <activity android:name=".ui.MyTaughtAppsActivity" android:exported="false" />
+        <activity android:name=".ui.AboutActivity" android:exported="false" />
+        <activity android:name=".ui.NotesActivity" android:exported="false" />
+
         <service
             android:name=".service.SoutakService"
             android:exported="true"
