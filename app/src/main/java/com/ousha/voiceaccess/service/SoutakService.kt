@@ -1,6 +1,7 @@
 package com.ousha.voiceaccess.service
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.AccessibilityButtonController
 import android.content.ComponentName
 import android.content.Intent
 import android.os.Build
@@ -34,13 +35,14 @@ import java.util.concurrent.TimeUnit
  *   from ListeningService, later from the UI). It marshals to the main
  *   thread and returns whether the action really ran.
  *
- * Accessibility button: [onAccessibilityButtonClicked] (API 26,
- * AccessibilityService.onAccessibilityButtonClicked) toggles listening.
- * The flag flagRequestAccessibilityButton is already in the config. The
+ * Accessibility button: registered via
+ * AccessibilityButtonController.registerAccessibilityButtonCallback (API 26)
+ * — there is no AccessibilityService.onAccessibilityButtonClicked() to
+ * override. It toggles listening. The flag
+ * flagRequestAccessibilityButton is already in the config. The
  * notification actions in ListeningService are the RELIABLE toggle — the
  * system button only exists if the user enabled the accessibility shortcut
- * in system settings. Guarded with an SDK check (minSdk 29, so the guard
- * is always true today; kept so the requirement stays visible).
+ * in system settings.
  */
 enum class Direction { UP, DOWN, LEFT, RIGHT, FORWARD, BACK }
 
@@ -173,6 +175,39 @@ class SoutakService : AccessibilityService() {
         if (enabled && behaviour != SoutakPrefs.LISTEN_NEVER) {
             ListeningService.start(this)
         }
+        registerAccessibilityButtonCallback()
+    }
+
+    /**
+     * Accessibility button (API 26): toggles listening. There is NO
+     * AccessibilityService.onAccessibilityButtonClicked() method to
+     * override — the button is delivered through
+     * [AccessibilityButtonController.registerAccessibilityButtonCallback].
+     * The button itself only exists if the user enabled the accessibility
+     * shortcut in system settings; the notification actions are the
+     * reliable toggle.
+     */
+    private fun registerAccessibilityButtonCallback() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        try {
+            accessibilityButtonController?.registerAccessibilityButtonCallback(
+                object : AccessibilityButtonController.AccessibilityButtonCallback() {
+                    override fun onClicked(controller: AccessibilityButtonController) {
+                        ListeningService.toggle(this@SoutakService)
+                    }
+
+                    override fun onAvailabilityChanged(
+                        controller: AccessibilityButtonController,
+                        available: Boolean,
+                    ) {
+                        // Nothing to do: the notification toggle always works,
+                        // with or without the system button.
+                    }
+                }
+            )
+        } catch (e: Exception) {
+            // Controller unavailable — the notification toggle still works.
+        }
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -202,24 +237,6 @@ class SoutakService : AccessibilityService() {
         // The accessibility service going away means voice control is off:
         // stop listening as well.
         ListeningService.stop(this)
-    }
-
-    /**
-     * Accessibility button (API 26, onAccessibilityButtonClicked): toggles
-     * listening. Guarded with an SDK check per the stage-3 spec — minSdk
-     * is 29 so this is always available on our devices, but the button
-     * itself only appears if the user enabled the accessibility shortcut
-     * in system settings. Notification actions are the reliable toggle.
-     */
-    override fun onAccessibilityButtonClicked() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            ListeningService.toggle(this)
-        }
-    }
-
-    override fun onAccessibilityButtonAvailabilityChanged(available: Boolean) {
-        // Nothing to do: the notification toggle always works, with or
-        // without the system button.
     }
 
     private fun scheduleRefresh() {

@@ -39,7 +39,7 @@ import com.ousha.voiceaccess.engine.PhonemeNormalizer
  * restores it (best effort, documented — not a system undo).
  */
 class ActionDispatcher(
-    private val service: AccessibilityService,
+    private val service: SoutakService,
     private val screenReader: ScreenReader,
 ) {
 
@@ -133,11 +133,14 @@ class ActionDispatcher(
     fun scroll(nodeNumber: Int?, direction: Direction, toEnd: Boolean): Boolean {
         val node = nodeNumber?.let { screenReader.nodeByNumber(it) }
         if (node != null) {
+            // LEFT/RIGHT have no int-constant node action — they are
+            // AccessibilityAction instances (API 23+); use their ids.
+            // Unsupported nodes return false and fall back to a swipe.
             val action = when (direction) {
                 Direction.UP -> AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
                 Direction.DOWN -> AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
-                Direction.LEFT -> AccessibilityNodeInfo.ACTION_SCROLL_LEFT
-                Direction.RIGHT -> AccessibilityNodeInfo.ACTION_SCROLL_RIGHT
+                Direction.LEFT -> AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_LEFT.id
+                Direction.RIGHT -> AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_RIGHT.id
                 Direction.FORWARD -> AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
                 Direction.BACK -> AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
             }
@@ -455,7 +458,11 @@ class ActionDispatcher(
         val args = Bundle().apply {
             putFloat(AccessibilityNodeInfo.ACTION_ARGUMENT_PROGRESS_VALUE, value)
         }
-        return info.performAction(AccessibilityNodeInfo.ACTION_SET_PROGRESS, args)
+        // ACTION_SET_PROGRESS is an AccessibilityAction instance (API 24+),
+        // not an int constant — use its id.
+        return info.performAction(
+            AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS.id, args
+        )
     }
 
     fun expandNode(nodeNumber: Int): Boolean {

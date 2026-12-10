@@ -69,7 +69,7 @@ internal class ClipPlayer(private val context: Context) {
                 mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
                 afd.close()
                 mp.setOnCompletionListener { it.release() }
-                mp.setOnErrorListener { it.release(); true }
+                mp.setOnErrorListener { player, _, _ -> player.release(); true }
                 mp.prepare()
                 mp.start()
             } catch (e: Exception) {

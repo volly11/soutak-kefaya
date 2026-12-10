@@ -19,7 +19,7 @@ import com.ousha.voiceaccess.engine.PhonemeNormalizer
  * الصوت بيتسجّل في الذاكرة بس، ويتحوّل لأصوات على الجهاز، ويتمسح فورًا —
  * لا ملف صوتي بيتكتب على التليفون أبدًا.
  */
-class VoiceSampleRecorder(private val context: Context) {
+class VoiceSampleRecorder(val context: Context) {
 
     @Volatile
     var isRecording: Boolean = false
@@ -123,13 +123,19 @@ class VoiceSampleRecorder(private val context: Context) {
 /**
  * تسجيل + تحويل لصيغة أصوات مطبّعة في خطوة واحدة، على خيط خلفي.
  *
- * عقد المحرك (Worker B): MisbarEngine.transcribeOnce(samples: ShortArray): String
- * تُستدعى بالشكل ده بالظبط (object أو companion)، وPhonemeNormalizer.normalize(text)
- * بنفس الشكل. لو غيّر Worker B الشكل، التعديل هنا بس.
+ * عقد المحرك (Worker B): MisbarEngine is an INSTANCE class —
+ * `MisbarEngine().load(context)` then `transcribeOnce(samples)`; there is
+ * no static transcribeOnce. The shared engine below loads the model on
+ * demand (once per process, ~2.8 s) and stays loaded for later samples.
+ * PhonemeNormalizer.normalize(text) is a static object call, unchanged.
  */
 object VoiceTranscriber {
 
     private val mainHandler = Handler(Looper.getMainLooper())
+
+    /** Shared enrollment engine (loads on demand, released never — the
+     *  wizard/enrollment screens are short-lived; the process owns it). */
+    private val engine = MisbarEngine()
 
     /**
      * يسجّل عيّنة (المتحكم [recorder] لازم يكون شغّال بالفعل عبر start())،
@@ -139,16 +145,17 @@ object VoiceTranscriber {
     fun stopAndTranscribe(recorder: VoiceSampleRecorder, onResult: (String?) -> Unit) {
         Thread {
             val samples = recorder.stop()
-            val result = transcribe(samples)
+            val result = transcribe(recorder.context, samples)
             mainHandler.post { onResult(result) }
         }.start()
     }
 
     /** يحوّل عيّنات جاهزة لأصوات مطبّعة (خيط خلفي — لا يتنادى من الواجهة). */
-    fun transcribe(samples: ShortArray): String? {
+    fun transcribe(context: Context, samples: ShortArray): String? {
         if (samples.size < MIN_SAMPLES) return null
         return try {
-            val raw = MisbarEngine.transcribeOnce(samples)
+            if (!engine.isLoaded) engine.load(context)
+            val raw = engine.transcribeOnce(samples)
             val normalized = PhonemeNormalizer.normalize(raw)
             normalized.ifBlank { null }
         } catch (_: Exception) {

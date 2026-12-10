@@ -204,12 +204,16 @@ class ScreenReader(private val service: AccessibilityService) {
 
     /** First node that supports ACTION_EXPAND (a notification row). */
     fun firstExpandableNode(): ScreenNode? = currentNodes.firstOrNull { sn ->
-        sn.node.actionList.any { it.id == AccessibilityNodeInfo.ACTION_EXPAND.id }
+        sn.node.actionList.any {
+            it.id == AccessibilityNodeInfo.AccessibilityAction.ACTION_EXPAND.id
+        }
     }
 
     /** First node that supports ACTION_COLLAPSE (an expanded notification). */
     fun firstCollapsibleNode(): ScreenNode? = currentNodes.firstOrNull { sn ->
-        sn.node.actionList.any { it.id == AccessibilityNodeInfo.ACTION_COLLAPSE.id }
+        sn.node.actionList.any {
+            it.id == AccessibilityNodeInfo.AccessibilityAction.ACTION_COLLAPSE.id
+        }
     }
 
     /** True if the given node is a password field (never acted on by voice). */

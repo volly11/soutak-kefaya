@@ -432,7 +432,7 @@ class ListeningService : Service() {
             val source = if (focusMode) MediaRecorder.AudioSource.VOICE_RECOGNITION
             else MediaRecorder.AudioSource.VOICE_COMMUNICATION
 
-            if (!engine.isLoaded()) {
+            if (!engine.isLoaded) {
                 val ok = engine.load(applicationContext)
                 sessionLoadTimeMs = engine.loadTimeMs
                 if (!ok) {
@@ -483,7 +483,7 @@ class ListeningService : Service() {
                     }
                     if (dictationActive) {
                         handleDictationChunk(chunk, read, now)
-                    } else if (engine.isLoaded()) {
+                    } else if (engine.isLoaded) {
                         // Per-chunk guard: one transient engine error must
                         // never kill the whole loop (e.g. feed racing a
                         // dictation model swap).
@@ -680,7 +680,7 @@ class ListeningService : Service() {
             }
             moonshine = null
             try {
-                if (listening && !engine.isLoaded()) {
+                if (listening && !engine.isLoaded) {
                     engine.load(applicationContext)
                     sessionLoadTimeMs = engine.loadTimeMs
                     engine.startStream()
