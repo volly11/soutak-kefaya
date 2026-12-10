@@ -4,10 +4,10 @@ import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.ousha.voiceaccess.R
 import com.ousha.voiceaccess.ui.UiKit.addBody
 import com.ousha.voiceaccess.ui.UiKit.addSection
 import com.ousha.voiceaccess.ui.UiKit.addTitle
-import com.ousha.voiceaccess.ui.UiKit.dp
 import com.ousha.voiceaccess.ui.UiKit.screenRoot
 
 /**
@@ -43,16 +43,22 @@ class CommandsActivity : AppCompatActivity() {
             Phase.SECOND -> "المرحلة التانية"
             Phase.NEVER -> "مش هيتعمل"
         }
-        column.addView(TextView(this).apply {
+        val card = UiKit.cardRow(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+        }
+        card.addView(TextView(this).apply {
             text = item.name
-            textSize = 18f
+            textSize = 19f
             setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setTextColor(androidx.core.content.ContextCompat.getColor(this@CommandsActivity, R.color.soutak_green))
         })
-        column.addView(TextView(this).apply {
+        card.addView(TextView(this).apply {
             text = "${item.description} — $phaseText"
-            textSize = 15f
-            setPadding(0, 0, 0, dp(10))
+            textSize = 16f
+            setTextColor(androidx.core.content.ContextCompat.getColor(this@CommandsActivity, R.color.ink_muted))
         })
+        column.addView(card)
     }
 
     enum class Phase { FIRST, SECOND, NEVER }

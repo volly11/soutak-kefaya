@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- لون نص الزر الذهبي: أخضر غامق، ورمادي لما يتعطّل. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:color="@color/button_disabled_text"
+        android:state_enabled="false" />
+    <item android:color="@color/soutak_green_dark" />
+</selector>

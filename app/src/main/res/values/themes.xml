@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.SoutakKefaya" parent="Theme.AppCompat.DayNight.DarkActionBar">
-        <item name="colorPrimary">#1B5E20</item>
-        <item name="colorPrimaryDark">#103D12</item>
-        <item name="colorAccent">#43A047</item>
+    <!-- v1.0.1: فاتح دافي على طول (لا أسود ولا DarkActionBar) — الخلفية
+         الكريمي من bg_screen، والأخضر الغامق والذهبي ألوان البرنامج. -->
+    <style name="Theme.SoutakKefaya" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/soutak_green</item>
+        <item name="colorPrimaryDark">@color/soutak_green_dark</item>
+        <item name="colorAccent">@color/gold</item>
+        <item name="android:windowBackground">@drawable/bg_screen</item>
+        <item name="android:textColorPrimary">@color/ink</item>
     </style>
 </resources>

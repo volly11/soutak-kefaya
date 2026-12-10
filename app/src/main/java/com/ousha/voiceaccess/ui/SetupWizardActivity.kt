@@ -18,11 +18,13 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.ousha.voiceaccess.R
 import com.ousha.voiceaccess.data.SoutakPrefs
 import com.ousha.voiceaccess.data.TaughtStore
 import com.ousha.voiceaccess.ui.UiKit.addBody
 import com.ousha.voiceaccess.ui.UiKit.addButton
 import com.ousha.voiceaccess.ui.UiKit.addNote
+import com.ousha.voiceaccess.ui.UiKit.addPill
 import com.ousha.voiceaccess.ui.UiKit.addSection
 import com.ousha.voiceaccess.ui.UiKit.addSwitchRow
 import com.ousha.voiceaccess.ui.UiKit.addTitle
@@ -49,15 +51,39 @@ class SetupWizardActivity : AppCompatActivity() {
 
     // حالة تسجيل كلمة التنبيه: 3 صيغ (واحدة لكل تسجيل بطيء).
     private val wakeForms = arrayOfNulls<String>(3)
-    private var wakeRecordingSlot = -1
 
     // حالة تسجيل الأرقام: رقم ← صيغته.
     private val numberForms = mutableMapOf<Int, String>()
-    private var numberRecording = -1
 
-    private var recorder: VoiceSampleRecorder? = null
+    /**
+     * آلة حالة التسجيل الواحدة (v1.0.1): خانة واحدة شغّالة في كل مرة،
+     * للتنبيه والأرقام معًا — خانات التنبيه 0..2، وخانات الأرقام
+     * NUMBER_SLOT_BASE + الرقم. شوف EnrollmentSession: الـ finish
+     * بتصفّر الخانة أولًا دايمًا، ونتيجة التحويل المتأخرة بتتجاهل
+     * لو مبقتش نفس الـ recorder — فمستحيل الخانة تعلق تاني.
+     */
+    private val enrollment = EnrollmentSession<VoiceSampleRecorder>(
+        transcribe = { rec, cb -> VoiceTranscriber.stopAndTranscribe(rec, cb) },
+        discard = { it.release() },
+        onResult = { slot, form ->
+            if (slot < NUMBER_SLOT_BASE) {
+                if (form != null) {
+                    wakeForms[slot] = form
+                } else {
+                    Toast.makeText(this, "ما سمعتش حاجة واضحة — جرّب تاني ببطء", Toast.LENGTH_LONG).show()
+                }
+            } else {
+                val number = slot - NUMBER_SLOT_BASE
+                if (form != null) {
+                    numberForms[number] = form
+                } else {
+                    Toast.makeText(this, "ما سمعتش حاجة واضحة — جرّب تاني", Toast.LENGTH_LONG).show()
+                }
+            }
+            render()
+        },
+    )
     private val handler = Handler(Looper.getMainLooper())
-    private var autoStopToken = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,6 +91,9 @@ class SetupWizardActivity : AppCompatActivity() {
             ?: intent.getIntExtra(EXTRA_START_STEP, STEP_INSTALL)
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                // v1.0.1: الرجوع بيوقف أي تسجيل شغّال ويصفّر الحالة —
+                // تسجيل معلّق مينفعش يفضل عالق ويسدّ الخطوة اللي بعدها.
+                enrollment.cancelAll()
                 if (step > STEP_INSTALL) {
                     step--
                     render()
@@ -82,8 +111,7 @@ class SetupWizardActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        recorder?.release()
-        recorder = null
+        enrollment.cancelAll()
         super.onDestroy()
     }
 
@@ -102,7 +130,8 @@ class SetupWizardActivity : AppCompatActivity() {
         val (scroll, column) = screenRoot(this)
         setContentView(scroll)
         column.addTitle(this, STEP_TITLES[step])
-        column.addBody(this, "خطوة ${step + 1} من $TOTAL_STEPS")
+        // v1.0.1: حبّة تقدّم بارزة فوق كل خطوة — مكانك واضح على طول.
+        column.addPill(this, "خطوة ${step + 1} من $TOTAL_STEPS")
         when (step) {
             STEP_INSTALL -> stepInstall(column)
             STEP_ACCESSIBILITY -> stepAccessibility(column)
@@ -127,30 +156,54 @@ class SetupWizardActivity : AppCompatActivity() {
         if (step > STEP_INSTALL) {
             row.addView(Button(this).apply {
                 text = "رجوع"
-                textSize = 18f
-                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-                setOnClickListener { step--; render() }
+                UiKit.styleSecondaryButton(this@SetupWizardActivity, this)
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginEnd = dp(8)
+                }
+                // v1.0.1: الرجوع بيوقف أي تسجيل شغّال ويصفّر الحالة.
+                setOnClickListener { enrollment.cancelAll(); step--; render() }
             })
         }
-        val nextLabel = when (step) {
-            STEP_WAKE, STEP_NUMBERS -> if (step == STEP_WAKE && wakeForms.all { it != null }) {
-                "حفظ ومتابعة"
-            } else {
-                "تخطَّ ومتابعة"
+        // v1.0.1: «تخطَّ ومتابعة» كانت ملزوقة في زر واحد تقرا غلط —
+        // بقت زرين واضحين بمسافة بينهم: «تخطَّ» ثانوي و«متابعة» ذهبي،
+        // والاتنين بيعملوا نفس الفعل (تخطّي ومتابعة).
+        val skipStep = (step == STEP_WAKE || step == STEP_NUMBERS) &&
+            !(step == STEP_WAKE && wakeForms.all { it != null })
+        if (skipStep) {
+            row.addView(Button(this).apply {
+                text = "تخطَّ"
+                UiKit.styleSecondaryButton(this@SetupWizardActivity, this)
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginEnd = dp(8)
+                }
+                setOnClickListener { onNext() }
+            })
+            row.addView(Button(this).apply {
+                text = "متابعة"
+                UiKit.stylePrimaryButton(this@SetupWizardActivity, this)
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                setOnClickListener { onNext() }
+            })
+        } else {
+            val nextLabel = when (step) {
+                STEP_WAKE -> "حفظ ومتابعة"
+                STEP_READY -> "ابدأ"
+                else -> "التالي"
             }
-            STEP_READY -> "ابدأ"
-            else -> "التالي"
+            row.addView(Button(this).apply {
+                text = nextLabel
+                UiKit.stylePrimaryButton(this@SetupWizardActivity, this)
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                setOnClickListener { onNext() }
+            })
         }
-        row.addView(Button(this).apply {
-            text = nextLabel
-            textSize = 18f
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            setOnClickListener { onNext() }
-        })
         column.addView(row)
     }
 
     private fun onNext() {
+        // v1.0.1: التخطّي/المتابعة بيوقف أي تسجيل شغّال ويصفّر الحالة —
+        // تسجيل معلّق مينفعش يفضل عالق ويسدّ الخطوة اللي بعدها.
+        enrollment.cancelAll()
         when (step) {
             STEP_LISTENING_MODE -> SoutakPrefs.shared(this).edit()
                 .putBoolean(SoutakPrefs.KEY_TIMEOUT_NO_SPEECH, timeoutAfterNoSpeech).apply()
@@ -266,18 +319,57 @@ class SetupWizardActivity : AppCompatActivity() {
     private fun stepWake(column: LinearLayout) {
         column.addBody(this, "سجّل كلمة التنبيه «يا بطل» 3 مرات، ببطء — قولها زي ما هتقولها وانت سايق.")
         column.addNote(this, "البرنامج هيرد عليك بـ «جاهز» لما يسمعها. التسجيل على الجهاز بس — الصوت مش بيتخزن، الصيغ بس اللي بتتحفظ.")
+        // v1.0.1: عدّاد التقدّم بطاقة ذهبية بارزة — مش سطر صغير ضايع.
         val done = wakeForms.count { it != null }
-        column.addBody(this, "اتسجّل: $done من 3")
+        val progressCard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundResource(R.drawable.bg_card_gold)
+            setPadding(dp(16), dp(14), dp(16), dp(14))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            ).apply { setMargins(0, dp(4), 0, dp(16)) }
+        }
+        progressCard.addView(TextView(this).apply {
+            text = "اتسجّل: $done من 3"
+            textSize = 24f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setTextColor(ContextCompat.getColor(this, R.color.soutak_green_dark))
+        })
+        progressCard.addView(TextView(this).apply {
+            text = when (done) {
+                0 -> "لسه مفيش تسجيل — دوس «سجّل» وقول «يا بطل» ببطء"
+                3 -> "تمام — التلات تسجيلات جاهزين"
+                else -> "كمّل — باقي ${3 - done} ${if (3 - done == 1) "تسجيل" else "تسجيلات"}"
+            }
+            textSize = 17f
+            setTextColor(ContextCompat.getColor(this, R.color.ink))
+        })
+        column.addView(progressCard)
         for (slot in 0..2) {
-            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            val row = UiKit.cardRow(this)
             val status = TextView(this).apply {
-                text = wakeForms[slot]?.let { "✓ $it" } ?: "تسجيل ${slot + 1}"
-                textSize = 17f
+                // v1.0.1: عنوان محايد — الصيغة الصوتية الخام («يابطلا»)
+                // مفتاح داخلي للسجل، مش عنوان يظهر للمستخدم.
+                text = if (wakeForms[slot] != null) "✓ تم التسجيل" else "تسجيل ${slot + 1}"
+                textSize = 19f
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                setTextColor(ContextCompat.getColor(this, R.color.ink))
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
             val button = Button(this).apply {
-                text = if (wakeRecordingSlot == slot) "وقف التسجيل" else "سجّل"
-                textSize = 16f
+                // v1.0.1: أثناء التحويل كل الأزرار معطّلة («بحوّل…») —
+                // مفيش ضغطة تفتح تسجيل تاني فوق التحويل الجاري.
+                text = when {
+                    enrollment.recordingSlot == slot -> "وقف التسجيل"
+                    enrollment.isTranscribing -> "بحوّل…"
+                    else -> "سجّل"
+                }
+                isEnabled = !enrollment.isBusy || enrollment.recordingSlot == slot
+                UiKit.stylePrimaryButton(this@SetupWizardActivity, this)
+                textSize = 17f
+                minHeight = dp(48)
+                layoutParams = LinearLayout.LayoutParams(dp(128), ViewGroup.LayoutParams.WRAP_CONTENT)
                 setOnClickListener { onWakeRecordTap(slot) }
             }
             row.addView(status)
@@ -290,42 +382,37 @@ class SetupWizardActivity : AppCompatActivity() {
     }
 
     private fun onWakeRecordTap(slot: Int) {
-        if (wakeRecordingSlot == slot) {
+        if (enrollment.recordingSlot == slot) {
             finishWakeRecording(slot)
             return
         }
-        if (wakeRecordingSlot >= 0 || numberRecording >= 0) {
+        if (enrollment.isBusy) {
             Toast.makeText(this, "خلّص التسجيل الحالي الأول", Toast.LENGTH_SHORT).show()
             return
         }
-        val rec = VoiceSampleRecorder(this)
-        if (!rec.start()) {
+        val started = enrollment.begin(slot) {
+            val rec = VoiceSampleRecorder(this)
+            if (rec.start()) rec else null
+        }
+        if (started != EnrollmentSession.BeginResult.STARTED) {
             Toast.makeText(this, "الميكروفون مش متاح — ارجع لخطوة الميكروفون", Toast.LENGTH_LONG).show()
             return
         }
-        recorder = rec
-        wakeRecordingSlot = slot
+        // render() فورًا: الزر بيقلب «وقف التسجيل» في نفس اللحظة.
         render()
-        val token = ++autoStopToken
+        val generation = enrollment.generation
         handler.postDelayed({
-            if (token == autoStopToken && wakeRecordingSlot == slot) finishWakeRecording(slot)
+            if (generation == enrollment.generation && enrollment.recordingSlot == slot) {
+                finishWakeRecording(slot)
+            }
         }, AUTO_STOP_MS)
     }
 
     private fun finishWakeRecording(slot: Int) {
-        val rec = recorder ?: return
-        wakeRecordingSlot = -1
-        autoStopToken++
+        if (!enrollment.finish(slot)) return
         Toast.makeText(this, "بحوّل صوتك…", Toast.LENGTH_SHORT).show()
-        VoiceTranscriber.stopAndTranscribe(rec) { form ->
-            recorder = null
-            if (form != null) {
-                wakeForms[slot] = form
-            } else {
-                Toast.makeText(this, "ما سمعتش حاجة واضحة — جرّب تاني ببطء", Toast.LENGTH_LONG).show()
-            }
-            render()
-        }
+        // render() فورًا: كل الأزرار بتتعطّل («بحوّل…») لحد ما التحويل يخلص.
+        render()
     }
 
     private fun saveWakeWord() {
@@ -344,17 +431,30 @@ class SetupWizardActivity : AppCompatActivity() {
         column.addBody(this, "واحد لحد عشرين، وبعدين تلاتين، أربعين… لحد تسعين.")
         column.addNote(this, "الأرقام المركبة (زي 27 = «سبعة وعشرين») بتتكون من أجزائها تلقائيًا — مش محتاج تسجّلها كلها.")
         val done = numberForms.size
-        column.addBody(this, "اتسجّل: $done من ${NUMBERS.size}")
+        // v1.0.1: عدّاد بارز زي خطوة التنبيه — مش سطر صغير ضايع.
+        column.addPill(this, "اتسجّل: $done من ${NUMBERS.size}")
         for ((number, word) in NUMBERS) {
-            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            val row = UiKit.cardRow(this)
             val status = TextView(this).apply {
                 text = numberForms[number]?.let { "$word ✓" } ?: word
-                textSize = 17f
+                textSize = 19f
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                setTextColor(ContextCompat.getColor(this@SetupWizardActivity, R.color.ink))
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
             val button = Button(this).apply {
-                text = if (numberRecording == number) "وقف" else "سجّل"
-                textSize = 16f
+                // v1.0.1: نفس حماية خطوة التنبيه — أثناء التحويل كل
+                // الأزرار معطّلة («بحوّل…»)، مفيش تسجيل فوق تحويل جاري.
+                text = when {
+                    enrollment.recordingSlot == NUMBER_SLOT_BASE + number -> "وقف"
+                    enrollment.isTranscribing -> "بحوّل…"
+                    else -> "سجّل"
+                }
+                isEnabled = !enrollment.isBusy || enrollment.recordingSlot == NUMBER_SLOT_BASE + number
+                UiKit.stylePrimaryButton(this@SetupWizardActivity, this)
+                textSize = 17f
+                minHeight = dp(48)
+                layoutParams = LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT)
                 setOnClickListener { onNumberRecordTap(number) }
             }
             row.addView(status)
@@ -364,42 +464,36 @@ class SetupWizardActivity : AppCompatActivity() {
     }
 
     private fun onNumberRecordTap(number: Int) {
-        if (numberRecording == number) {
+        val slot = NUMBER_SLOT_BASE + number
+        if (enrollment.recordingSlot == slot) {
             finishNumberRecording(number)
             return
         }
-        if (wakeRecordingSlot >= 0 || numberRecording >= 0) {
+        if (enrollment.isBusy) {
             Toast.makeText(this, "خلّص التسجيل الحالي الأول", Toast.LENGTH_SHORT).show()
             return
         }
-        val rec = VoiceSampleRecorder(this)
-        if (!rec.start()) {
+        val started = enrollment.begin(slot) {
+            val rec = VoiceSampleRecorder(this)
+            if (rec.start()) rec else null
+        }
+        if (started != EnrollmentSession.BeginResult.STARTED) {
             Toast.makeText(this, "الميكروفون مش متاح — ارجع لخطوة الميكروفون", Toast.LENGTH_LONG).show()
             return
         }
-        recorder = rec
-        numberRecording = number
         render()
-        val token = ++autoStopToken
+        val generation = enrollment.generation
         handler.postDelayed({
-            if (token == autoStopToken && numberRecording == number) finishNumberRecording(number)
+            if (generation == enrollment.generation && enrollment.recordingSlot == slot) {
+                finishNumberRecording(number)
+            }
         }, AUTO_STOP_MS)
     }
 
     private fun finishNumberRecording(number: Int) {
-        val rec = recorder ?: return
-        numberRecording = -1
-        autoStopToken++
+        if (!enrollment.finish(NUMBER_SLOT_BASE + number)) return
         Toast.makeText(this, "بحوّل صوتك…", Toast.LENGTH_SHORT).show()
-        VoiceTranscriber.stopAndTranscribe(rec) { form ->
-            recorder = null
-            if (form != null) {
-                numberForms[number] = form
-            } else {
-                Toast.makeText(this, "ما سمعتش حاجة واضحة — جرّب تاني", Toast.LENGTH_LONG).show()
-            }
-            render()
-        }
+        render()
     }
 
     private fun saveNumbers() {
@@ -458,6 +552,9 @@ class SetupWizardActivity : AppCompatActivity() {
         private const val REQ_MIC = 1001
         private const val REQ_NOTIF = 1002
         private const val AUTO_STOP_MS = 4500L
+
+        /** خانات الأرقام في EnrollmentSession: 1000 + الرقم (التنبيه 0..2). */
+        private const val NUMBER_SLOT_BASE = 1000
 
         private val STEP_TITLES = arrayOf(
             "أهلًا بيك في «صوتك كفايه»",

@@ -1,4 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  لوحة «صوتك كفايه» v1.0.1 — بروح تطبيق الذكر اللي بيحبه أستاذ السيد
+  (خلفيات دافية كريمي، ذهبي، أخضر غامق)، بس بقيم وتنفيذ أصليين هنا:
+  الألوان دي متاخدة من قياس بكسلات لقطة شاشة الذكر (أحمر #AC120A،
+  كريمي #F7F2DF، ذهبي #D1AF4D) ومن ثيمه «أخضر/ذهبي» الافتراضي —
+  مش منسوخة من ملفاته. الأخضر الغامق هو هوية صوتك كفايه نفسها.
+-->
 <resources>
-    <color name="ic_launcher_background">#1B5E20</color>
+    <color name="ic_launcher_background">#14532D</color>
+
+    <!-- الأخضر: هوية البرنامج -->
+    <color name="soutak_green">#14532D</color>
+    <color name="soutak_green_dark">#0B3D20</color>
+    <color name="soutak_green_soft">#E7F0E7</color>
+
+    <!-- الذهبي: أزرار وحدود ولمسات (من ذهبي أزرار الذكر #D1AF4D) -->
+    <color name="gold">#C9A227</color>
+    <color name="gold_light">#E8C96A</color>
+    <color name="gold_dark">#8C6D1F</color>
+    <color name="gold_pale">#F7EFD2</color>
+
+    <!-- الكريمي الدافي: خلفية كل شاشة (من خلفية الذكر #F7F2DF) -->
+    <color name="cream_top">#FFFDF5</color>
+    <color name="cream_bottom">#F8EFDA</color>
+
+    <!-- النصوص: حبر دافي غامق على الكريمي (تباين عالي لضعف النظر) -->
+    <color name="ink">#241F1A</color>
+    <color name="ink_muted">#6B5D4F</color>
+
+    <!-- البطاقات والملاحظات -->
+    <color name="card_border">#D9C08A</color>
+    <color name="note_bg">#FFF6DB</color>
+    <color name="note_ink">#5D4300</color>
+
+    <!-- زر معطّل (أثناء التحويل) -->
+    <color name="button_disabled_bg">#DCD6C6</color>
+    <color name="button_disabled_text">#8A8378</color>
 </resources>

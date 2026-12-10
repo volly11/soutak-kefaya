@@ -11,6 +11,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.ousha.voiceaccess.R
 import com.ousha.voiceaccess.data.TaughtStore
 import com.ousha.voiceaccess.ui.UiKit.dp
 
@@ -29,16 +30,26 @@ class MyTaughtAppsActivity : AppCompatActivity() {
         store = TaughtStore(this)
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            setBackgroundResource(R.drawable.bg_screen)
             setPadding(dp(20), dp(16), dp(20), dp(24))
         }
         root.addView(TextView(this).apply {
             text = "برامجي اللي علّمتها"
-            textSize = 24f
+            textSize = 28f
             setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.soutak_green))
+        })
+        root.addView(android.view.View(this).apply {
+            setBackgroundColor(androidx.core.content.ContextCompat.getColor(this, R.color.gold))
+            layoutParams = LinearLayout.LayoutParams(dp(64), dp(4)).apply {
+                setMargins(0, dp(6), 0, dp(14))
+            }
         })
         root.addView(TextView(this).apply {
             text = "دوس على أي برنامج عشان تعدّل اسمه أو تمسحه."
-            textSize = 17f
+            textSize = 19f
+            setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.ink))
+            setPadding(0, 0, 0, dp(10))
         })
         listView = ListView(this).apply {
             layoutParams = LinearLayout.LayoutParams(
@@ -69,19 +80,26 @@ class MyTaughtAppsActivity : AppCompatActivity() {
             override fun getView(position: Int, convertView: android.view.View?, parent: ViewGroup): android.view.View {
                 val rowView = (convertView as? LinearLayout) ?: LinearLayout(this@MyTaughtAppsActivity).apply {
                     orientation = LinearLayout.VERTICAL
-                    setPadding(dp(4), dp(10), dp(4), dp(10))
+                    setBackgroundResource(R.drawable.bg_card)
+                    setPadding(dp(14), dp(12), dp(14), dp(12))
+                    layoutParams = LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ).apply { setMargins(0, 0, 0, dp(10)) }
                 }
                 rowView.removeAllViews()
                 val row = rows[position]
                 val installed = isInstalled(row.packageName)
                 rowView.addView(TextView(this@MyTaughtAppsActivity).apply {
                     text = row.label + if (installed) "" else " — مش موجود"
-                    textSize = 18f
+                    textSize = 19f
                     setTypeface(typeface, android.graphics.Typeface.BOLD)
+                    setTextColor(androidx.core.content.ContextCompat.getColor(this@MyTaughtAppsActivity, R.color.soutak_green))
                 })
                 rowView.addView(TextView(this@MyTaughtAppsActivity).apply {
                     text = "${row.packageName} • استُخدم ${row.useCount} مرة"
-                    textSize = 15f
+                    textSize = 16f
+                    setTextColor(androidx.core.content.ContextCompat.getColor(this@MyTaughtAppsActivity, R.color.ink_muted))
                 })
                 return rowView
             }
