@@ -68,8 +68,9 @@ class RegistryMatcher(
     /** One taught entry (Worker D implements the provider over SQLite). */
     data class LearnedEntry(val label: String, val packageName: String, val forms: List<String>)
 
-    /** Supplies taught entries; consulted FIRST (rule 3). Nullable = none. */
-    interface LearnedProvider {
+    /** Supplies taught entries; consulted FIRST (rule 3). Nullable = none.
+     *  A `fun interface` so callers can pass a lambda (tests do). */
+    fun interface LearnedProvider {
         fun learnedForms(): List<LearnedEntry>
     }
 
