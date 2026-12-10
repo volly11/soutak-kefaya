@@ -90,6 +90,9 @@ jobs:
           SIGNED="app/build/outputs/apk/release/soutak-kefaya-1.0-release.apk"
           "$BT/zipalign" -p 4 "$UNSIGNED" "$ALIGNED"
           "$BT/apksigner" sign \
+            --v1-signing-enabled false \
+            --v2-signing-enabled false \
+            --v3-signing-enabled true \
             --ks "$RUNNER_TEMP/soutak.keystore" \
             --ks-pass "pass:$KEYSTORE_PASSWORD" \
             --key-pass "pass:$KEYSTORE_PASSWORD" \
