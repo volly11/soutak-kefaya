@@ -1,0 +1,28 @@
+EXTRA اقفل الكاميرا -> None kind=none score=0.359 tail=0.321 builtin=None phrase=('ACTION:MAGNIFY_STOP', 0.507, 0.857, 'وقفالتكبير') num=('8', 0.0, 1.0)
+EXTRA افتح الكاميرا -> OPEN_CAMERA kind=built-in score=1.000 tail=1.000 builtin=('OPEN_CAMERA', 'كامير') phrase=('ACTION:OPEN_APP_DRAWER', 0.533, 0.778, 'افتحالتطبيقات') num=('30', 0.014, 1.0)
+EXTRA افتح النوت -> OPEN_NOTES kind=built-in score=1.000 tail=1.000 builtin=('OPEN_NOTES', 'نوت') phrase=('ACTION:OPEN_TUTORIAL', 0.499, 0.714, 'افتحالشرح') num=('8', 0.356, 0.286)
+EXTRA نوت -> OPEN_NOTES kind=built-in score=1.000 tail=1.000 builtin=('OPEN_NOTES', 'نوت') phrase=('ACTION:MEDIA_FF', 0.39, 0.4, 'قدمشويت') num=('5', 0.417, 0.006)
+EXTRA كاميرا -> OPEN_CAMERA kind=built-in score=1.000 tail=1.000 builtin=('OPEN_CAMERA', 'كامير') phrase=('ACTION:REPEAT_LAST', 0.442, 1.0, 'تاني') num=('8', 0.329, 0.061)
+EXTRA خمسة -> NUM_5 kind=built-in score=1.000 tail=1.000 builtin=('NUM_5', 'مست') phrase=('ACTION:HOME', 0.441, 0.75, 'الريسيت') num=('5', 0.857, 1.0)
+EXTRA عشرين -> NUM_20 kind=built-in score=1.000 tail=1.000 builtin=('NUM_20', 'شرين') phrase=('ACTION:NOTIFICATIONS', 0.358, 0.6, 'الاشعارات') num=('20', 0.851, 0.055)
+EXTRA كس -> NUM_9 kind=built-in score=1.000 tail=1.000 builtin=('NUM_9', 'كس') phrase=None num=('9', 1.0, 0.694)
+EXTRA مست -> NUM_5 kind=built-in score=1.000 tail=1.000 builtin=('NUM_5', 'مست') phrase=('ACTION:HOME', 0.487, 0.75, 'الريسيت') num=('5', 1.0, 1.0)
+EXTRA ستت -> NUM_6 kind=built-in score=1.000 tail=1.000 builtin=('NUM_6', 'ست') phrase=None num=('6', 1.0, 0.25)
+EXTRA ستة -> NUM_6 kind=built-in score=1.000 tail=1.000 builtin=('NUM_6', 'ست') phrase=None num=('6', 1.0, 0.25)
+EXTRA خمسين -> NUM_50 kind=built-in score=1.000 tail=1.000 builtin=('NUM_50', 'مسين') phrase=('ACTION:BACK', 0.426, 0.5, 'رجعخمس') num=('50', 0.857, 0.196)
+EXTRA عشرة -> NUM_10 kind=built-in score=1.000 tail=1.000 builtin=('NUM_10', 'عشرت') phrase=('ACTION:NOTIFICATIONS', 0.483, 0.6, 'الاشعارات') num=('10', 1.0, 0.532)
+EXTRA اربعة -> NUM_4 kind=built-in score=1.000 tail=1.000 builtin=('NUM_4', 'اربعت') phrase=('ACTION:PINCH_OUT', 0.727, 1.0, 'بعد') num=('4', 1.0, 0.295)
+EXTRA سبعة -> NUM_7 kind=built-in score=1.000 tail=1.000 builtin=('NUM_7', 'سبعت') phrase=('ACTION:PINCH_OUT', 0.739, 1.0, 'بعد') num=('7', 1.0, 0.383)
+EXTRA تمانية -> NUM_8 kind=built-in score=1.000 tail=1.000 builtin=('NUM_8', 'تمانيت') phrase=('ACTION:CALL_MUTE', 0.637, 0.667, 'كتمانصوت') num=('8', 1.0, 0.606)
+EXTRA تلاتين -> NUM_30 kind=built-in score=1.000 tail=1.000 builtin=('NUM_30', 'تلاتين') phrase=('ACTION:REPEAT_LAST', 0.5, 1.0, 'تاني') num=('30', 1.0, 0.493)
+EXTRA اربعين -> NUM_40 kind=built-in score=1.000 tail=1.000 builtin=('NUM_40', 'اربعين') phrase=('ACTION:GRID_FEWER', 0.5, 0.714, 'مربعاتاقل') num=('40', 1.0, 1.0)
+EXTRA جاهز -> None kind=none score=0.000 tail=0.000 builtin=None phrase=None num=None
+EXTRA عيدتاني -> None kind=none score=0.000 tail=0.000 builtin=None phrase=None num=None
+EXTRA يجاهز -> None kind=none score=0.000 tail=0.000 builtin=None phrase=None num=None
+EXTRA ياجاهز -> None kind=none score=0.000 tail=0.000 builtin=None phrase=None num=None
+EXTRA اقفلها -> ACTION:CALL_HANGUP kind=call score=1.000 tail=1.000 builtin=None phrase=('ACTION:CALL_HANGUP', 1.0, 1.0, 'اقفلتا') num=('3', 0.511, 0.285)
+EXTRA ءقفلتا -> ACTION:CALL_HANGUP kind=call score=0.960 tail=1.000 builtin=None phrase=('ACTION:CALL_HANGUP', 0.96, 1.0, 'ءقفلتا') num=('3', 0.511, 0.285)
+EXTRA قفلتا -> ACTION:CALL_HANGUP kind=call score=0.960 tail=1.000 builtin=None phrase=('ACTION:CALL_HANGUP', 0.96, 1.0, 'قفلتا') num=('3', 0.574, 0.307)
+EXTRA اقفلتاعليكسبريس -> CLOSE:com.ali.aliexpresshd kind=close score=0.883 tail=1.000 builtin=None phrase=('ACTION:RECENTS', 0.209, 0.7, 'التطبيقاليقبلت') num=('8', 0.0, 1.0)
+EXTRA حط خمسة -> None kind=none score=0.339 tail=0.439 builtin=None phrase=('ACTION:BACK', 0.408, 0.667, 'رجعخمس') num=('5', 0.607, 1.0)
+EXTRA ستين -> None kind=none score=0.238 tail=0.262 builtin=None phrase=('ACTION:REPEAT_LAST', 0.593, 1.0, 'تاني') num=('60', 0.81, 1.0)

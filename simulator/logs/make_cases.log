@@ -1,0 +1,35 @@
+tts wake 1.2 s activeRMS 0.2021 int16 6623
+tts cmd 1.75 s activeRMS 0.1824 int16 5976
+tts wakecmd 2.61 s activeRMS 0.1842 int16 6035
+tts dictation 2.88 s activeRMS 0.1912 int16 6267
+tts nonwake 4.11 s activeRMS 0.1871 int16 6130
+tts_wake_clear.wav 7.2 s rms 0.0589 activeRMS 0.2021 peak 0.98
+tts_wakecmd_clear.wav 8.61 s rms 0.0792 activeRMS 0.1842 peak 0.98
+tts_wakecmd_gap_clear.wav 10.45 s rms 0.0724 activeRMS 0.1906 peak 0.98
+tts_nonwake.wav 10.11 s rms 0.1004 activeRMS 0.1871 peak 0.98
+tts_wake_silence11_wake.wav 19.39 s rms 0.0508 activeRMS 0.2021 peak 0.98
+tts_repeat5_gap.wav 42.24 s rms 0.0805 activeRMS 0.1906 peak 0.98
+tts_dictation_clear.wav 7.88 s rms 0.0909 activeRMS 0.1912 peak 0.98
+ mix SNR=10 speechActiveRMS=0.2021 noiseRMS=0.0639 gateNoiseRMSint16=2094
+tts_wake_noise_snr10.wav 8.2 s rms 0.0847 activeRMS 0.0988 peak 0.98
+ mix SNR=10 speechActiveRMS=0.1906 noiseRMS=0.0603 gateNoiseRMSint16=1975
+tts_wakecmd_gap_noise_snr10.wav 11.45 s rms 0.0917 activeRMS 0.1058 peak 0.98
+ mix SNR=5 speechActiveRMS=0.2021 noiseRMS=0.1137 gateNoiseRMSint16=3724
+tts_wake_noise_snr5.wav 8.2 s rms 0.1266 activeRMS 0.1378 peak 0.98
+ mix SNR=5 speechActiveRMS=0.1906 noiseRMS=0.1072 gateNoiseRMSint16=3513
+tts_wakecmd_gap_noise_snr5.wav 11.45 s rms 0.1278 activeRMS 0.1386 peak 0.98
+ mix SNR=10 speechActiveRMS=0.1912 noiseRMS=0.0605 gateNoiseRMSint16=1982
+tts_dictation_noise_snr10.wav 8.88 s rms 0.1056 activeRMS 0.1227 peak 0.98
+noise-only SNR5 level: noiseRMS=0.1137 int16=3724
+noise_only_snr5level.wav 12.0 s rms 0.1137 activeRMS 0.1235 peak 0.608
+silence10.wav 10.0 s rms 0.0 activeRMS 0.0 peak 0.0
+user_wake_clear.wav 7.6 s rms 0.0912 activeRMS 0.2185
+user_wakecmd_clear.wav 8.75 s rms 0.1141 activeRMS 0.229
+user_nonwake.wav 9.07 s rms 0.1088 activeRMS 0.2153
+user_wake_silence_wake.wav 15.2 s rms 0.0912 activeRMS 0.2185
+user_repeat5.wav 33.76 s rms 0.1299 activeRMS 0.229
+user_wake_noise_snr10.wav 8.6 s rms 0.1107 activeRMS 0.1266
+user_wake_noise_snr5.wav 8.6 s rms 0.1487 activeRMS 0.1604
+user_wakecmd_noise_snr10.wav 9.75 s rms 0.1296 activeRMS 0.1457
+user_wakecmd_noise_snr5.wav 9.75 s rms 0.1673 activeRMS 0.179
+user_dictation_wakecmd.wav 8.75 s rms 0.1141 activeRMS 0.229 peak 0.98

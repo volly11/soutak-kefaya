@@ -1,0 +1,129 @@
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/jni/online-recognizer.cc:Java_com_k2fsa_sherpa_onnx_OnlineRecognizer_newFromFile:332 OnlineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OnlineModelConfig(transducer=OnlineTransducerModelConfig(encoder="", decoder="", joiner=""), paraformer=OnlineParaformerModelConfig(encoder="", decoder=""), wenet_ctc=OnlineWenetCtcModelConfig(model="", chunk_size=16, num_left_chunks=4), zipformer2_ctc=OnlineZipformer2CtcModelConfig(model="/home/hatch/workspace/soutak-kefaya/tree-1.0.3/assets/ousha_sherpa/zipformer_p_arabic_v3.1.int8.onnx"), nemo_ctc=OnlineNeMoCtcModelConfig(model=""), t_one_ctc=OnlineToneCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), provider_config=ProviderConfig(device=0, provider="cpu", cuda_config=CudaConfig(cudnn_conv_algo_search=1), trt_config=TensorrtConfig(trt_max_workspace_size=2147483647, trt_max_partition_iterations=10, trt_min_subgraph_size=5, trt_fp16_enable="True", trt_detailed_build_log="False", trt_engine_cache_enable="True", trt_engine_cache_path=".", trt_timing_cache_enable="True", trt_timing_cache_path=".",trt_dump_subgraphs="False" )), tokens="/home/hatch/workspace/soutak-kefaya/tree-1.0.3/assets/ousha_sherpa/tokens.txt", num_threads=2, warm_up=0, debug=True, model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OnlineLMConfig(model="", scale=1, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1, shallow_fusion=True), endpoint_config=EndpointConfig(rule1=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=2.4, min_utterance_length=0), rule2=EndpointRule(must_contain_nonsilence=True, min_trailing_silence=1.4, min_utterance_length=0), rule3=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=0, min_utterance_length=20)), ctc_fst_decoder_config=OnlineCtcFstDecoderConfig(graph="", max_active=3000), enable_endpoint=False, max_active_paths=4, hotwords_score=1.5, hotwords_file="", decoding_method="greedy_search", blank_penalty=0, temperature_scale=2, rule_fsts="", rule_fars="", reset_encoder=False, hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:276 ---zipformer2_ctc---
+onnx.infer=onnxruntime.quant
+model_type=zipformer2
+model_author=k2-fsa
+comment=streaming ctc zipformer2
+num_encoder_layers=2,2,3,4,3,2
+decode_chunk_len=48
+value_head_dims=12,12,12,12,12,12
+left_context_len=256,128,64,32,64,128
+T=61
+version=1
+query_head_dims=32,32,32,32,32,32
+num_heads=4,4,4,8,4,4
+encoder_dims=192,256,384,512,384,256
+cnn_module_kernels=31,31,15,15,15,31
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 encoder_dims: 192 256 384 512 384 256 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 query_head_dims: 32 32 32 32 32 32 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 value_head_dims: 12 12 12 12 12 12 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 num_heads: 4 4 4 8 4 4 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 num_encoder_layers: 2 2 3 4 3 2 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 cnn_module_kernels: 31 31 15 15 15 31 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 left_context_len: 256 128 64 32 64 128 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:320 T: 61
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:321 decode_chunk_len_: 48
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:322 vocab_size_: 251
+TEACH recordedForm=«ءفتحعلاكسبريس» storedForms=[افتحعلىاكسبريس, علىاكسبريس, ءفتحعلاكسبريس, علاكسبريس]
+[PASS] teach-status shows heard form سمعتها كده: ءفتحعلاكسبريس — اتسجّل 4 صيغة. لو غلط سجّل تاني، ولو صح دوس حفظ
+LOG SoutakFix route decoded=يابطل action=WAKE_BATAL form=يابطل reason=built-in taughtScore=0.189
+[PASS] wake decodes to WAKE norm=«يابطل» -> WAKE_BATAL(يابطل)
+LOG SoutakFix route decoded=ءفتحعلاكسبريس action=افتح على اكسبريس form=ءفتحعلاكسبريس reason=taught-exact taughtScore=1.000
+[PASS] audio teach_full.wav expect TAUGHT norm=«ءفتحعلاكسبريس» -> افتح على اكسبريس(ءفتحعلاكسبريس)
+[PASS] audio teach_full.wav camera NOT opened got=افتح على اكسبريس
+LOG SoutakFix route decoded=علاءكسبيس action=افتح على اكسبريس form=علاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.783 over=NUM_9/كس
+[PASS] audio cmd_ali.wav expect TAUGHT norm=«علاءكسبيس» -> افتح على اكسبريس(ءفتحعلاكسبريس)
+[PASS] audio cmd_ali.wav camera NOT opened got=افتح على اكسبريس
+LOG SoutakFix route decoded=سريس action=افتح على اكسبريس form=افتحعلىاكسبريس storedForm=افتحعلىاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.620
+[PASS] audio cmd_express.wav expect TAUGHT norm=«سريس» -> افتح على اكسبريس(افتحعلىاكسبريس)
+[PASS] audio cmd_express.wav camera NOT opened got=افتح على اكسبريس
+LOG SoutakFix route decoded=ءفتحعلاكسبريس action=افتح على اكسبريس form=ءفتحعلاكسبريس reason=taught-exact taughtScore=1.000
+[PASS] audio teach_fast.wav expect TAUGHT norm=«ءفتحعلاكسبريس» -> افتح على اكسبريس(ءفتحعلاكسبريس)
+[PASS] audio teach_fast.wav camera NOT opened got=افتح على اكسبريس
+LOG SoutakFix route decoded=ءفتحعلاكسيبريس action=افتح على اكسبريس form=ءفتحعلاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.921 over=NUM_9/كس
+[PASS] audio teach_slow.wav expect TAUGHT norm=«ءفتحعلاكسيبريس» -> افتح على اكسبريس(ءفتحعلاكسبريس)
+[PASS] audio teach_slow.wav camera NOT opened got=افتح على اكسبريس
+LOG SoutakFix route decoded=ءفتحعلاكسيبريس action=افتح على اكسبريس form=ءفتحعلاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.921 over=NUM_9/كس
+[PASS] audio teach_pitchup.wav expect TAUGHT norm=«ءفتحعلاكسيبريس» -> افتح على اكسبريس(ءفتحعلاكسبريس)
+[PASS] audio teach_pitchup.wav camera NOT opened got=افتح على اكسبريس
+LOG SoutakFix route decoded=ءفتحعلاكسبريس action=افتح على اكسبريس form=ءفتحعلاكسبريس reason=taught-exact taughtScore=1.000
+[PASS] audio teach_pitchdown.wav expect TAUGHT norm=«ءفتحعلاكسبريس» -> افتح على اكسبريس(ءفتحعلاكسبريس)
+[PASS] audio teach_pitchdown.wav camera NOT opened got=افتح على اكسبريس
+LOG SoutakFix route decoded=ءفتحعلاكسبرس action=افتح على اكسبريس form=ءفتحعلاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.915 over=NUM_9/كس
+[PASS] audio teach_noise10.wav expect TAUGHT norm=«ءفتحعلاكسبرس» -> افتح على اكسبريس(ءفتحعلاكسبريس)
+[PASS] audio teach_noise10.wav camera NOT opened got=افتح على اكسبريس
+LOG SoutakFix route decoded=ءفتحعلاكسبرس action=افتح على اكسبريس form=ءفتحعلاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.915 over=NUM_9/كس
+[PASS] audio teach_noise5.wav expect TAUGHT norm=«ءفتحعلاكسبرس» -> افتح على اكسبريس(ءفتحعلاكسبريس)
+[PASS] audio teach_noise5.wav camera NOT opened got=افتح على اكسبريس
+LOG SoutakFix route decoded=ءفتحلكاميرت action=OPEN_CAMERA form=كامير reason=built-in taughtScore=0.452
+[PASS] audio cmd_camera.wav expect OPEN_CAMERA norm=«ءفتحلكاميرت» -> OPEN_CAMERA(كامير)
+LOG SoutakFix route decoded=علالسوق action=none reason=no-match taughtScore=0.421
+[PASS] audio false_souq.wav expect NOT_TAUGHT norm=«علالسوق» -> null
+LOG SoutakFix route decoded=لجوحلونتاردتوتنروحلسوقبعدلعصا action=none reason=no-match taughtScore=0.160
+[PASS] audio dictation.wav expect NOT_TAUGHT norm=«لجوحلونتاردتوتنروحلسوقبعدلعصا» -> null
+LOG SoutakFix route decoded=يابطلءفتحعلاكسبرس action=افتح على اكسبريس form=ءفتحعلاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.915 over=WAKE_BATAL/يابطل
+[PASS] audio one-breath wake_teach_noise10.wav expect TAUGHT norm=«يابطلءفتحعلاكسبرس» -> افتح على اكسبريس(ءفتحعلاكسبريس)
+LOG SoutakFix route decoded=يابطلنفتحعلاكسبرس action=افتح على اكسبريس form=علاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.876 over=WAKE_BATAL/يابطل
+[PASS] audio one-breath wake_teach_noise5.wav expect TAUGHT norm=«يابطلنفتحعلاكسبرس» -> افتح على اكسبريس(ءفتحعلاكسبريس)
+LOG SoutakFix route decoded=يابطلعلاءكسبيس action=افتح على اكسبريس form=علاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.783 over=WAKE_BATAL/يابطل
+[PASS] audio one-breath wake_cmd_ali_noise10.wav expect TAUGHT norm=«يابطلعلاءكسبيس» -> افتح على اكسبريس(ءفتحعلاكسبريس)
+LOG SoutakFix route decoded=يابطلعلاءجسبيس action=افتح على اكسبريس form=علاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.669 over=WAKE_BATAL/يابطل
+[PASS] audio one-breath wake_cmd_ali_noise5.wav expect TAUGHT norm=«يابطلعلاءجسبيس» -> افتح على اكسبريس(ءفتحعلاكسبريس)
+LOG SoutakFix route decoded=ءفتحعلاكسبريس action=افتح على اكسبريس form=ءفتحعلاكسبريس reason=taught-exact taughtScore=1.000
+[PASS] existing-entry probe «ءفتحعلاكسبريس» -> افتح على اكسبريس(ءفتحعلاكسبريس) storedForm=ءفتحعلاكسبريس
+LOG SoutakFix route decoded=علاكسبريس action=افتح على اكسبريس form=علاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=1.000 over=NUM_9/كس
+[PASS] existing-entry probe «علاكسبريس» -> افتح على اكسبريس(ءفتحعلاكسبريس) storedForm=ءفتحعلاكسبريس
+LOG SoutakFix route decoded=علاءفسبريس action=افتح على اكسبريس form=علاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.786
+[PASS] existing-entry probe «علاءفسبريس» -> افتح على اكسبريس(ءفتحعلاكسبريس) storedForm=ءفتحعلاكسبريس
+LOG SoutakFix route decoded=سبريس action=افتح على اكسبريس form=علاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.656
+[PASS] existing-entry probe «سبريس» -> افتح على اكسبريس(ءفتحعلاكسبريس) storedForm=ءفتحعلاكسبريس
+LOG SoutakFix route decoded=ءفتحعلاكسبريس action=افتح على اكسبريس form=ءفتحعلاكسبريس reason=taught-exact taughtScore=1.000
+[PASS] probe «ءفتحعلاكسبريس» expect TAUGHT -> افتح على اكسبريس(ءفتحعلاكسبريس)
+LOG SoutakFix route decoded=علاكسبريس action=افتح على اكسبريس form=علاكسبريس reason=taught-exact taughtScore=1.000
+[PASS] probe «علاكسبريس» expect TAUGHT -> افتح على اكسبريس(علاكسبريس)
+LOG SoutakFix route decoded=علاءفسبريس action=افتح على اكسبريس form=علاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.786
+[PASS] probe «علاءفسبريس» expect TAUGHT -> افتح على اكسبريس(ءفتحعلاكسبريس)
+LOG SoutakFix route decoded=اكسبريس action=افتح على اكسبريس form=علاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.878 over=NUM_9/كس
+[PASS] probe «اكسبريس» expect TAUGHT -> افتح على اكسبريس(ءفتحعلاكسبريس)
+LOG SoutakFix route decoded=سبريس action=افتح على اكسبريس form=علاكسبريس storedForm=ءفتحعلاكسبريس pkg=com.alibaba.aliexpresshd reason=taught-fuzzy score=0.656
+[PASS] probe «سبريس» expect TAUGHT -> افتح على اكسبريس(ءفتحعلاكسبريس)
+LOG SoutakFix route decoded=يابطلعلاكسبريس action=افتح على اكسبريس form=علاكسبريس reason=taught-exact taughtScore=1.000
+[PASS] probe «يابطلعلاكسبريس» expect TAUGHT -> افتح على اكسبريس(علاكسبريس)
+LOG SoutakFix route decoded=افتحلكمر action=OPEN_CAMERA form=افتحلكمر reason=built-in taughtScore=0.425
+[PASS] probe «افتحلكمر» expect OPEN_CAMERA -> OPEN_CAMERA(افتحلكمر)
+LOG SoutakFix route decoded=كامير action=OPEN_CAMERA form=كامير reason=built-in taughtScore=0.189
+[PASS] probe «كامير» expect OPEN_CAMERA -> OPEN_CAMERA(كامير)
+LOG SoutakFix route decoded=كبر action=OPEN_CAMERA form=كبر reason=built-in taughtScore=0.313
+[PASS] probe «كبر» expect OPEN_CAMERA -> OPEN_CAMERA(كبر)
+LOG SoutakFix route decoded=علىالسوق action=none reason=no-match taughtScore=0.481
+[PASS] probe «علىالسوق» expect NOT_TAUGHT -> null
+LOG SoutakFix route decoded=السوق action=none reason=no-match taughtScore=0.195
+[PASS] probe «السوق» expect NOT_TAUGHT -> null
+LOG SoutakFix route decoded=سبعت action=NUM_7 form=سبعت reason=built-in taughtScore=0.216
+[PASS] probe «سبعت» expect NOT_TAUGHT -> NUM_7(سبعت)
+LOG SoutakFix route decoded=لجوتحلو action=none reason=no-match taughtScore=0.167
+[PASS] probe «لجوتحلو» expect NOT_TAUGHT -> null
+LOG SoutakFix route decoded=يابطل action=WAKE_BATAL form=يابطل reason=built-in taughtScore=0.189
+[PASS] probe «يابطل» expect WAKE -> WAKE_BATAL(يابطل)
+LOG SoutakFix route decoded=يابطلجوحلو action=WAKE_BATAL form=يابطل reason=built-in taughtScore=0.131
+[PASS] probe «يابطللجوحلو» expect NOT_TAUGHT -> WAKE_BATAL(يابطل)
+LOG SoutakFix route decoded=يابطلعلىالسوق action=WAKE_BATAL form=يابطل reason=built-in taughtScore=0.481
+[PASS] probe «يابطلعلىالسوق» expect NOT_TAUGHT -> WAKE_BATAL(يابطل)
+[PASS] rank exact<starts<contains<unrelated 
+[PASS] rtl prefixes once, no reversal 
+[PASS] bg task-removed while enabled -> restart 
+[PASS] bg explicit stop (enabled=false) -> no restart 
+[PASS] bg user pause -> no restart 
+[PASS] bg refusal -> no restart loop 
+LOG SoutakFix route decoded=علاكسبريس action=افتح على اكسبريس form=علاكسبريس reason=taught-exact taughtScore=1.000
+[PASS] bg sequence close UI -> listening -> taught dispatch -> افتح على اكسبريس(علاكسبريس)
+[PASS] bg sequence explicit stop -> no restart, no dispatch 
+SIMULATOR5 pass=55 fail=0

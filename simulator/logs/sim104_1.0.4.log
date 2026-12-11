@@ -1,0 +1,703 @@
+registry entries(forms)=46 clips=[tam, jahez, ma_fahemtesh, ayy_wahed, eid_tani, hader]
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/jni/online-recognizer.cc:Java_com_k2fsa_sherpa_onnx_OnlineRecognizer_newFromFile:332 OnlineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OnlineModelConfig(transducer=OnlineTransducerModelConfig(encoder="", decoder="", joiner=""), paraformer=OnlineParaformerModelConfig(encoder="", decoder=""), wenet_ctc=OnlineWenetCtcModelConfig(model="", chunk_size=16, num_left_chunks=4), zipformer2_ctc=OnlineZipformer2CtcModelConfig(model="/home/hatch/workspace/soutak-kefaya/tree-1.0.3/assets/ousha_sherpa/zipformer_p_arabic_v3.1.int8.onnx"), nemo_ctc=OnlineNeMoCtcModelConfig(model=""), t_one_ctc=OnlineToneCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), provider_config=ProviderConfig(device=0, provider="cpu", cuda_config=CudaConfig(cudnn_conv_algo_search=1), trt_config=TensorrtConfig(trt_max_workspace_size=2147483647, trt_max_partition_iterations=10, trt_min_subgraph_size=5, trt_fp16_enable="True", trt_detailed_build_log="False", trt_engine_cache_enable="True", trt_engine_cache_path=".", trt_timing_cache_enable="True", trt_timing_cache_path=".",trt_dump_subgraphs="False" )), tokens="/home/hatch/workspace/soutak-kefaya/tree-1.0.3/assets/ousha_sherpa/tokens.txt", num_threads=2, warm_up=0, debug=True, model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OnlineLMConfig(model="", scale=1, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1, shallow_fusion=True), endpoint_config=EndpointConfig(rule1=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=2.4, min_utterance_length=0), rule2=EndpointRule(must_contain_nonsilence=True, min_trailing_silence=1.4, min_utterance_length=0), rule3=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=0, min_utterance_length=20)), ctc_fst_decoder_config=OnlineCtcFstDecoderConfig(graph="", max_active=3000), enable_endpoint=False, max_active_paths=4, hotwords_score=1.5, hotwords_file="", decoding_method="greedy_search", blank_penalty=0, temperature_scale=2, rule_fsts="", rule_fars="", reset_encoder=False, hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:276 ---zipformer2_ctc---
+onnx.infer=onnxruntime.quant
+model_type=zipformer2
+model_author=k2-fsa
+comment=streaming ctc zipformer2
+num_encoder_layers=2,2,3,4,3,2
+decode_chunk_len=48
+value_head_dims=12,12,12,12,12,12
+left_context_len=256,128,64,32,64,128
+T=61
+version=1
+query_head_dims=32,32,32,32,32,32
+num_heads=4,4,4,8,4,4
+encoder_dims=192,256,384,512,384,256
+cnn_module_kernels=31,31,15,15,15,31
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 encoder_dims: 192 256 384 512 384 256 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 query_head_dims: 32 32 32 32 32 32 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 value_head_dims: 12 12 12 12 12 12 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 num_heads: 4 4 4 8 4 4 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 num_encoder_layers: 2 2 3 4 3 2 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 cnn_module_kernels: 31 31 15 15 15 31 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 left_context_len: 256 128 64 32 64 128 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:320 T: 61
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:321 decode_chunk_len_: 48
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:322 vocab_size_: 251
+recognizer loaded in 2621ms
+
+===== WAKE VARIANTS (text-level) =====
+[WAKE-TEXT] «تَتَاابَتل» norm=«تابتل» matchAll=[] wakeMatch=null editDistToيابطل=2 candidatesHit=[تابتل]
+[WAKE-TEXT] «يَاابَكَ» norm=«يابك» matchAll=[] wakeMatch=null editDistToيابطل=2 candidatesHit=[يابك]
+[WAKE-TEXT] «ءِيَاابَكَعبُدُوَ» norm=«ءيابكعبدو» matchAll=[] wakeMatch=null editDistToيابطل=5 candidatesHit=[يابك]
+[WAKE-TEXT] «كَاارَبَاا» norm=«كاربا» matchAll=[] wakeMatch=null editDistToيابطل=4 candidatesHit=[كاربا]
+[WAKE-TEXT] «يَاابَطَ» norm=«يابط» matchAll=[] wakeMatch=null editDistToيابطل=1 candidatesHit=[يابط]
+[WAKE-TEXT] «ءِيَاابَلَطَرَ» norm=«ءيابلطر» matchAll=[] wakeMatch=null editDistToيابطل=2 candidatesHit=[يابلطر]
+[WAKE-TEXT] «يَبَطَ» norm=«يبط» matchAll=[] wakeMatch=null editDistToيابطل=2 candidatesHit=[يبط]
+[WAKE-TEXT] «ءِذيَاابَدَ» norm=«ءذيابد» matchAll=[] wakeMatch=null editDistToيابطل=3 candidatesHit=[يابد]
+[WAKE-TEXT] «ءِييَاابَطَلُ» norm=«ءيابطل» matchAll=[WAKE_BATAL(يابطل@1)] wakeMatch=WAKE_BATAL(يابطل@1) editDistToيابطل=0 candidatesHit=[يابط]
+[CASE] polite_wait SHIPPED_103 wav=polite_wait.wav dur=10.65s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=2.7s FEED-START rms=550 mode=COMMAND (echo present)
+  t=3.9s FLUSH 1.90s decoded=«جَااهِز» norm=«جاتز» mode=COMMAND
+  t=3.9s handleRecognized text=«جَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=3.9s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=3.9s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+  t=4.0s FEED-START rms=1616 mode=WAKE (echo present)
+  t=6.1s FLUSH 2.80s decoded=«نَفتَحَلكَاامِۦۦرَت» norm=«نفتحلكاميرت» mode=WAKE
+  t=6.1s handleRecognized text=«نَفتَحَلكَاامِۦۦرَت» norm=«نفتحلكاميرت» match=OPEN_CAMERA(كامير@5) modeBefore=WAKE
+  t=6.1s -> non-wake OPEN_CAMERA in WAKE, ignored
+[RESULT] polite_wait SHIPPED_103 wake=1 dispatch=[] maFahemtesh=1 eidTani=0 jahez=1 misses=1(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=20 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] polite_wait SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 3.9s NO_MATCH in COMMAND norm=«جاتز» -> ma_fahemtesh + WAKE, 3.9s CLIP ma_fahemtesh (1200ms), 6.1s IGNORED non-wake OPEN_CAMERA in WAKE] utterances=[ءِيَاابَطَل, جَااهِز, نَفتَحَلكَاامِۦۦرَت]
+[CASE] polite_wait INTENDED_104 wav=polite_wait.wav dur=10.65s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=4.1s FEED-START rms=5556 mode=COMMAND
+  t=4.4s FEED-START rms=5252 mode=COMMAND
+  t=6.1s FLUSH 2.60s decoded=«ءَفتَحَلكَمِۦۦرَت» norm=«ءفتحلكميرت» mode=COMMAND
+  t=6.1s handleRecognized text=«ءَفتَحَلكَمِۦۦرَت» norm=«ءفتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=COMMAND
+  t=6.1s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=6.1s CLIP tam dur=600ms muteUntil=7.0s
+[RESULT] polite_wait INTENDED_104 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=18 echoFrames=14 flushes=2 droppedShort=0 finalMode=WAKE
+[RESULT] polite_wait INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 6.1s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 6.1s CLIP tam (600ms)] utterances=[ءِيَاابَطَل, ءَفتَحَلكَمِۦۦرَت]
+  [ASSERT] ok   SHIPPED polite reproduces field bug: echo kills COMMAND, no dispatch
+  [ASSERT] ok   104 polite dispatches OPEN_CAMERA, no ma_fahemtesh
+[CASE] immediate SHIPPED_103 wav=immediate.wav dur=9.55s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=2.7s FEED-START rms=550 mode=COMMAND (echo present)
+  t=5.0s FLUSH 3.00s decoded=«هِرتَححَلكَمِۦۦرَت» norm=«ترتحلكميرت» mode=COMMAND
+  t=5.0s handleRecognized text=«هِرتَححَلكَمِۦۦرَت» norm=«ترتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=COMMAND
+  t=5.0s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=5.0s CLIP tam dur=600ms (no mute, shipped)
+  t=5.1s FEED-START rms=984 mode=WAKE (echo present)
+  t=6.2s FLUSH 1.80s decoded=«تَتَمَاا» norm=«تما» mode=WAKE
+  t=6.2s handleRecognized text=«تَتَمَاا» norm=«تما» match=null modeBefore=WAKE
+  t=6.2s -> no match in WAKE, silent
+[RESULT] immediate SHIPPED_103 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=14 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] immediate SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 5.0s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 5.0s CLIP tam (600ms), 6.2s NO_MATCH in WAKE norm=«تما» (silent)] utterances=[ءِيَاابَطَل, هِرتَححَلكَمِۦۦرَت, تَتَمَاا]
+[CASE] immediate INTENDED_104 wav=immediate.wav dur=9.55s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=3.7s FEED-START rms=1536 mode=COMMAND
+  t=5.0s FLUSH 1.50s decoded=«تُكَاامِۦۦرَ» norm=«تكامير» mode=COMMAND
+  t=5.0s handleRecognized text=«تُكَاامِۦۦرَ» norm=«تكامير» match=OPEN_CAMERA(كامير@1) modeBefore=COMMAND
+  t=5.0s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=5.0s CLIP tam dur=600ms muteUntil=5.9s
+[RESULT] immediate INTENDED_104 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=18 echoFrames=14 flushes=2 droppedShort=0 finalMode=WAKE
+[RESULT] immediate INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 5.0s DISPATCH OPEN_CAMERA form=«كامير» -> WAKE, 5.0s CLIP tam (600ms)] utterances=[ءِيَاابَطَل, تُكَاامِۦۦرَ]
+  [ASSERT] ok   104 immediate (over jahez) still dispatches
+[CASE] immediate_after SHIPPED_103 wav=immediate_after.wav dur=10.15s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=2.7s FEED-START rms=550 mode=COMMAND (echo present)
+  t=3.6s FEED-START rms=5556 mode=COMMAND
+  t=3.9s FEED-START rms=5252 mode=COMMAND
+  t=5.6s FLUSH 3.60s decoded=«جَااهِزءَفتَحلكَمِۦۦرَت» norm=«جاتزءفتحلكميرت» mode=COMMAND
+  t=5.6s handleRecognized text=«جَااهِزءَفتَحلكَمِۦۦرَت» norm=«جاتزءفتحلكميرت» match=OPEN_CAMERA(كمير@9) modeBefore=COMMAND
+  t=5.6s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=5.6s CLIP tam dur=600ms (no mute, shipped)
+  t=5.7s FEED-START rms=984 mode=WAKE (echo present)
+  t=6.8s FLUSH 1.80s decoded=«تَتَمَاا» norm=«تما» mode=WAKE
+  t=6.8s handleRecognized text=«تَتَمَاا» norm=«تما» match=null modeBefore=WAKE
+  t=6.8s -> no match in WAKE, silent
+[RESULT] immediate_after SHIPPED_103 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=14 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] immediate_after SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 5.6s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 5.6s CLIP tam (600ms), 6.8s NO_MATCH in WAKE norm=«تما» (silent)] utterances=[ءِيَاابَطَل, جَااهِزءَفتَحلكَمِۦۦرَت, تَتَمَاا]
+[CASE] immediate_after INTENDED_104 wav=immediate_after.wav dur=10.15s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=3.7s FEED-START rms=3815 mode=COMMAND
+  t=3.9s FEED-START rms=5252 mode=COMMAND
+  t=5.6s FLUSH 2.10s decoded=«فَفتَحَلكَمِۦۦرَت» norm=«فتحلكميرت» mode=COMMAND
+  t=5.6s handleRecognized text=«فَفتَحَلكَمِۦۦرَت» norm=«فتحلكميرت» match=OPEN_CAMERA(كمير@4) modeBefore=COMMAND
+  t=5.6s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=5.6s CLIP tam dur=600ms muteUntil=6.5s
+[RESULT] immediate_after INTENDED_104 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=18 echoFrames=14 flushes=2 droppedShort=0 finalMode=WAKE
+[RESULT] immediate_after INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 5.6s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 5.6s CLIP tam (600ms)] utterances=[ءِيَاابَطَل, فَفتَحَلكَمِۦۦرَت]
+  [ASSERT] ok   104 immediate_after dispatches
+[CASE] split_0.9 SHIPPED_103 wav=split_0.9.wav dur=11.55s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=2.7s FEED-START rms=550 mode=COMMAND (echo present)
+  t=3.9s FLUSH 1.90s decoded=«جَااهِز» norm=«جاتز» mode=COMMAND
+  t=3.9s handleRecognized text=«جَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=3.9s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=3.9s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+  t=4.0s FEED-START rms=1616 mode=WAKE (echo present)
+  t=5.3s FEED-START rms=5252 mode=WAKE
+  t=7.0s FLUSH 3.70s decoded=«نَفَهِمتَشتَححَلكَمِۦۦرَت» norm=«نفتمتشتحلكميرت» mode=WAKE
+  t=7.0s handleRecognized text=«نَفَهِمتَشتَححَلكَمِۦۦرَت» norm=«نفتمتشتحلكميرت» match=OPEN_CAMERA(كمير@9) modeBefore=WAKE
+  t=7.0s -> non-wake OPEN_CAMERA in WAKE, ignored
+[RESULT] split_0.9 SHIPPED_103 wake=1 dispatch=[] maFahemtesh=1 eidTani=0 jahez=1 misses=1(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=20 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] split_0.9 SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 3.9s NO_MATCH in COMMAND norm=«جاتز» -> ma_fahemtesh + WAKE, 3.9s CLIP ma_fahemtesh (1200ms), 7.0s IGNORED non-wake OPEN_CAMERA in WAKE] utterances=[ءِيَاابَطَل, جَااهِز, نَفَهِمتَشتَححَلكَمِۦۦرَت]
+[CASE] split_0.9 INTENDED_104 wav=split_0.9.wav dur=11.55s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=4.1s FEED-START rms=5556 mode=COMMAND
+  t=4.9s FLUSH 1.40s decoded=«ءَف» norm=«ءف» mode=COMMAND
+  t=4.9s handleRecognized text=«ءَف» norm=«ءف» match=null modeBefore=COMMAND
+  t=4.9s -> MISS 1, stay COMMAND (silent hint, no clip)
+  t=5.3s FEED-START rms=5252 mode=COMMAND
+  t=7.0s FLUSH 2.40s decoded=«تَلَححَلكَاامِۦۦرَت» norm=«تلحلكاميرت» mode=COMMAND
+  t=7.0s handleRecognized text=«تَلَححَلكَاامِۦۦرَت» norm=«تلحلكاميرت» match=OPEN_CAMERA(كامير@4) modeBefore=COMMAND
+  t=7.0s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=7.0s CLIP tam dur=600ms muteUntil=7.9s
+[RESULT] split_0.9 INTENDED_104 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=1(survived=1) echoIgnored=0 timeouts=0 mutedFrames=18 echoFrames=14 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] split_0.9 INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 4.9s MISS 1/2 norm=«ءف» -> stay COMMAND, silent hint, 7.0s DISPATCH OPEN_CAMERA form=«كامير» -> WAKE, 7.0s CLIP tam (600ms)] utterances=[ءِيَاابَطَل, ءَف, تَلَححَلكَاامِۦۦرَت]
+  [ASSERT] ok   SHIPPED split: first half miss kills COMMAND
+  [ASSERT] ok   104 split: miss survived, second half dispatches
+[CASE] echo_only SHIPPED_103 wav=echo_only.wav dur=17.00s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=2.7s FEED-START rms=550 mode=COMMAND (echo present)
+  t=3.9s FLUSH 1.90s decoded=«جَااهِز» norm=«جاتز» mode=COMMAND
+  t=3.9s handleRecognized text=«جَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=3.9s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=3.9s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+  t=4.0s FEED-START rms=1616 mode=WAKE (echo present)
+  t=5.8s FLUSH 2.50s decoded=«مَاافَهِمتَش» norm=«مافتمتش» mode=WAKE
+  t=5.8s handleRecognized text=«مَاافَهِمتَش» norm=«مافتمتش» match=null modeBefore=WAKE
+  t=5.8s -> no match in WAKE, silent
+[RESULT] echo_only SHIPPED_103 wake=1 dispatch=[] maFahemtesh=1 eidTani=0 jahez=1 misses=1(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=20 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] echo_only SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 3.9s NO_MATCH in COMMAND norm=«جاتز» -> ma_fahemtesh + WAKE, 3.9s CLIP ma_fahemtesh (1200ms), 5.8s NO_MATCH in WAKE norm=«مافتمتش» (silent)] utterances=[ءِيَاابَطَل, جَااهِز, مَاافَهِمتَش]
+[CASE] echo_only INTENDED_104 wav=echo_only.wav dur=17.00s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=8.7s CLIP eid_tani dur=1440ms muteUntil=10.44s
+  t=12.7s COMMAND timeout (>10s since lastHeard) -> WAKE
+[RESULT] echo_only INTENDED_104 wake=1 dispatch=[] maFahemtesh=0 eidTani=1 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=1 mutedFrames=27 echoFrames=23 flushes=1 droppedShort=0 finalMode=WAKE
+[RESULT] echo_only INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 8.7s EID_TANI prompt, 8.7s CLIP eid_tani (1440ms), 12.7s COMMAND_TIMEOUT] utterances=[ءِيَاابَطَل]
+  [ASSERT] ok   SHIPPED echo_only: echo -> ma_fahemtesh, window dead before timeout
+  [ASSERT] ok   104 echo_only: silent, eid_tani at 6s, timeout at 10s -> WAKE
+[CASE] echo_only_gain0.25 SHIPPED_103 wav=echo_only.wav dur=17.00s dictation=false echo=true gain=0.25
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=2.8s FEED-START rms=1127 mode=COMMAND (echo present)
+  t=3.8s FLUSH 1.70s decoded=«جَجَااهِز» norm=«جاتز» mode=COMMAND
+  t=3.8s handleRecognized text=«جَجَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=3.8s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=3.8s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+  t=3.9s FEED-START rms=807 mode=WAKE (echo present)
+  t=5.3s FLUSH 2.10s decoded=«مَاافَهِمتِش» norm=«مافتمتش» mode=WAKE
+  t=5.3s handleRecognized text=«مَاافَهِمتِش» norm=«مافتمتش» match=null modeBefore=WAKE
+  t=5.3s -> no match in WAKE, silent
+[RESULT] echo_only_gain0.25 SHIPPED_103 wake=1 dispatch=[] maFahemtesh=1 eidTani=0 jahez=1 misses=1(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=20 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] echo_only_gain0.25 SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 3.8s NO_MATCH in COMMAND norm=«جاتز» -> ma_fahemtesh + WAKE, 3.8s CLIP ma_fahemtesh (1200ms), 5.3s NO_MATCH in WAKE norm=«مافتمتش» (silent)] utterances=[ءِيَاابَطَل, جَجَااهِز, مَاافَهِمتِش]
+[CASE] echo_only_gain0.25 INTENDED_104 wav=echo_only.wav dur=17.00s dictation=false echo=true gain=0.25
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=8.7s CLIP eid_tani dur=1440ms muteUntil=10.44s
+  t=12.7s COMMAND timeout (>10s since lastHeard) -> WAKE
+[RESULT] echo_only_gain0.25 INTENDED_104 wake=1 dispatch=[] maFahemtesh=0 eidTani=1 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=1 mutedFrames=27 echoFrames=23 flushes=1 droppedShort=0 finalMode=WAKE
+[RESULT] echo_only_gain0.25 INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 8.7s EID_TANI prompt, 8.7s CLIP eid_tani (1440ms), 12.7s COMMAND_TIMEOUT] utterances=[ءِيَاابَطَل]
+  [ASSERT] ok   104 echo_only gain 0.25: mute holds, timeout path
+[CASE] echo_only_gain1.0 SHIPPED_103 wav=echo_only.wav dur=17.00s dictation=false echo=true gain=1.00
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=2.7s FEED-START rms=1102 mode=COMMAND (echo present)
+  t=3.9s FLUSH 1.90s decoded=«جَااهِز» norm=«جاتز» mode=COMMAND
+  t=3.9s handleRecognized text=«جَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=3.9s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=3.9s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+  t=4.0s FEED-START rms=3234 mode=WAKE (echo present)
+  t=5.8s FLUSH 2.50s decoded=«مَاافَهِمتَش» norm=«مافتمتش» mode=WAKE
+  t=5.8s handleRecognized text=«مَاافَهِمتَش» norm=«مافتمتش» match=null modeBefore=WAKE
+  t=5.8s -> no match in WAKE, silent
+[RESULT] echo_only_gain1.0 SHIPPED_103 wake=1 dispatch=[] maFahemtesh=1 eidTani=0 jahez=1 misses=1(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=20 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] echo_only_gain1.0 SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 3.9s NO_MATCH in COMMAND norm=«جاتز» -> ma_fahemtesh + WAKE, 3.9s CLIP ma_fahemtesh (1200ms), 5.8s NO_MATCH in WAKE norm=«مافتمتش» (silent)] utterances=[ءِيَاابَطَل, جَااهِز, مَاافَهِمتَش]
+[CASE] echo_only_gain1.0 INTENDED_104 wav=echo_only.wav dur=17.00s dictation=false echo=true gain=1.00
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=8.7s CLIP eid_tani dur=1440ms muteUntil=10.44s
+  t=12.7s COMMAND timeout (>10s since lastHeard) -> WAKE
+[RESULT] echo_only_gain1.0 INTENDED_104 wake=1 dispatch=[] maFahemtesh=0 eidTani=1 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=1 mutedFrames=27 echoFrames=23 flushes=1 droppedShort=0 finalMode=WAKE
+[RESULT] echo_only_gain1.0 INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 8.7s EID_TANI prompt, 8.7s CLIP eid_tani (1440ms), 12.7s COMMAND_TIMEOUT] utterances=[ءِيَاابَطَل]
+  [ASSERT] ok   104 echo_only gain 1.0: mute holds, timeout path
+[CASE] miss_then_retry SHIPPED_103 wav=miss_then_retry.wav dur=13.25s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=2.7s FEED-START rms=550 mode=COMMAND (echo present)
+  t=3.9s FLUSH 1.90s decoded=«جَااهِز» norm=«جاتز» mode=COMMAND
+  t=3.9s handleRecognized text=«جَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=3.9s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=3.9s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+  t=4.0s FEED-START rms=1616 mode=WAKE (echo present)
+  t=5.8s FLUSH 2.50s decoded=«نَفَهِمتَش» norm=«نفتمتش» mode=WAKE
+  t=5.8s handleRecognized text=«نَفَهِمتَش» norm=«نفتمتش» match=null modeBefore=WAKE
+  t=5.8s -> no match in WAKE, silent
+  t=6.7s FEED-START rms=5556 mode=WAKE
+  t=7.0s FEED-START rms=5252 mode=WAKE
+  t=8.7s FLUSH 2.70s decoded=«ءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» mode=WAKE
+  t=8.7s handleRecognized text=«ءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=WAKE
+  t=8.7s -> non-wake OPEN_CAMERA in WAKE, ignored
+[RESULT] miss_then_retry SHIPPED_103 wake=1 dispatch=[] maFahemtesh=1 eidTani=0 jahez=1 misses=1(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=20 flushes=4 droppedShort=0 finalMode=WAKE
+[RESULT] miss_then_retry SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 3.9s NO_MATCH in COMMAND norm=«جاتز» -> ma_fahemtesh + WAKE, 3.9s CLIP ma_fahemtesh (1200ms), 5.8s NO_MATCH in WAKE norm=«نفتمتش» (silent), 8.7s IGNORED non-wake OPEN_CAMERA in WAKE] utterances=[ءِيَاابَطَل, جَااهِز, نَفَهِمتَش, ءَفتَحلكَمِۦۦرَت]
+[CASE] miss_then_retry INTENDED_104 wav=miss_then_retry.wav dur=13.25s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=4.1s FEED-START rms=5556 mode=COMMAND
+  t=4.9s FLUSH 1.40s decoded=«ءَف» norm=«ءف» mode=COMMAND
+  t=4.9s handleRecognized text=«ءَف» norm=«ءف» match=null modeBefore=COMMAND
+  t=4.9s -> MISS 1, stay COMMAND (silent hint, no clip)
+  t=6.7s FEED-START rms=5556 mode=COMMAND
+  t=7.0s FEED-START rms=5252 mode=COMMAND
+  t=8.7s FLUSH 2.70s decoded=«ءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» mode=COMMAND
+  t=8.7s handleRecognized text=«ءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=COMMAND
+  t=8.7s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=8.7s CLIP tam dur=600ms muteUntil=9.6s
+[RESULT] miss_then_retry INTENDED_104 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=1(survived=1) echoIgnored=0 timeouts=0 mutedFrames=18 echoFrames=14 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] miss_then_retry INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 4.9s MISS 1/2 norm=«ءف» -> stay COMMAND, silent hint, 8.7s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 8.7s CLIP tam (600ms)] utterances=[ءِيَاابَطَل, ءَف, ءَفتَحلكَمِۦۦرَت]
+  [ASSERT] ok   SHIPPED miss_then_retry: retry ignored in WAKE
+  [ASSERT] ok   104 miss_then_retry dispatches on retry
+[CASE] two_misses_then_cmd SHIPPED_103 wav=two_misses_then_cmd.wav dur=15.85s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=2.7s FEED-START rms=550 mode=COMMAND (echo present)
+  t=3.9s FLUSH 1.90s decoded=«جَااهِز» norm=«جاتز» mode=COMMAND
+  t=3.9s handleRecognized text=«جَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=3.9s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=3.9s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+  t=4.0s FEED-START rms=1616 mode=WAKE (echo present)
+  t=5.8s FLUSH 2.50s decoded=«نَفَهِمتَش» norm=«نفتمتش» mode=WAKE
+  t=5.8s handleRecognized text=«نَفَهِمتَش» norm=«نفتمتش» match=null modeBefore=WAKE
+  t=5.8s -> no match in WAKE, silent
+  t=6.7s FEED-START rms=5556 mode=WAKE
+  t=7.5s FLUSH 1.50s decoded=«ءَف» norm=«ءف» mode=WAKE
+  t=7.5s handleRecognized text=«ءَف» norm=«ءف» match=null modeBefore=WAKE
+  t=7.5s -> no match in WAKE, silent
+  t=9.3s FEED-START rms=5556 mode=WAKE
+  t=9.6s FEED-START rms=5252 mode=WAKE
+  t=11.3s FLUSH 2.70s decoded=«ءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» mode=WAKE
+  t=11.3s handleRecognized text=«ءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=WAKE
+  t=11.3s -> non-wake OPEN_CAMERA in WAKE, ignored
+[RESULT] two_misses_then_cmd SHIPPED_103 wake=1 dispatch=[] maFahemtesh=1 eidTani=0 jahez=1 misses=1(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=20 flushes=5 droppedShort=0 finalMode=WAKE
+[RESULT] two_misses_then_cmd SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 3.9s NO_MATCH in COMMAND norm=«جاتز» -> ma_fahemtesh + WAKE, 3.9s CLIP ma_fahemtesh (1200ms), 5.8s NO_MATCH in WAKE norm=«نفتمتش» (silent), 7.5s NO_MATCH in WAKE norm=«ءف» (silent), 11.3s IGNORED non-wake OPEN_CAMERA in WAKE] utterances=[ءِيَاابَطَل, جَااهِز, نَفَهِمتَش, ءَف, ءَفتَحلكَمِۦۦرَت]
+[CASE] two_misses_then_cmd INTENDED_104 wav=two_misses_then_cmd.wav dur=15.85s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=4.1s FEED-START rms=5556 mode=COMMAND
+  t=4.9s FLUSH 1.40s decoded=«ءَف» norm=«ءف» mode=COMMAND
+  t=4.9s handleRecognized text=«ءَف» norm=«ءف» match=null modeBefore=COMMAND
+  t=4.9s -> MISS 1, stay COMMAND (silent hint, no clip)
+  t=6.7s FEED-START rms=5556 mode=COMMAND
+  t=7.5s FLUSH 1.50s decoded=«ءَف» norm=«ءف» mode=COMMAND
+  t=7.5s handleRecognized text=«ءَف» norm=«ءف» match=null modeBefore=COMMAND
+  t=7.5s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=7.5s CLIP ma_fahemtesh dur=1200ms muteUntil=9.0s
+  t=9.3s FEED-START rms=5556 mode=WAKE
+  t=9.6s FEED-START rms=5252 mode=WAKE
+  t=11.3s FLUSH 2.50s decoded=«ءَفتَحَلكَاامِۦۦرَت» norm=«ءفتحلكاميرت» mode=WAKE
+  t=11.3s handleRecognized text=«ءَفتَحَلكَاامِۦۦرَت» norm=«ءفتحلكاميرت» match=OPEN_CAMERA(كامير@5) modeBefore=WAKE
+  t=11.3s -> non-wake OPEN_CAMERA in WAKE, ignored
+[RESULT] two_misses_then_cmd INTENDED_104 wake=1 dispatch=[] maFahemtesh=1 eidTani=0 jahez=1 misses=2(survived=1) echoIgnored=0 timeouts=0 mutedFrames=24 echoFrames=20 flushes=4 droppedShort=0 finalMode=WAKE
+[RESULT] two_misses_then_cmd INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 4.9s MISS 1/2 norm=«ءف» -> stay COMMAND, silent hint, 7.5s NO_MATCH in COMMAND norm=«ءف» -> ma_fahemtesh + WAKE (misses exhausted), 7.5s CLIP ma_fahemtesh (1200ms), 11.3s IGNORED non-wake OPEN_CAMERA in WAKE] utterances=[ءِيَاابَطَل, ءَف, ءَف, ءَفتَحَلكَاامِۦۦرَت]
+  [ASSERT] ok   104 two misses: gives up (ma_fahemtesh+WAKE), later command ignored
+[CASE] onebreath SHIPPED_103 wav=onebreath.wav dur=8.53s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=661 mode=WAKE
+  t=4.0s FLUSH 3.50s decoded=«يَاابَطَرَءَفتَحَلكَاامِۦۦرَت» norm=«يابطرءفتحلكاميرت» mode=WAKE
+  t=4.0s handleRecognized text=«يَاابَطَرَءَفتَحَلكَاامِۦۦرَت» norm=«يابطرءفتحلكاميرت» match=OPEN_CAMERA(كامير@10) modeBefore=WAKE
+  t=4.0s -> non-wake OPEN_CAMERA in WAKE, ignored
+  t=4.0s one-breath remainder=«ءفتحلكاميرت» rematch=OPEN_CAMERA(كامير@5)
+  t=4.0s -> DISPATCH(one-breath) OPEN_CAMERA, mode=WAKE
+  t=4.0s CLIP tam dur=600ms (no mute, shipped)
+  t=4.1s FEED-START rms=984 mode=WAKE (echo present)
+  t=5.2s FLUSH 1.80s decoded=«تَتَمَاا» norm=«تما» mode=WAKE
+  t=5.2s handleRecognized text=«تَتَمَاا» norm=«تما» match=null modeBefore=WAKE
+  t=5.2s -> no match in WAKE, silent
+[RESULT] onebreath SHIPPED_103 wake=0 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=0 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=6 flushes=2 droppedShort=0 finalMode=WAKE
+[RESULT] onebreath SHIPPED_103 events=[4.0s IGNORED non-wake OPEN_CAMERA in WAKE, 4.0s DISPATCH(one-breath) OPEN_CAMERA form=«كامير» -> WAKE, 4.0s CLIP tam (600ms), 5.2s NO_MATCH in WAKE norm=«تما» (silent)] utterances=[يَاابَطَرَءَفتَحَلكَاامِۦۦرَت, تَتَمَاا]
+[CASE] onebreath INTENDED_104 wav=onebreath.wav dur=8.53s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=661 mode=WAKE
+  t=4.0s FLUSH 3.50s decoded=«يَاابَطَرَءَفتَحَلكَاامِۦۦرَت» norm=«يابطرءفتحلكاميرت» mode=WAKE
+  t=4.0s handleRecognized text=«يَاابَطَرَءَفتَحَلكَاامِۦۦرَت» norm=«يابطرءفتحلكاميرت» match=OPEN_CAMERA(كامير@10) modeBefore=WAKE
+  t=4.0s -> non-wake OPEN_CAMERA in WAKE, ignored
+  t=4.0s one-breath remainder=«ءفتحلكاميرت» rematch=OPEN_CAMERA(كامير@5)
+  t=4.0s -> DISPATCH(one-breath) OPEN_CAMERA, mode=WAKE
+  t=4.0s CLIP tam dur=600ms muteUntil=4.9s
+[RESULT] onebreath INTENDED_104 wake=0 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=0 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=8 echoFrames=6 flushes=1 droppedShort=0 finalMode=WAKE
+[RESULT] onebreath INTENDED_104 events=[4.0s IGNORED non-wake OPEN_CAMERA in WAKE, 4.0s DISPATCH(one-breath) OPEN_CAMERA form=«كامير» -> WAKE, 4.0s CLIP tam (600ms)] utterances=[يَاابَطَرَءَفتَحَلكَاامِۦۦرَت]
+  [ASSERT] ok   SHIPPED onebreath dispatches via remainder; jahez never plays (match() picks OPEN_CAMERA first)
+  [ASSERT] ok   104 onebreath dispatches
+[CASE] polite_noise_snr10 SHIPPED_103 wav=polite_noise_snr10.wav dur=10.65s dictation=false echo=true gain=0.50
+  t=1.3s FEED-START rms=4864 mode=WAKE
+  t=1.8s FEED-START rms=4504 mode=WAKE
+  t=2.5s FLUSH 1.90s decoded=«ءِيَاابَطَن» norm=«ءيابطن» mode=WAKE
+  t=2.5s handleRecognized text=«ءِيَاابَطَن» norm=«ءيابطن» match=WAKE_BATAL(يابطن@1) modeBefore=WAKE
+  t=2.5s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.5s one-breath remainder=«ء» rematch=null
+  t=2.8s FEED-START rms=4058 mode=COMMAND (echo present)
+  t=3.0s FEED-START rms=3479 mode=COMMAND (echo present)
+  t=3.7s FLUSH 1.60s decoded=«شَرَحِس» norm=«شرحس» mode=COMMAND
+  t=3.7s handleRecognized text=«شَرَحِس» norm=«شرحس» match=null modeBefore=COMMAND
+  t=3.7s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=3.7s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+  t=3.9s FEED-START rms=3670 mode=WAKE (echo present)
+  t=4.1s FEED-START rms=6307 mode=WAKE (echo present)
+  t=4.4s FEED-START rms=5972 mode=WAKE (echo present)
+  t=4.6s FEED-START rms=3531 mode=WAKE (echo present)
+  t=4.9s FEED-START rms=6742 mode=WAKE (echo present)
+  t=6.0s FLUSH 2.80s decoded=«مَنَءَفتَححَلجَاامِۦۦرَت» norm=«منءفتحلجاميرت» mode=WAKE
+  t=6.0s handleRecognized text=«مَنَءَفتَححَلجَاامِۦۦرَت» norm=«منءفتحلجاميرت» match=null modeBefore=WAKE
+  t=6.0s -> no match in WAKE, silent
+[RESULT] polite_noise_snr10 SHIPPED_103 wake=1 dispatch=[] maFahemtesh=1 eidTani=0 jahez=1 misses=1(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=20 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] polite_noise_snr10 SHIPPED_103 events=[2.5s WAKE WAKE_BATAL form=«يابطن» -> jahez, COMMAND, 2.5s CLIP jahez (720ms), 3.7s NO_MATCH in COMMAND norm=«شرحس» -> ma_fahemtesh + WAKE, 3.7s CLIP ma_fahemtesh (1200ms), 6.0s NO_MATCH in WAKE norm=«منءفتحلجاميرت» (silent)] utterances=[ءِيَاابَطَن, شَرَحِس, مَنَءَفتَححَلجَاامِۦۦرَت]
+[CASE] polite_noise_snr10 INTENDED_104 wav=polite_noise_snr10.wav dur=10.65s dictation=false echo=true gain=0.50
+  t=1.3s FEED-START rms=4864 mode=WAKE
+  t=1.8s FEED-START rms=4504 mode=WAKE
+  t=2.5s FLUSH 1.90s decoded=«ءِيَاابَطَن» norm=«ءيابطن» mode=WAKE
+  t=2.5s handleRecognized text=«ءِيَاابَطَن» norm=«ءيابطن» match=WAKE_BATAL(يابطن@1) modeBefore=WAKE
+  t=2.5s CLIP jahez dur=720ms muteUntil=3.52s
+  t=2.5s one-breath remainder=«ء» rematch=null
+  t=4.1s FEED-START rms=5888 mode=COMMAND
+  t=4.4s FEED-START rms=5576 mode=COMMAND
+  t=4.6s FEED-START rms=3518 mode=COMMAND
+  t=4.9s FEED-START rms=6725 mode=COMMAND
+  t=6.0s FLUSH 2.60s decoded=«ءَنَفتَحلكَمِۦۦرَت» norm=«ءنفتحلكميرت» mode=COMMAND
+  t=6.0s handleRecognized text=«ءَنَفتَحلكَمِۦۦرَت» norm=«ءنفتحلكميرت» match=OPEN_CAMERA(كمير@6) modeBefore=COMMAND
+  t=6.0s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=6.0s CLIP tam dur=600ms muteUntil=6.9s
+[RESULT] polite_noise_snr10 INTENDED_104 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=18 echoFrames=14 flushes=2 droppedShort=0 finalMode=WAKE
+[RESULT] polite_noise_snr10 INTENDED_104 events=[2.5s WAKE WAKE_BATAL form=«يابطن» -> jahez, COMMAND, 2.5s CLIP jahez (720ms), 6.0s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 6.0s CLIP tam (600ms)] utterances=[ءِيَاابَطَن, ءَنَفتَحلكَمِۦۦرَت]
+  [ASSERT] ok   104 polite SNR+10 dispatches
+[CASE] polite_noise_snr5 SHIPPED_103 wav=polite_noise_snr5.wav dur=10.65s dictation=false echo=true gain=0.50
+  t=1.3s FEED-START rms=6500 mode=WAKE
+  t=1.8s FEED-START rms=5960 mode=WAKE
+  t=2.5s FLUSH 1.90s decoded=«ءِييَاابَطَر» norm=«ءيابطر» mode=WAKE
+  t=2.5s handleRecognized text=«ءِييَاابَطَر» norm=«ءيابطر» match=WAKE_BATAL(يابطر@1) modeBefore=WAKE
+  t=2.5s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.5s one-breath remainder=«ء» rematch=null
+  t=4.1s FEED-START rms=6269 mode=COMMAND
+  t=4.4s FEED-START rms=6046 mode=COMMAND
+  t=4.7s FEED-START rms=6104 mode=COMMAND
+  t=4.9s FEED-START rms=6862 mode=COMMAND
+  t=5.9s FLUSH 2.50s decoded=«ءَنَفتَحلكَمِۦۦرَت» norm=«ءنفتحلكميرت» mode=COMMAND
+  t=5.9s handleRecognized text=«ءَنَفتَحلكَمِۦۦرَت» norm=«ءنفتحلكميرت» match=OPEN_CAMERA(كمير@6) modeBefore=COMMAND
+  t=5.9s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=5.9s CLIP tam dur=600ms (no mute, shipped)
+[RESULT] polite_noise_snr5 SHIPPED_103 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=14 flushes=2 droppedShort=0 finalMode=WAKE
+[RESULT] polite_noise_snr5 SHIPPED_103 events=[2.5s WAKE WAKE_BATAL form=«يابطر» -> jahez, COMMAND, 2.5s CLIP jahez (720ms), 5.9s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 5.9s CLIP tam (600ms)] utterances=[ءِييَاابَطَر, ءَنَفتَحلكَمِۦۦرَت]
+[CASE] polite_noise_snr5 INTENDED_104 wav=polite_noise_snr5.wav dur=10.65s dictation=false echo=true gain=0.50
+  t=1.3s FEED-START rms=6500 mode=WAKE
+  t=1.8s FEED-START rms=5960 mode=WAKE
+  t=2.5s FLUSH 1.90s decoded=«ءِييَاابَطَر» norm=«ءيابطر» mode=WAKE
+  t=2.5s handleRecognized text=«ءِييَاابَطَر» norm=«ءيابطر» match=WAKE_BATAL(يابطر@1) modeBefore=WAKE
+  t=2.5s CLIP jahez dur=720ms muteUntil=3.52s
+  t=2.5s one-breath remainder=«ء» rematch=null
+  t=4.1s FEED-START rms=6269 mode=COMMAND
+  t=4.4s FEED-START rms=6046 mode=COMMAND
+  t=4.7s FEED-START rms=6104 mode=COMMAND
+  t=4.9s FEED-START rms=6862 mode=COMMAND
+  t=5.9s FLUSH 2.50s decoded=«ءَءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» mode=COMMAND
+  t=5.9s handleRecognized text=«ءَءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=COMMAND
+  t=5.9s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=5.9s CLIP tam dur=600ms muteUntil=6.8s
+[RESULT] polite_noise_snr5 INTENDED_104 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=18 echoFrames=14 flushes=2 droppedShort=0 finalMode=WAKE
+[RESULT] polite_noise_snr5 INTENDED_104 events=[2.5s WAKE WAKE_BATAL form=«يابطر» -> jahez, COMMAND, 2.5s CLIP jahez (720ms), 5.9s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 5.9s CLIP tam (600ms)] utterances=[ءِييَاابَطَر, ءَءَفتَحلكَمِۦۦرَت]
+[CASE] nonwake SHIPPED_103 wav=nonwake.wav dur=10.11s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=731 mode=WAKE
+  t=4.6s FEED-START rms=5089 mode=WAKE
+  t=5.5s FLUSH 5.00s decoded=«لجَوحَلوَننَهَاارِدَتِوَاانَاامَبسُۥۥطَوِۦۦ» norm=«لجوحلونتاردتوانامبسوطوي» mode=WAKE
+  t=5.5s handleRecognized text=«لجَوحَلوَننَهَاارِدَتِوَاانَاامَبسُۥۥطَوِۦۦ» norm=«لجوحلونتاردتوانامبسوطوي» match=null modeBefore=WAKE
+  t=5.5s -> no match in WAKE, silent
+[RESULT] nonwake SHIPPED_103 wake=0 dispatch=[] maFahemtesh=0 eidTani=0 jahez=0 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=0 flushes=1 droppedShort=0 finalMode=WAKE
+[RESULT] nonwake SHIPPED_103 events=[5.5s NO_MATCH in WAKE norm=«لجوحلونتاردتوانامبسوطوي» (silent)] utterances=[لجَوحَلوَننَهَاارِدَتِوَاانَاامَبسُۥۥطَوِۦۦ]
+[CASE] nonwake INTENDED_104 wav=nonwake.wav dur=10.11s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=731 mode=WAKE
+  t=4.6s FEED-START rms=5089 mode=WAKE
+  t=5.5s FLUSH 5.00s decoded=«لجَوحَلوَننَهَاارِدَتِوَاانَاامَبسُۥۥطَوِۦۦ» norm=«لجوحلونتاردتوانامبسوطوي» mode=WAKE
+  t=5.5s handleRecognized text=«لجَوحَلوَننَهَاارِدَتِوَاانَاامَبسُۥۥطَوِۦۦ» norm=«لجوحلونتاردتوانامبسوطوي» match=null modeBefore=WAKE
+  t=5.5s -> no match in WAKE, silent
+[RESULT] nonwake INTENDED_104 wake=0 dispatch=[] maFahemtesh=0 eidTani=0 jahez=0 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=0 flushes=1 droppedShort=0 finalMode=WAKE
+[RESULT] nonwake INTENDED_104 events=[5.5s NO_MATCH in WAKE norm=«لجوحلونتاردتوانامبسوطوي» (silent)] utterances=[لجَوحَلوَننَهَاارِدَتِوَاانَاامَبسُۥۥطَوِۦۦ]
+  [ASSERT] ok   nonwake: no false wake either behavior
+[CASE] noise_only SHIPPED_103 wav=noise_only.wav dur=12.00s dictation=false echo=true gain=0.50
+[RESULT] noise_only SHIPPED_103 wake=0 dispatch=[] maFahemtesh=0 eidTani=0 jahez=0 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=0 flushes=0 droppedShort=0 finalMode=WAKE
+[RESULT] noise_only SHIPPED_103 events=[] utterances=[]
+[CASE] noise_only INTENDED_104 wav=noise_only.wav dur=12.00s dictation=false echo=true gain=0.50
+[RESULT] noise_only INTENDED_104 wake=0 dispatch=[] maFahemtesh=0 eidTani=0 jahez=0 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=0 flushes=0 droppedShort=0 finalMode=WAKE
+[RESULT] noise_only INTENDED_104 events=[] utterances=[]
+  [ASSERT] ok   noise_only SNR+5 level: no false wake (104)
+[CASE] dictation SHIPPED_103 wav=dictation.wav dur=8.88s dictation=true echo=true gain=0.50
+  t=1.2s FEED-START rms=1164 mode=WAKE
+  t=4.7s FLUSH 3.60s decoded=«ءَنَاارَيِحَلسسُۥۥقُبَكرَهُلسسُبح» norm=«ءناريحلسوقبكرتلسبح» mode=WAKE
+  t=4.7s DICTATION stripped=«ءنااريحلسسۥۥقبكرهلسسبح»
+[RESULT] dictation SHIPPED_103 wake=0 dispatch=[] maFahemtesh=0 eidTani=0 jahez=0 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=0 flushes=1 droppedShort=0 finalMode=WAKE
+[RESULT] dictation SHIPPED_103 events=[] utterances=[ءَنَاارَيِحَلسسُۥۥقُبَكرَهُلسسُبح, stripped: ءنااريحلسسۥۥقبكرهلسسبح]
+[CASE] dictation INTENDED_104 wav=dictation.wav dur=8.88s dictation=true echo=true gain=0.50
+  t=1.2s FEED-START rms=1164 mode=WAKE
+  t=4.7s FLUSH 3.60s decoded=«ءَنَاارَيِحَلسسُۥۥقُبَكرَهُلسسُبح» norm=«ءناريحلسوقبكرتلسبح» mode=WAKE
+  t=4.7s DICTATION stripped=«ءنااريحلسسۥۥقبكرهلسسبح»
+[RESULT] dictation INTENDED_104 wake=0 dispatch=[] maFahemtesh=0 eidTani=0 jahez=0 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=0 flushes=1 droppedShort=0 finalMode=WAKE
+[RESULT] dictation INTENDED_104 events=[] utterances=[ءَنَاارَيِحَلسسُۥۥقُبَكرَهُلسسُبح, stripped: ءنااريحلسسۥۥقبكرهلسسبح]
+  [ASSERT] ok   104 dictation recognizable (contains بكره)
+[CASE] wake_timeout_rewake SHIPPED_103 wav=wake_timeout_rewake.wav dur=24.00s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=2.7s FEED-START rms=550 mode=COMMAND (echo present)
+  t=3.9s FLUSH 1.90s decoded=«جَااهِز» norm=«جاتز» mode=COMMAND
+  t=3.9s handleRecognized text=«جَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=3.9s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=3.9s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+  t=4.0s FEED-START rms=1616 mode=WAKE (echo present)
+  t=5.8s FLUSH 2.50s decoded=«مَاافَهِمتَش» norm=«مافتمتش» mode=WAKE
+  t=5.8s handleRecognized text=«مَاافَهِمتَش» norm=«مافتمتش» match=null modeBefore=WAKE
+  t=5.8s -> no match in WAKE, silent
+  t=14.2s FEED-START rms=1026 mode=WAKE
+  t=15.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=15.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=15.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=15.6s one-breath remainder=«ء» rematch=null
+  t=15.7s FEED-START rms=550 mode=COMMAND (echo present)
+  t=16.9s FLUSH 1.90s decoded=«جَااهِز» norm=«جاتز» mode=COMMAND
+  t=16.9s handleRecognized text=«جَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=16.9s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=16.9s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+  t=17.0s FEED-START rms=1616 mode=WAKE (echo present)
+  t=19.1s FLUSH 2.80s decoded=«نَفتَحَلكَاامِۦۦرَت» norm=«نفتحلكاميرت» mode=WAKE
+  t=19.1s handleRecognized text=«نَفتَحَلكَاامِۦۦرَت» norm=«نفتحلكاميرت» match=OPEN_CAMERA(كامير@5) modeBefore=WAKE
+  t=19.1s -> non-wake OPEN_CAMERA in WAKE, ignored
+[RESULT] wake_timeout_rewake SHIPPED_103 wake=2 dispatch=[] maFahemtesh=2 eidTani=0 jahez=2 misses=2(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=40 flushes=6 droppedShort=0 finalMode=WAKE
+[RESULT] wake_timeout_rewake SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 3.9s NO_MATCH in COMMAND norm=«جاتز» -> ma_fahemtesh + WAKE, 3.9s CLIP ma_fahemtesh (1200ms), 5.8s NO_MATCH in WAKE norm=«مافتمتش» (silent), 15.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 15.6s CLIP jahez (720ms), 16.9s NO_MATCH in COMMAND norm=«جاتز» -> ma_fahemtesh + WAKE, 16.9s CLIP ma_fahemtesh (1200ms), 19.1s IGNORED non-wake OPEN_CAMERA in WAKE] utterances=[ءِيَاابَطَل, جَااهِز, مَاافَهِمتَش, ءِيَاابَطَل, جَااهِز, نَفتَحَلكَاامِۦۦرَت]
+[CASE] wake_timeout_rewake INTENDED_104 wav=wake_timeout_rewake.wav dur=24.00s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=8.7s CLIP eid_tani dur=1440ms muteUntil=10.44s
+  t=12.7s COMMAND timeout (>10s since lastHeard) -> WAKE
+  t=14.2s FEED-START rms=1026 mode=WAKE
+  t=15.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=15.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=15.6s CLIP jahez dur=720ms muteUntil=16.62s
+  t=15.6s one-breath remainder=«ء» rematch=null
+  t=17.1s FEED-START rms=5556 mode=COMMAND
+  t=17.4s FEED-START rms=5252 mode=COMMAND
+  t=19.1s FLUSH 2.60s decoded=«ءَفتَحَلكَمِۦۦرَت» norm=«ءفتحلكميرت» mode=COMMAND
+  t=19.1s handleRecognized text=«ءَفتَحَلكَمِۦۦرَت» norm=«ءفتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=COMMAND
+  t=19.1s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=19.1s CLIP tam dur=600ms muteUntil=20.0s
+[RESULT] wake_timeout_rewake INTENDED_104 wake=2 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=1 jahez=2 misses=0(survived=0) echoIgnored=0 timeouts=1 mutedFrames=45 echoFrames=37 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] wake_timeout_rewake INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 8.7s EID_TANI prompt, 8.7s CLIP eid_tani (1440ms), 12.7s COMMAND_TIMEOUT, 15.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 15.6s CLIP jahez (720ms), 19.1s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 19.1s CLIP tam (600ms)] utterances=[ءِيَاابَطَل, ءِيَاابَطَل, ءَفتَحَلكَمِۦۦرَت]
+  [ASSERT] ok   104 wake->timeout->rewake->dispatch
+[CASE] polite_wait_baked SHIPPED_103 wav=polite_wait_baked.wav dur=10.65s dictation=false echo=false gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=2.7s FEED-START rms=550 mode=COMMAND
+  t=3.9s FLUSH 1.90s decoded=«جَااهِز» norm=«جاتز» mode=COMMAND
+  t=3.9s handleRecognized text=«جَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=3.9s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=3.9s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+  t=4.1s FEED-START rms=5556 mode=WAKE
+  t=4.4s FEED-START rms=5252 mode=WAKE
+  t=6.1s FLUSH 2.70s decoded=«ءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» mode=WAKE
+  t=6.1s handleRecognized text=«ءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=WAKE
+  t=6.1s -> non-wake OPEN_CAMERA in WAKE, ignored
+[RESULT] polite_wait_baked SHIPPED_103 wake=1 dispatch=[] maFahemtesh=1 eidTani=0 jahez=1 misses=1(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=0 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] polite_wait_baked SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 3.9s NO_MATCH in COMMAND norm=«جاتز» -> ma_fahemtesh + WAKE, 3.9s CLIP ma_fahemtesh (1200ms), 6.1s IGNORED non-wake OPEN_CAMERA in WAKE] utterances=[ءِيَاابَطَل, جَااهِز, ءَفتَحلكَمِۦۦرَت]
+[CASE] polite_wait_baked INTENDED_104 wav=polite_wait_baked.wav dur=10.65s dictation=false echo=false gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=4.1s FEED-START rms=5556 mode=COMMAND
+  t=4.4s FEED-START rms=5252 mode=COMMAND
+  t=6.1s FLUSH 2.60s decoded=«ءَفتَحَلكَمِۦۦرَت» norm=«ءفتحلكميرت» mode=COMMAND
+  t=6.1s handleRecognized text=«ءَفتَحَلكَمِۦۦرَت» norm=«ءفتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=COMMAND
+  t=6.1s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=6.1s CLIP tam dur=600ms muteUntil=7.0s
+[RESULT] polite_wait_baked INTENDED_104 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=18 echoFrames=0 flushes=2 droppedShort=0 finalMode=WAKE
+[RESULT] polite_wait_baked INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 6.1s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 6.1s CLIP tam (600ms)] utterances=[ءِيَاابَطَل, ءَفتَحَلكَمِۦۦرَت]
+  [ASSERT] ok   SHIPPED baked polite reproduces bug (timing cross-check)
+  [ASSERT] ok   104 baked polite: mute window covers baked echo, dispatches
+[CASE] echo_only_baked SHIPPED_103 wav=echo_only_baked.wav dur=17.00s dictation=false echo=false gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=2.7s FEED-START rms=550 mode=COMMAND
+  t=3.9s FLUSH 1.90s decoded=«جَااهِز» norm=«جاتز» mode=COMMAND
+  t=3.9s handleRecognized text=«جَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=3.9s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=3.9s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+[RESULT] echo_only_baked SHIPPED_103 wake=1 dispatch=[] maFahemtesh=1 eidTani=0 jahez=1 misses=1(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=0 flushes=2 droppedShort=0 finalMode=WAKE
+[RESULT] echo_only_baked SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 3.9s NO_MATCH in COMMAND norm=«جاتز» -> ma_fahemtesh + WAKE, 3.9s CLIP ma_fahemtesh (1200ms)] utterances=[ءِيَاابَطَل, جَااهِز]
+[CASE] echo_only_baked INTENDED_104 wav=echo_only_baked.wav dur=17.00s dictation=false echo=false gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=8.7s CLIP eid_tani dur=1440ms muteUntil=10.44s
+  t=12.7s COMMAND timeout (>10s since lastHeard) -> WAKE
+[RESULT] echo_only_baked INTENDED_104 wake=1 dispatch=[] maFahemtesh=0 eidTani=1 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=1 mutedFrames=27 echoFrames=0 flushes=1 droppedShort=0 finalMode=WAKE
+[RESULT] echo_only_baked INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 8.7s EID_TANI prompt, 8.7s CLIP eid_tani (1440ms), 12.7s COMMAND_TIMEOUT] utterances=[ءِيَاابَطَل]
+  [ASSERT] ok   SHIPPED baked echo_only: echo kills COMMAND
+  [ASSERT] ok   104 baked echo_only: timeout path
+[CASE] echo_leak SHIPPED_103 wav=echo_leak.wav dur=12.35s dictation=false echo=false gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms (no mute, shipped)
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=3.8s FEED-START rms=550 mode=COMMAND
+  t=5.0s FLUSH 1.90s decoded=«جَااهِز» norm=«جاتز» mode=COMMAND
+  t=5.0s handleRecognized text=«جَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=5.0s -> no match in COMMAND: ma_fahemtesh + WAKE
+  t=5.0s CLIP ma_fahemtesh dur=1200ms (no mute, shipped)
+  t=5.8s FEED-START rms=5556 mode=WAKE
+  t=6.1s FEED-START rms=5252 mode=WAKE
+  t=7.8s FLUSH 2.70s decoded=«ءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» mode=WAKE
+  t=7.8s handleRecognized text=«ءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=WAKE
+  t=7.8s -> non-wake OPEN_CAMERA in WAKE, ignored
+[RESULT] echo_leak SHIPPED_103 wake=1 dispatch=[] maFahemtesh=1 eidTani=0 jahez=1 misses=1(survived=0) echoIgnored=0 timeouts=0 mutedFrames=0 echoFrames=0 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] echo_leak SHIPPED_103 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 5.0s NO_MATCH in COMMAND norm=«جاتز» -> ma_fahemtesh + WAKE, 5.0s CLIP ma_fahemtesh (1200ms), 7.8s IGNORED non-wake OPEN_CAMERA in WAKE] utterances=[ءِيَاابَطَل, جَااهِز, ءَفتَحلكَمِۦۦرَت]
+[CASE] echo_leak INTENDED_104 wav=echo_leak.wav dur=12.35s dictation=false echo=false gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=3.8s FEED-START rms=550 mode=COMMAND
+  t=5.0s FLUSH 1.50s decoded=«جَااهِز» norm=«جاتز» mode=COMMAND
+  t=5.0s handleRecognized text=«جَااهِز» norm=«جاتز» match=null modeBefore=COMMAND
+  t=5.0s -> echo-only, ignored silently, stay COMMAND, clock untouched
+  t=5.8s FEED-START rms=5556 mode=COMMAND
+  t=6.1s FEED-START rms=5252 mode=COMMAND
+  t=7.8s FLUSH 2.70s decoded=«ءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» mode=COMMAND
+  t=7.8s handleRecognized text=«ءَفتَحلكَمِۦۦرَت» norm=«ءفتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=COMMAND
+  t=7.8s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=7.8s CLIP tam dur=600ms muteUntil=8.7s
+[RESULT] echo_leak INTENDED_104 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=0(survived=0) echoIgnored=1 timeouts=0 mutedFrames=18 echoFrames=0 flushes=3 droppedShort=0 finalMode=WAKE
+[RESULT] echo_leak INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 5.0s ECHO_IGNORED norm=«جاتز», 7.8s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 7.8s CLIP tam (600ms)] utterances=[ءِيَاابَطَل, جَااهِز, ءَفتَحلكَمِۦۦرَت]
+  [ASSERT] ok   SHIPPED echo_leak: leaked echo kills COMMAND, command ignored
+  [ASSERT] ok   104 echo_leak: echo-only ignored, command dispatches
+
+===== CONNECT SEQUENCE (modelled lifecycle) =====
+[CASE] connect_mic_polite INTENDED_104 wav=polite_wait.wav dur=10.65s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=4.1s FEED-START rms=5556 mode=COMMAND
+  t=4.4s FEED-START rms=5252 mode=COMMAND
+  t=6.1s FLUSH 2.60s decoded=«ءَفتَحَلكَمِۦۦرَت» norm=«ءفتحلكميرت» mode=COMMAND
+  t=6.1s handleRecognized text=«ءَفتَحَلكَمِۦۦرَت» norm=«ءفتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=COMMAND
+  t=6.1s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=6.1s CLIP tam dur=600ms muteUntil=7.0s
+[RESULT] connect_mic_polite INTENDED_104 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=18 echoFrames=14 flushes=2 droppedShort=0 finalMode=WAKE
+[RESULT] connect_mic_polite INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 6.1s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 6.1s CLIP tam (600ms)] utterances=[ءِيَاابَطَل, ءَفتَحَلكَمِۦۦرَت]
+  [ASSERT] ok   connect+mic: wake->jahez->dispatch->WAKE
+  [LC] connect no mic: log+feedback only, startForegroundService NOT called
+  [ASSERT] ok   connect no mic: zero FGS starts during refusal
+[CASE] connect_panel_polite INTENDED_104 wav=polite_wait.wav dur=10.65s dictation=false echo=true gain=0.50
+  t=1.2s FEED-START rms=1026 mode=WAKE
+  t=2.6s FLUSH 2.10s decoded=«ءِيَاابَطَل» norm=«ءيابطل» mode=WAKE
+  t=2.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) modeBefore=WAKE
+  t=2.6s CLIP jahez dur=720ms muteUntil=3.62s
+  t=2.6s one-breath remainder=«ء» rematch=null
+  t=4.1s FEED-START rms=5556 mode=COMMAND
+  t=4.4s FEED-START rms=5252 mode=COMMAND
+  t=6.1s FLUSH 2.60s decoded=«ءَفتَحَلكَمِۦۦرَت» norm=«ءفتحلكميرت» mode=COMMAND
+  t=6.1s handleRecognized text=«ءَفتَحَلكَمِۦۦرَت» norm=«ءفتحلكميرت» match=OPEN_CAMERA(كمير@5) modeBefore=COMMAND
+  t=6.1s -> DISPATCH OPEN_CAMERA, mode=WAKE
+  t=6.1s CLIP tam dur=600ms muteUntil=7.0s
+[RESULT] connect_panel_polite INTENDED_104 wake=1 dispatch=[OPEN_CAMERA] maFahemtesh=0 eidTani=0 jahez=1 misses=0(survived=0) echoIgnored=0 timeouts=0 mutedFrames=18 echoFrames=14 flushes=2 droppedShort=0 finalMode=WAKE
+[RESULT] connect_panel_polite INTENDED_104 events=[2.6s WAKE WAKE_BATAL form=«يابطل» -> jahez, COMMAND, 2.6s CLIP jahez (720ms), 6.1s DISPATCH OPEN_CAMERA form=«كمير» -> WAKE, 6.1s CLIP tam (600ms)] utterances=[ءِيَاابَطَل, ءَفتَحَلكَمِۦۦرَت]
+  [ASSERT] ok   grant+panel start: dispatch works
+  [ASSERT] ok   no dangling FGS invariant (fgs=3 fg=2 stopSelf=true)
+
+===== SUMMARY (shipped vs 104) =====
+polite_wait                SHIPPED wake=1 disp=[] maF=1 eid=0 miss=1 t/o=0 final=WAKE | 104 wake=1 disp=[OPEN_CAMERA] maF=0 eid=0 miss=0(surv=0) echoIgn=0 t/o=0 muted=18 final=WAKE
+immediate                  SHIPPED wake=1 disp=[OPEN_CAMERA] maF=0 eid=0 miss=0 t/o=0 final=WAKE | 104 wake=1 disp=[OPEN_CAMERA] maF=0 eid=0 miss=0(surv=0) echoIgn=0 t/o=0 muted=18 final=WAKE
+immediate_after            SHIPPED wake=1 disp=[OPEN_CAMERA] maF=0 eid=0 miss=0 t/o=0 final=WAKE | 104 wake=1 disp=[OPEN_CAMERA] maF=0 eid=0 miss=0(surv=0) echoIgn=0 t/o=0 muted=18 final=WAKE
+split_0.9                  SHIPPED wake=1 disp=[] maF=1 eid=0 miss=1 t/o=0 final=WAKE | 104 wake=1 disp=[OPEN_CAMERA] maF=0 eid=0 miss=1(surv=1) echoIgn=0 t/o=0 muted=18 final=WAKE
+echo_only                  SHIPPED wake=1 disp=[] maF=1 eid=0 miss=1 t/o=0 final=WAKE | 104 wake=1 disp=[] maF=0 eid=1 miss=0(surv=0) echoIgn=0 t/o=1 muted=27 final=WAKE
+echo_only_gain0.25         SHIPPED wake=1 disp=[] maF=1 eid=0 miss=1 t/o=0 final=WAKE | 104 wake=1 disp=[] maF=0 eid=1 miss=0(surv=0) echoIgn=0 t/o=1 muted=27 final=WAKE
+echo_only_gain1.0          SHIPPED wake=1 disp=[] maF=1 eid=0 miss=1 t/o=0 final=WAKE | 104 wake=1 disp=[] maF=0 eid=1 miss=0(surv=0) echoIgn=0 t/o=1 muted=27 final=WAKE
+miss_then_retry            SHIPPED wake=1 disp=[] maF=1 eid=0 miss=1 t/o=0 final=WAKE | 104 wake=1 disp=[OPEN_CAMERA] maF=0 eid=0 miss=1(surv=1) echoIgn=0 t/o=0 muted=18 final=WAKE
+two_misses_then_cmd        SHIPPED wake=1 disp=[] maF=1 eid=0 miss=1 t/o=0 final=WAKE | 104 wake=1 disp=[] maF=1 eid=0 miss=2(surv=1) echoIgn=0 t/o=0 muted=24 final=WAKE
+onebreath                  SHIPPED wake=0 disp=[OPEN_CAMERA] maF=0 eid=0 miss=0 t/o=0 final=WAKE | 104 wake=0 disp=[OPEN_CAMERA] maF=0 eid=0 miss=0(surv=0) echoIgn=0 t/o=0 muted=8 final=WAKE
+polite_noise_snr10         SHIPPED wake=1 disp=[] maF=1 eid=0 miss=1 t/o=0 final=WAKE | 104 wake=1 disp=[OPEN_CAMERA] maF=0 eid=0 miss=0(surv=0) echoIgn=0 t/o=0 muted=18 final=WAKE
+polite_noise_snr5          SHIPPED wake=1 disp=[OPEN_CAMERA] maF=0 eid=0 miss=0 t/o=0 final=WAKE | 104 wake=1 disp=[OPEN_CAMERA] maF=0 eid=0 miss=0(surv=0) echoIgn=0 t/o=0 muted=18 final=WAKE
+nonwake                    SHIPPED wake=0 disp=[] maF=0 eid=0 miss=0 t/o=0 final=WAKE | 104 wake=0 disp=[] maF=0 eid=0 miss=0(surv=0) echoIgn=0 t/o=0 muted=0 final=WAKE
+noise_only                 SHIPPED wake=0 disp=[] maF=0 eid=0 miss=0 t/o=0 final=WAKE | 104 wake=0 disp=[] maF=0 eid=0 miss=0(surv=0) echoIgn=0 t/o=0 muted=0 final=WAKE
+dictation                  SHIPPED wake=0 disp=[] maF=0 eid=0 miss=0 t/o=0 final=WAKE | 104 wake=0 disp=[] maF=0 eid=0 miss=0(surv=0) echoIgn=0 t/o=0 muted=0 final=WAKE
+wake_timeout_rewake        SHIPPED wake=2 disp=[] maF=2 eid=0 miss=2 t/o=0 final=WAKE | 104 wake=2 disp=[OPEN_CAMERA] maF=0 eid=1 miss=0(surv=0) echoIgn=0 t/o=1 muted=45 final=WAKE
+polite_wait_baked          SHIPPED wake=1 disp=[] maF=1 eid=0 miss=1 t/o=0 final=WAKE | 104 wake=1 disp=[OPEN_CAMERA] maF=0 eid=0 miss=0(surv=0) echoIgn=0 t/o=0 muted=18 final=WAKE
+echo_only_baked            SHIPPED wake=1 disp=[] maF=1 eid=0 miss=1 t/o=0 final=WAKE | 104 wake=1 disp=[] maF=0 eid=1 miss=0(surv=0) echoIgn=0 t/o=1 muted=27 final=WAKE
+echo_leak                  SHIPPED wake=1 disp=[] maF=1 eid=0 miss=1 t/o=0 final=WAKE | 104 wake=1 disp=[OPEN_CAMERA] maF=0 eid=0 miss=0(surv=0) echoIgn=1 t/o=0 muted=18 final=WAKE
+ASSERT pass=30 fail=0

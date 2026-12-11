@@ -1,0 +1,29 @@
+corpus: 495 decoded utterances from 23 log files
+field variants normalized:
+  تَتَاابَتل -> تابتل
+  يَاابَكَ -> يابك
+  ءِيَاابَكَعبُدُوَ -> ءيابكعبدو
+  كَاارَبَاا -> كاربا
+  يَاابَطَ -> يابط
+  ءِيَاابَلَطَرَ -> ءيابلطر
+  يَبَطَ -> يبط
+  ءِذيَاابَدَ -> ءذيابد
+  ءِييَاابَطَلُ -> ءيابطل
+candidate substring hits in corpus (all utterances / non-wake-intent utterances):
+  يابك: total=0 nonwake=0 examples=[]
+  يابط: total=210 nonwake=4 examples=['ءيابط', 'يابريابط']
+  يبط: total=0 nonwake=0 examples=[]
+  يابلطر: total=0 nonwake=0 examples=[]
+  يابد: total=0 nonwake=0 examples=[]
+  تابتل: total=0 nonwake=0 examples=[]
+  كاربا: total=0 nonwake=0 examples=[]
+  يابطل: total=156 nonwake=0 examples=[]
+constructed everyday-word probes (normalized -> candidate hits):
+  يا بكره -> يابكرت: ['يابك']
+  يا بكر -> يابكر: ['يابك']
+  يبطل -> يبطل: ['يبط']
+  يبطئ -> يبطئ: ['يبط']
+  يا بطل -> يابطل: ['يابط', 'يابطل']
+  يابكي -> يابكي: ['يابك']
+  تابتل -> تابتل: ['تابتل']
+  كاربون -> كاربون: []

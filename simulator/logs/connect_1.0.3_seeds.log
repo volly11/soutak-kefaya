@@ -1,0 +1,175 @@
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/jni/online-recognizer.cc:Java_com_k2fsa_sherpa_onnx_OnlineRecognizer_newFromFile:332 OnlineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OnlineModelConfig(transducer=OnlineTransducerModelConfig(encoder="", decoder="", joiner=""), paraformer=OnlineParaformerModelConfig(encoder="", decoder=""), wenet_ctc=OnlineWenetCtcModelConfig(model="", chunk_size=16, num_left_chunks=4), zipformer2_ctc=OnlineZipformer2CtcModelConfig(model="/home/hatch/workspace/soutak-kefaya/tree-full/assets/ousha_sherpa/zipformer_p_arabic_v3.1.int8.onnx"), nemo_ctc=OnlineNeMoCtcModelConfig(model=""), t_one_ctc=OnlineToneCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), provider_config=ProviderConfig(device=0, provider="cpu", cuda_config=CudaConfig(cudnn_conv_algo_search=1), trt_config=TensorrtConfig(trt_max_workspace_size=2147483647, trt_max_partition_iterations=10, trt_min_subgraph_size=5, trt_fp16_enable="True", trt_detailed_build_log="False", trt_engine_cache_enable="True", trt_engine_cache_path=".", trt_timing_cache_enable="True", trt_timing_cache_path=".",trt_dump_subgraphs="False" )), tokens="/home/hatch/workspace/soutak-kefaya/tree-full/assets/ousha_sherpa/tokens.txt", num_threads=2, warm_up=0, debug=True, model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OnlineLMConfig(model="", scale=1, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1, shallow_fusion=True), endpoint_config=EndpointConfig(rule1=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=2.4, min_utterance_length=0), rule2=EndpointRule(must_contain_nonsilence=True, min_trailing_silence=1.4, min_utterance_length=0), rule3=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=0, min_utterance_length=20)), ctc_fst_decoder_config=OnlineCtcFstDecoderConfig(graph="", max_active=3000), enable_endpoint=False, max_active_paths=4, hotwords_score=1.5, hotwords_file="", decoding_method="greedy_search", blank_penalty=0, temperature_scale=2, rule_fsts="", rule_fars="", reset_encoder=False, hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:276 ---zipformer2_ctc---
+onnx.infer=onnxruntime.quant
+model_type=zipformer2
+model_author=k2-fsa
+comment=streaming ctc zipformer2
+num_encoder_layers=2,2,3,4,3,2
+decode_chunk_len=48
+value_head_dims=12,12,12,12,12,12
+left_context_len=256,128,64,32,64,128
+T=61
+version=1
+query_head_dims=32,32,32,32,32,32
+num_heads=4,4,4,8,4,4
+encoder_dims=192,256,384,512,384,256
+cnn_module_kernels=31,31,15,15,15,31
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 encoder_dims: 192 256 384 512 384 256 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 query_head_dims: 32 32 32 32 32 32 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 value_head_dims: 12 12 12 12 12 12 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 num_heads: 4 4 4 8 4 4 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 num_encoder_layers: 2 2 3 4 3 2 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 cnn_module_kernels: 31 31 15 15 15 31 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 left_context_len: 256 128 64 32 64 128 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:320 T: 61
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:321 decode_chunk_len_: 48
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:322 vocab_size_: 251
+recognizer loaded in 5281ms
+registry entries(forms)=46
+
+===== B-seed55 connect+mic noise SNR+5 =====
+  [LC] STOPPED -> CONNECTED (onServiceConnected; log «accessibility connected»)
+  [LC] startForegroundService dispatched (accessibility auto-start, mic granted); log «start dispatched»
+  [LC] startForeground OK (microphone FGS)
+  [LC] CONNECTED -> FOREGROUND (startForeground(1001, notif, microphone))
+  [LC] FOREGROUND -> LISTENING (resumeListening: engine + mic loop start)
+  [LC] LISTENING -> WAKE (dormant, waiting for wake word)
+  [ASSERT] ok   connect starts listening
+[CASE] Bseed55 wav=batal_gap_cmd_noise_snr5_s55.wav dur=11.30s dictation=false
+  t=0.0s gateTrace frame=0 floor=3445 thresh=4650 rms=3445 IDLE
+  t=0.4s gateTrace frame=4 floor=3558 thresh=4803 rms=3689 IDLE
+  t=0.9s gateTrace frame=9 floor=3936 thresh=5314 rms=4066 IDLE
+  t=1.4s gateTrace frame=14 floor=4276 thresh=5773 rms=4295 IDLE
+  t=1.9s gateTrace frame=19 floor=4473 thresh=6039 rms=4562 IDLE
+  t=2.0s gateTrace frame=20 floor=4477 thresh=6044 rms=4638 IDLE
+  t=2.4s FEED-START rms=9783 floor(before)=4503 thresh(before)=6079 mode=WAKE
+  t=2.4s pre-roll buffered 9600 samples (0.60s)
+  t=2.7s IDLE (feed ended) rms=4394 floor=4501 thresh=6076 mode=WAKE buffered=14400
+  t=2.9s gateTrace frame=29 floor=4510 thresh=6089 rms=4075 IDLE
+  t=3.3s FLUSH utterance=25600 samples (1.60s) decoded=«يَاابَطَن» norm=«يابطن»
+  t=3.3s handleRecognized text=«يَاابَطَن» norm=«يابطن» match=WAKE_BATAL(يابطن@0) allMatches=[WAKE_BATAL(يابطن@0)] modeBefore=WAKE
+  t=3.3s -> جاهز (WAKE_BATAL form «يابطن»), mode=COMMAND (listening)
+  t=4.8s FEED-START rms=6993 floor(before)=4084 thresh(before)=5513 mode=COMMAND
+  t=4.8s pre-roll buffered 9600 samples (0.60s)
+  t=4.9s gateTrace frame=49 floor=4048 thresh=5465 rms=2302 IDLE
+  t=4.9s IDLE (feed ended) rms=2302 floor=4048 thresh=5465 mode=COMMAND buffered=11200
+  t=5.3s FEED-START rms=6357 floor(before)=4026 thresh(before)=5435 mode=COMMAND
+  t=5.4s IDLE (feed ended) rms=3520 floor=4016 thresh=5422 mode=COMMAND buffered=19200
+  t=5.6s FEED-START rms=9250 floor(before)=3991 thresh(before)=5388 mode=COMMAND
+  t=6.0s IDLE (feed ended) rms=3501 floor=3981 thresh=5374 mode=COMMAND buffered=28800
+  t=6.6s FLUSH utterance=40000 samples (2.50s) decoded=«ءَنَفتَحلكَمِۦۦرَت» norm=«ءنفتحلكميرت»
+  t=6.6s handleRecognized text=«ءَنَفتَحلكَمِۦۦرَت» norm=«ءنفتحلكميرت» match=OPEN_CAMERA(كمير@6) allMatches=[OPEN_CAMERA(كمير@6)] modeBefore=COMMAND
+  t=6.6s -> DISPATCH OPEN_CAMERA, mode=WAKE
+[RESULT] Bseed55 feed=9 (warmup=0 afterWarmup=9) idle=104 transcribeCalls=2 decodes=11 flushes=2 eofFlushes=0 droppedShort=0 wakeHits=1 dispatches=[OPEN_CAMERA] timeouts=0 finalMode=WAKE floorEnd=3374 threshEnd=4555 maxFloor=4519 maxThresh=6101
+[RESULT] Bseed55 events=[3.3s WAKE WAKE_BATAL form=«يابطن» -> جاهز, 6.6s DISPATCH OPEN_CAMERA form=«كمير»] utterances=[يَاابَطَن, ءَنَفتَحلكَمِۦۦرَت]
+  [LC] WAKE -> COMMAND (جاهز spoken, listening for command: 3.3s WAKE WAKE_BATAL form=«يابطن» -> جاهز)
+  [LC] COMMAND -> WAKE (dispatched, back to dormancy: 6.6s DISPATCH OPEN_CAMERA form=«كمير»)
+  [ASSERT] ok   wake hit SNR+5 seed55, wakeHits=1
+  [ASSERT] ok   dispatch SNR+5 seed55, got [OPEN_CAMERA]
+  utterances=[يَاابَطَن, ءَنَفتَحلكَمِۦۦرَت] events=[3.3s WAKE WAKE_BATAL form=«يابطن» -> جاهز, 6.6s DISPATCH OPEN_CAMERA form=«كمير»]
+  [ASSERT] ok   no dangling FGS (fgsStarts=1 foregroundCalls=1 stopSelf=false)
+[CASE-RESULT] Bseed55_snr5 PASS finalState=WAKE trace=[STOPPED -> CONNECTED (onServiceConnected; log «accessibility connected»), CONNECTED -> FOREGROUND (startForeground(1001, notif, microphone)), FOREGROUND -> LISTENING (resumeListening: engine + mic loop start), LISTENING -> WAKE (dormant, waiting for wake word), LISTENING event: 3.3s WAKE WAKE_BATAL form=«يابطن» -> جاهز, WAKE -> COMMAND (جاهز spoken, listening for command: 3.3s WAKE WAKE_BATAL form=«يابطن» -> جاهز), LISTENING event: 6.6s DISPATCH OPEN_CAMERA form=«كمير», COMMAND -> WAKE (dispatched, back to dormancy: 6.6s DISPATCH OPEN_CAMERA form=«كمير»)]
+
+
+===== B-seed65 connect+mic noise SNR+5 =====
+  [LC] STOPPED -> CONNECTED (onServiceConnected; log «accessibility connected»)
+  [LC] startForegroundService dispatched (accessibility auto-start, mic granted); log «start dispatched»
+  [LC] startForeground OK (microphone FGS)
+  [LC] CONNECTED -> FOREGROUND (startForeground(1001, notif, microphone))
+  [LC] FOREGROUND -> LISTENING (resumeListening: engine + mic loop start)
+  [LC] LISTENING -> WAKE (dormant, waiting for wake word)
+  [ASSERT] ok   connect starts listening
+[CASE] Bseed65 wav=batal_gap_cmd_noise_snr5_s65.wav dur=11.30s dictation=false
+  t=0.0s gateTrace frame=0 floor=3845 thresh=5190 rms=3845 IDLE
+  t=0.4s gateTrace frame=4 floor=3745 thresh=5055 rms=3899 IDLE
+  t=0.9s gateTrace frame=9 floor=3980 thresh=5373 rms=4040 IDLE
+  t=1.4s gateTrace frame=14 floor=4262 thresh=5753 rms=4552 IDLE
+  t=1.9s gateTrace frame=19 floor=4348 thresh=5869 rms=4259 IDLE
+  t=2.0s gateTrace frame=20 floor=4348 thresh=5869 rms=4351 IDLE
+  t=2.3s FEED-START rms=6622 floor(before)=4356 thresh(before)=5881 mode=WAKE
+  t=2.3s pre-roll buffered 9600 samples (0.60s)
+  t=2.7s IDLE (feed ended) rms=3970 floor=4349 thresh=5871 mode=WAKE buffered=16000
+  t=2.9s gateTrace frame=29 floor=4371 thresh=5901 rms=4216 IDLE
+  t=3.3s FLUSH utterance=27200 samples (1.70s) decoded=«ءِييَاابَطَر» norm=«ءيابطر»
+  t=3.3s handleRecognized text=«ءِييَاابَطَر» norm=«ءيابطر» match=WAKE_BATAL(يابطر@1) allMatches=[WAKE_BATAL(يابطر@1)] modeBefore=WAKE
+  t=3.3s -> جاهز (WAKE_BATAL form «يابطر»), mode=COMMAND (listening)
+  t=3.3s one-breath remainder=«ء» rematch=null
+  t=4.8s FEED-START rms=6832 floor(before)=3993 thresh(before)=5390 mode=COMMAND
+  t=4.8s pre-roll buffered 9600 samples (0.60s)
+  t=4.9s gateTrace frame=49 floor=3954 thresh=5338 rms=2081 IDLE
+  t=4.9s IDLE (feed ended) rms=2081 floor=3954 thresh=5338 mode=COMMAND buffered=11200
+  t=5.3s FEED-START rms=6136 floor(before)=3937 thresh(before)=5316 mode=COMMAND
+  t=5.4s IDLE (feed ended) rms=3712 floor=3933 thresh=5310 mode=COMMAND buffered=19200
+  t=5.6s FEED-START rms=9425 floor(before)=3911 thresh(before)=5280 mode=COMMAND
+  t=6.0s IDLE (feed ended) rms=3293 floor=3899 thresh=5263 mode=COMMAND buffered=28800
+  t=6.6s FLUSH utterance=40000 samples (2.50s) decoded=«ءَنَفتَحلكَمِۦۦرَت» norm=«ءنفتحلكميرت»
+  t=6.6s handleRecognized text=«ءَنَفتَحلكَمِۦۦرَت» norm=«ءنفتحلكميرت» match=OPEN_CAMERA(كمير@6) allMatches=[OPEN_CAMERA(كمير@6)] modeBefore=COMMAND
+  t=6.6s -> DISPATCH OPEN_CAMERA, mode=WAKE
+[RESULT] Bseed65 feed=10 (warmup=0 afterWarmup=10) idle=103 transcribeCalls=2 decodes=11 flushes=2 eofFlushes=0 droppedShort=0 wakeHits=1 dispatches=[OPEN_CAMERA] timeouts=0 finalMode=WAKE floorEnd=3349 threshEnd=4521 maxFloor=4374 maxThresh=5905
+[RESULT] Bseed65 events=[3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز, 6.6s DISPATCH OPEN_CAMERA form=«كمير»] utterances=[ءِييَاابَطَر, ءَنَفتَحلكَمِۦۦرَت]
+  [LC] WAKE -> COMMAND (جاهز spoken, listening for command: 3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز)
+  [LC] COMMAND -> WAKE (dispatched, back to dormancy: 6.6s DISPATCH OPEN_CAMERA form=«كمير»)
+  [ASSERT] ok   wake hit SNR+5 seed65, wakeHits=1
+  [ASSERT] ok   dispatch SNR+5 seed65, got [OPEN_CAMERA]
+  utterances=[ءِييَاابَطَر, ءَنَفتَحلكَمِۦۦرَت] events=[3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز, 6.6s DISPATCH OPEN_CAMERA form=«كمير»]
+  [ASSERT] ok   no dangling FGS (fgsStarts=1 foregroundCalls=1 stopSelf=false)
+[CASE-RESULT] Bseed65_snr5 PASS finalState=WAKE trace=[STOPPED -> CONNECTED (onServiceConnected; log «accessibility connected»), CONNECTED -> FOREGROUND (startForeground(1001, notif, microphone)), FOREGROUND -> LISTENING (resumeListening: engine + mic loop start), LISTENING -> WAKE (dormant, waiting for wake word), LISTENING event: 3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز, WAKE -> COMMAND (جاهز spoken, listening for command: 3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز), LISTENING event: 6.6s DISPATCH OPEN_CAMERA form=«كمير», COMMAND -> WAKE (dispatched, back to dormancy: 6.6s DISPATCH OPEN_CAMERA form=«كمير»)]
+
+
+===== B-seed85 connect+mic noise SNR+5 =====
+  [LC] STOPPED -> CONNECTED (onServiceConnected; log «accessibility connected»)
+  [LC] startForegroundService dispatched (accessibility auto-start, mic granted); log «start dispatched»
+  [LC] startForeground OK (microphone FGS)
+  [LC] CONNECTED -> FOREGROUND (startForeground(1001, notif, microphone))
+  [LC] FOREGROUND -> LISTENING (resumeListening: engine + mic loop start)
+  [LC] LISTENING -> WAKE (dormant, waiting for wake word)
+  [ASSERT] ok   connect starts listening
+[CASE] Bseed85 wav=batal_gap_cmd_noise_snr5_s85.wav dur=11.30s dictation=false
+  t=0.0s gateTrace frame=0 floor=3574 thresh=4824 rms=3574 IDLE
+  t=0.4s gateTrace frame=4 floor=3694 thresh=4987 rms=3863 IDLE
+  t=0.9s gateTrace frame=9 floor=4043 thresh=5459 rms=4444 IDLE
+  t=1.4s gateTrace frame=14 floor=4283 thresh=5782 rms=4399 IDLE
+  t=1.9s gateTrace frame=19 floor=4341 thresh=5860 rms=4339 IDLE
+  t=2.0s gateTrace frame=20 floor=4339 thresh=5858 rms=4284 IDLE
+  t=2.3s FEED-START rms=6685 floor(before)=4346 thresh(before)=5867 mode=WAKE
+  t=2.3s pre-roll buffered 9600 samples (0.60s)
+  t=2.7s IDLE (feed ended) rms=3847 floor=4336 thresh=5854 mode=WAKE buffered=16000
+  t=2.9s gateTrace frame=29 floor=4356 thresh=5881 rms=4210 IDLE
+  t=3.3s FLUSH utterance=27200 samples (1.70s) decoded=«ءِييَاابَطَر» norm=«ءيابطر»
+  t=3.3s handleRecognized text=«ءِييَاابَطَر» norm=«ءيابطر» match=WAKE_BATAL(يابطر@1) allMatches=[WAKE_BATAL(يابطر@1)] modeBefore=WAKE
+  t=3.3s -> جاهز (WAKE_BATAL form «يابطر»), mode=COMMAND (listening)
+  t=3.3s one-breath remainder=«ء» rematch=null
+  t=4.8s FEED-START rms=6988 floor(before)=3986 thresh(before)=5381 mode=COMMAND
+  t=4.8s pre-roll buffered 9600 samples (0.60s)
+  t=4.9s gateTrace frame=49 floor=3954 thresh=5338 rms=2370 IDLE
+  t=4.9s IDLE (feed ended) rms=2370 floor=3954 thresh=5338 mode=COMMAND buffered=11200
+  t=5.3s FEED-START rms=6240 floor(before)=3935 thresh(before)=5312 mode=COMMAND
+  t=5.4s IDLE (feed ended) rms=3733 floor=3931 thresh=5307 mode=COMMAND buffered=19200
+  t=5.6s FEED-START rms=9394 floor(before)=3905 thresh(before)=5272 mode=COMMAND
+  t=6.0s IDLE (feed ended) rms=3394 floor=3895 thresh=5258 mode=COMMAND buffered=28800
+  t=6.6s FLUSH utterance=40000 samples (2.50s) decoded=«ءَرَفتَحَلكَمِۦۦرَت» norm=«ءرفتحلكميرت»
+  t=6.6s handleRecognized text=«ءَرَفتَحَلكَمِۦۦرَت» norm=«ءرفتحلكميرت» match=OPEN_CAMERA(كمير@6) allMatches=[OPEN_CAMERA(كمير@6)] modeBefore=COMMAND
+  t=6.6s -> DISPATCH OPEN_CAMERA, mode=WAKE
+[RESULT] Bseed85 feed=10 (warmup=0 afterWarmup=10) idle=103 transcribeCalls=2 decodes=11 flushes=2 eofFlushes=0 droppedShort=0 wakeHits=1 dispatches=[OPEN_CAMERA] timeouts=0 finalMode=WAKE floorEnd=3339 threshEnd=4508 maxFloor=4362 maxThresh=5889
+[RESULT] Bseed85 events=[3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز, 6.6s DISPATCH OPEN_CAMERA form=«كمير»] utterances=[ءِييَاابَطَر, ءَرَفتَحَلكَمِۦۦرَت]
+  [LC] WAKE -> COMMAND (جاهز spoken, listening for command: 3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز)
+  [LC] COMMAND -> WAKE (dispatched, back to dormancy: 6.6s DISPATCH OPEN_CAMERA form=«كمير»)
+  [ASSERT] ok   wake hit SNR+5 seed85, wakeHits=1
+  [ASSERT] ok   dispatch SNR+5 seed85, got [OPEN_CAMERA]
+  utterances=[ءِييَاابَطَر, ءَرَفتَحَلكَمِۦۦرَت] events=[3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز, 6.6s DISPATCH OPEN_CAMERA form=«كمير»]
+  [ASSERT] ok   no dangling FGS (fgsStarts=1 foregroundCalls=1 stopSelf=false)
+[CASE-RESULT] Bseed85_snr5 PASS finalState=WAKE trace=[STOPPED -> CONNECTED (onServiceConnected; log «accessibility connected»), CONNECTED -> FOREGROUND (startForeground(1001, notif, microphone)), FOREGROUND -> LISTENING (resumeListening: engine + mic loop start), LISTENING -> WAKE (dormant, waiting for wake word), LISTENING event: 3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز, WAKE -> COMMAND (جاهز spoken, listening for command: 3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز), LISTENING event: 6.6s DISPATCH OPEN_CAMERA form=«كمير», COMMAND -> WAKE (dispatched, back to dormancy: 6.6s DISPATCH OPEN_CAMERA form=«كمير»)]
+
+
+===== SEED-SWEEP SUMMARY: PASS=3 FAIL=0 =====
+Bseed55_snr5 PASS finalState=WAKE trace=[STOPPED -> CONNECTED (onServiceConnected; log «accessibility connected»), CONNECTED -> FOREGROUND (startForeground(1001, notif, microphone)), FOREGROUND -> LISTENING (resumeListening: engine + mic loop start), LISTENING -> WAKE (dormant, waiting for wake word), LISTENING event: 3.3s WAKE WAKE_BATAL form=«يابطن» -> جاهز, WAKE -> COMMAND (جاهز spoken, listening for command: 3.3s WAKE WAKE_BATAL form=«يابطن» -> جاهز), LISTENING event: 6.6s DISPATCH OPEN_CAMERA form=«كمير», COMMAND -> WAKE (dispatched, back to dormancy: 6.6s DISPATCH OPEN_CAMERA form=«كمير»)]
+Bseed65_snr5 PASS finalState=WAKE trace=[STOPPED -> CONNECTED (onServiceConnected; log «accessibility connected»), CONNECTED -> FOREGROUND (startForeground(1001, notif, microphone)), FOREGROUND -> LISTENING (resumeListening: engine + mic loop start), LISTENING -> WAKE (dormant, waiting for wake word), LISTENING event: 3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز, WAKE -> COMMAND (جاهز spoken, listening for command: 3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز), LISTENING event: 6.6s DISPATCH OPEN_CAMERA form=«كمير», COMMAND -> WAKE (dispatched, back to dormancy: 6.6s DISPATCH OPEN_CAMERA form=«كمير»)]
+Bseed85_snr5 PASS finalState=WAKE trace=[STOPPED -> CONNECTED (onServiceConnected; log «accessibility connected»), CONNECTED -> FOREGROUND (startForeground(1001, notif, microphone)), FOREGROUND -> LISTENING (resumeListening: engine + mic loop start), LISTENING -> WAKE (dormant, waiting for wake word), LISTENING event: 3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز, WAKE -> COMMAND (جاهز spoken, listening for command: 3.3s WAKE WAKE_BATAL form=«يابطر» -> جاهز), LISTENING event: 6.6s DISPATCH OPEN_CAMERA form=«كمير», COMMAND -> WAKE (dispatched, back to dormancy: 6.6s DISPATCH OPEN_CAMERA form=«كمير»)]

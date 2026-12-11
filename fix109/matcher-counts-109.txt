@@ -1,0 +1,6 @@
+COUNT ءرجعلخمف -> ACTION:BACK kind=phrase score=0.950 scoreFormCalls=771 inputsCalls=4
+COUNT ارجعل -> ACTION:BACK kind=phrase score=0.881 scoreFormCalls=964 inputsCalls=4
+COUNT ءرجعللخمف -> ACTION:BACK kind=phrase score=0.950 scoreFormCalls=771 inputsCalls=4
+COUNT تجااهزقفلعليكبرس -> CLOSE:com.ali.aliexpresshd kind=close score=0.711 scoreFormCalls=375 inputsCalls=2
+COUNT يابطل -> WAKE_BATAL kind=built-in score=1.000 scoreFormCalls=650 inputsCalls=4
+COUNT افتحعلياكسبريس -> افتح على اكسبريس kind=taught score=1.000 scoreFormCalls=645 inputsCalls=3

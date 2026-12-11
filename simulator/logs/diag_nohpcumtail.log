@@ -1,0 +1,317 @@
+registry entries=39
+  OPEN_STORE «افتحملجربوغلبليش»
+  OPEN_HOME_MENU «افتحقيملرئيسيت»
+  OPEN_CAMERA «افتحلكمر»
+  OPEN_STORE «افتحملجر»
+  OPEN_CAMERA «افتحكمر»
+  OPEN_NOTES «افتحنوت»
+  WAKE_RADAR «يارابار»
+  WAKE_RADAR «يارادار»
+  WAKE_RADAR «ياراضار»
+  WAKE_RADAR «ءرادار»
+  NUM_40 «اربعين»
+  NUM_30 «تلاتين»
+  NUM_8 «تمانيت»
+  WAKE_RADAR «ياردار»
+  WAKE_RADAR «يارضار»
+  WAKE_RADAR «يارضان»
+  WAKE_RADAR «ءردار»
+  WAKE_RADAR «ءرضار»
+  NUM_4 «اربعت»
+  NUM_3 «قلاتا»
+  WAKE_RADAR «يردار»
+  WAKE_RADAR «يرضار»
+  WAKE_MIYUS «يميوس»
+  WAKE_RADAR «ءرضر»
+  WAKE_RADAR «ردار»
+  NUM_7 «سبعت»
+  NUM_60 «سكين»
+  NUM_20 «شرين»
+  NUM_10 «عشرت»
+  NUM_5 «عمست»
+  NUM_50 «مسين»
+  OPEN_STORE «ملجر»
+  WAKE_MIYUS «يميس»
+  OPEN_CAMERA «كبر»
+  OPEN_CAMERA «كمر»
+  NUM_5 «مست»
+  OPEN_NOTES «نوت»
+  NUM_6 «ست»
+  NUM_9 «كس»
+[UNIT] match(«افتحلكمر») norm=«افتحلكمر» -> OPEN_CAMERA(افتحلكمر)
+[UNIT] match(«افتح الكاميرا») norm=«افتحالكاميرا» -> null
+[UNIT] match(«يارادار») norm=«يارادار» -> WAKE_RADAR(يارادار)
+[UNIT] match(«يا رادار افتح الكاميرا») norm=«يارادارافتحالكاميرا» -> WAKE_RADAR(يارادار)
+[UNIT] match(«انا رايح السوق») norm=«انارايحالسوق» -> null
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/jni/online-recognizer.cc:Java_com_k2fsa_sherpa_onnx_OnlineRecognizer_newFromFile:332 OnlineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OnlineModelConfig(transducer=OnlineTransducerModelConfig(encoder="", decoder="", joiner=""), paraformer=OnlineParaformerModelConfig(encoder="", decoder=""), wenet_ctc=OnlineWenetCtcModelConfig(model="", chunk_size=16, num_left_chunks=4), zipformer2_ctc=OnlineZipformer2CtcModelConfig(model="/home/hatch/workspace/radarbot-work/v2473/simulator/model/assets/ousha_sherpa/zipformer_p_arabic_v3.1.int8.onnx"), nemo_ctc=OnlineNeMoCtcModelConfig(model=""), t_one_ctc=OnlineToneCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), provider_config=ProviderConfig(device=0, provider="cpu", cuda_config=CudaConfig(cudnn_conv_algo_search=1), trt_config=TensorrtConfig(trt_max_workspace_size=2147483647, trt_max_partition_iterations=10, trt_min_subgraph_size=5, trt_fp16_enable="True", trt_detailed_build_log="False", trt_engine_cache_enable="True", trt_engine_cache_path=".", trt_timing_cache_enable="True", trt_timing_cache_path=".",trt_dump_subgraphs="False" )), tokens="/home/hatch/workspace/radarbot-work/v2473/simulator/model/assets/ousha_sherpa/tokens.txt", num_threads=2, warm_up=0, debug=True, model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OnlineLMConfig(model="", scale=1, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1, shallow_fusion=True), endpoint_config=EndpointConfig(rule1=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=2.4, min_utterance_length=0), rule2=EndpointRule(must_contain_nonsilence=True, min_trailing_silence=1.4, min_utterance_length=0), rule3=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=0, min_utterance_length=20)), ctc_fst_decoder_config=OnlineCtcFstDecoderConfig(graph="", max_active=3000), enable_endpoint=False, max_active_paths=4, hotwords_score=1.5, hotwords_file="", decoding_method="greedy_search", blank_penalty=0, temperature_scale=2, rule_fsts="", rule_fars="", reset_encoder=False, hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:276 ---zipformer2_ctc---
+onnx.infer=onnxruntime.quant
+model_type=zipformer2
+model_author=k2-fsa
+comment=streaming ctc zipformer2
+num_encoder_layers=2,2,3,4,3,2
+decode_chunk_len=48
+value_head_dims=12,12,12,12,12,12
+left_context_len=256,128,64,32,64,128
+T=61
+version=1
+query_head_dims=32,32,32,32,32,32
+num_heads=4,4,4,8,4,4
+encoder_dims=192,256,384,512,384,256
+cnn_module_kernels=31,31,15,15,15,31
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 encoder_dims: 192 256 384 512 384 256 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 query_head_dims: 32 32 32 32 32 32 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 value_head_dims: 12 12 12 12 12 12 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 num_heads: 4 4 4 8 4 4 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 num_encoder_layers: 2 2 3 4 3 2 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 cnn_module_kernels: 31 31 15 15 15 31 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 left_context_len: 256 128 64 32 64 128 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:320 T: 61
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:321 decode_chunk_len_: 48
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:322 vocab_size_: 251
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/jni/online-recognizer.cc:Java_com_k2fsa_sherpa_onnx_OnlineRecognizer_newFromFile:332 OnlineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OnlineModelConfig(transducer=OnlineTransducerModelConfig(encoder="", decoder="", joiner=""), paraformer=OnlineParaformerModelConfig(encoder="", decoder=""), wenet_ctc=OnlineWenetCtcModelConfig(model="", chunk_size=16, num_left_chunks=4), zipformer2_ctc=OnlineZipformer2CtcModelConfig(model="/home/hatch/workspace/radarbot-work/v2473/simulator/model/assets/ousha_sherpa/zipformer_p_arabic_v3.1.int8.onnx"), nemo_ctc=OnlineNeMoCtcModelConfig(model=""), t_one_ctc=OnlineToneCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), provider_config=ProviderConfig(device=0, provider="cpu", cuda_config=CudaConfig(cudnn_conv_algo_search=1), trt_config=TensorrtConfig(trt_max_workspace_size=2147483647, trt_max_partition_iterations=10, trt_min_subgraph_size=5, trt_fp16_enable="True", trt_detailed_build_log="False", trt_engine_cache_enable="True", trt_engine_cache_path=".", trt_timing_cache_enable="True", trt_timing_cache_path=".",trt_dump_subgraphs="False" )), tokens="/home/hatch/workspace/radarbot-work/v2473/simulator/model/assets/ousha_sherpa/tokens.txt", num_threads=2, warm_up=0, debug=True, model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OnlineLMConfig(model="", scale=1, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1, shallow_fusion=True), endpoint_config=EndpointConfig(rule1=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=2.4, min_utterance_length=0), rule2=EndpointRule(must_contain_nonsilence=True, min_trailing_silence=1.4, min_utterance_length=0), rule3=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=0, min_utterance_length=20)), ctc_fst_decoder_config=OnlineCtcFstDecoderConfig(graph="", max_active=3000), enable_endpoint=False, max_active_paths=4, hotwords_score=1.5, hotwords_file="", decoding_method="greedy_search", blank_penalty=0, temperature_scale=2, rule_fsts="", rule_fars="", reset_encoder=False, hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:276 ---zipformer2_ctc---
+onnx.infer=onnxruntime.quant
+model_type=zipformer2
+model_author=k2-fsa
+comment=streaming ctc zipformer2
+num_encoder_layers=2,2,3,4,3,2
+decode_chunk_len=48
+value_head_dims=12,12,12,12,12,12
+left_context_len=256,128,64,32,64,128
+T=61
+version=1
+query_head_dims=32,32,32,32,32,32
+num_heads=4,4,4,8,4,4
+encoder_dims=192,256,384,512,384,256
+cnn_module_kernels=31,31,15,15,15,31
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 encoder_dims: 192 256 384 512 384 256 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 query_head_dims: 32 32 32 32 32 32 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 value_head_dims: 12 12 12 12 12 12 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 num_heads: 4 4 4 8 4 4 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 num_encoder_layers: 2 2 3 4 3 2 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 cnn_module_kernels: 31 31 15 15 15 31 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 left_context_len: 256 128 64 32 64 128 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:320 T: 61
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:321 decode_chunk_len_: 48
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:322 vocab_size_: 251
+recognizers loaded in 11214ms
+[VARIANT] nohpcumtail NOHP=true CUMULATIVE=true TAILFLUSH=true
+[CASE] 2_user_wake_clear wav=user_wake_clear.wav dur=7.60s dictation=false
+  t=0.4s gate floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gate floor=0 thresh=400 rms=0 IDLE
+  t=1.0s FEED-START rms=1557 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.9s gate floor=0 thresh=400 rms=7592 FEED
+  t=1.9s delta=«يَاارَاا» norm=«يارا» match=null mode=WAKE
+  t=2.4s delta=«دَاارِيَاا» norm=«ياراداريا» match=WAKE_RADAR(يارادار) mode=WAKE
+  t=2.4s -> جاهز (WAKE_RADAR), mode=COMMAND
+  t=2.6s IDLE (feed ended) rms=0 floor=0 thresh=400 mode=COMMAND
+  t=2.6s TAILFLUSH delta=«رَدَاا» norm=«ردا» match=null full=«يَاارَاادَاارِيَاارَدَاا»
+  t=2.6s TAILFLUSH cumulative match=WAKE_RADAR
+[RESULT] 2_user_wake_clear feedFrames=16 idleFrames=60 oldGateFeedFrames=16 engineFeeds=18 decodes=5 wakeHits=1 dispatches=[] maFahemtesh=0 finalMode=COMMAND floorEnd=0 threshEnd=400 maxFloor=0 maxThresh=400
+[RESULT] 2_user_wake_clear events=[2.4s WAKE WAKE_RADAR] dictTexts=[] finalStreamText=«يَاارَاادَاارِيَاارَدَاا»
+[CASE] 2b_tts_wake_clear wav=tts_wake_clear.wav dur=7.20s dictation=false
+  t=0.4s gate floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gate floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=681 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.9s gate floor=0 thresh=400 rms=3530 FEED
+  t=2.1s IDLE (feed ended) rms=35 floor=0 thresh=400 mode=WAKE
+  t=2.1s TAILFLUSH delta=«ذَرَ» norm=«ذر» match=null full=«ذَرَ»
+[RESULT] 2b_tts_wake_clear feedFrames=9 idleFrames=63 oldGateFeedFrames=9 engineFeeds=11 decodes=3 wakeHits=0 dispatches=[] maFahemtesh=0 finalMode=WAKE floorEnd=0 threshEnd=400 maxFloor=0 maxThresh=400
+[RESULT] 2b_tts_wake_clear events=[] dictTexts=[] finalStreamText=«ذَرَ»
+[CASE] 3_tts_wakecmd_clear wav=tts_wakecmd_clear.wav dur=8.61s dictation=false
+  t=0.4s gate floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gate floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=437 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.9s gate floor=0 thresh=400 rms=9059 FEED
+  t=2.1s delta=«يَاارَ» norm=«يار» match=null mode=WAKE
+  t=2.6s delta=«دَرءِف» norm=«ياردرءف» match=null mode=WAKE
+  t=2.9s IDLE (feed ended) rms=381 floor=7 thresh=400 mode=WAKE
+  t=2.9s TAILFLUSH delta=«تَحَل» norm=«تحل» match=null full=«يَاارَدَرءِفتَحَل»
+  t=3.0s FEED-START rms=6145 floor(before)=7 thresh(before)=400 mode=WAKE
+  t=3.1s delta=«ءَحَل» norm=«ياردرءفتحلءحل» match=null mode=WAKE
+  t=3.5s delta=«كِرَاامِ» norm=«ياردرءفتحلءحلكرام» match=null mode=WAKE
+  t=3.6s IDLE (feed ended) rms=5 floor=7 thresh=400 mode=WAKE
+  t=3.6s TAILFLUSH delta=«ۦۦرَت» norm=«يرت» match=null full=«يَاارَدَرءِفتَحَلءَحَلكِرَاامِۦۦرَت»
+[RESULT] 3_tts_wakecmd_clear feedFrames=23 idleFrames=64 oldGateFeedFrames=23 engineFeeds=27 decodes=10 wakeHits=0 dispatches=[] maFahemtesh=0 finalMode=WAKE floorEnd=2 threshEnd=400 maxFloor=7 maxThresh=400
+[RESULT] 3_tts_wakecmd_clear events=[] dictTexts=[] finalStreamText=«يَاارَدَرءِفتَحَلءَحَلكِرَاامِۦۦرَت»
+[CASE] 3b_tts_wakecmd_gap_clear wav=tts_wakecmd_gap_clear.wav dur=10.45s dictation=false
+  t=0.4s gate floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gate floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=681 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.9s gate floor=0 thresh=400 rms=3530 FEED
+  t=2.1s IDLE (feed ended) rms=35 floor=0 thresh=400 mode=WAKE
+  t=2.1s TAILFLUSH delta=«ذَرَ» norm=«ذر» match=null full=«ذَرَ»
+  t=3.9s FEED-START rms=5718 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=3.9s delta=«دَ» norm=«ذرد» match=null mode=WAKE
+  t=4.1s IDLE (feed ended) rms=164 floor=3 thresh=400 mode=WAKE
+  t=4.1s TAILFLUSH delta=«ءَ» norm=«ء» match=null full=«ذَرَدَءَ»
+  t=4.2s FEED-START rms=5299 floor(before)=3 thresh(before)=400 mode=WAKE
+  t=4.2s delta=«ف» norm=«ذردءف» match=null mode=WAKE
+  t=4.5s delta=«ءَفتَلَ» norm=«ذردءفءفتل» match=null mode=WAKE
+  t=5.0s delta=«حَلكَ» norm=«ذردءفءفتلحلك» match=null mode=WAKE
+  t=5.3s IDLE (feed ended) rms=113 floor=6 thresh=400 mode=WAKE
+  t=5.3s TAILFLUSH delta=«مِۦۦرَ» norm=«مير» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَ»
+[RESULT] 3b_tts_wakecmd_gap_clear feedFrames=22 idleFrames=83 oldGateFeedFrames=22 engineFeeds=28 decodes=12 wakeHits=0 dispatches=[] maFahemtesh=0 finalMode=WAKE floorEnd=2 threshEnd=400 maxFloor=6 maxThresh=400
+[RESULT] 3b_tts_wakecmd_gap_clear events=[] dictTexts=[] finalStreamText=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَ»
+[CASE] 3c_user_wakecmd_clear wav=user_wakecmd_clear.wav dur=8.75s dictation=false
+  t=0.4s gate floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gate floor=0 thresh=400 rms=0 IDLE
+  t=1.0s FEED-START rms=1290 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.9s gate floor=0 thresh=400 rms=2264 FEED
+  t=1.9s delta=«يَاارَ» norm=«يار» match=null mode=WAKE
+  t=2.4s delta=«دَرفِۦۦ» norm=«ياردرفي» match=null mode=WAKE
+  t=2.9s delta=«هُنَاامُ» norm=«ياردرفيتنام» match=null mode=WAKE
+  t=3.4s delta=«طِبِيَاا» norm=«ياردرفيتنامطبيا» match=null mode=WAKE
+  t=3.7s IDLE (feed ended) rms=19 floor=0 thresh=400 mode=WAKE
+  t=3.7s TAILFLUSH delta=«رَاادَت» norm=«رادت» match=null full=«يَاارَدَرفِۦۦهُنَاامُطِبِيَاارَاادَت»
+[RESULT] 3c_user_wakecmd_clear feedFrames=27 idleFrames=61 oldGateFeedFrames=27 engineFeeds=29 decodes=7 wakeHits=0 dispatches=[] maFahemtesh=0 finalMode=WAKE floorEnd=0 threshEnd=400 maxFloor=0 maxThresh=400
+[RESULT] 3c_user_wakecmd_clear events=[] dictTexts=[] finalStreamText=«يَاارَدَرفِۦۦهُنَاامُطِبِيَاارَاادَت»
+[CASE] 6_tts_repeat5_gap wav=tts_repeat5_gap.wav dur=42.25s dictation=false
+  t=0.4s gate floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gate floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=681 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.9s gate floor=0 thresh=400 rms=3530 FEED
+  t=2.1s IDLE (feed ended) rms=35 floor=0 thresh=400 mode=WAKE
+  t=2.1s TAILFLUSH delta=«ذَرَ» norm=«ذر» match=null full=«ذَرَ»
+  t=3.9s FEED-START rms=5718 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=3.9s delta=«دَ» norm=«ذرد» match=null mode=WAKE
+  t=4.1s IDLE (feed ended) rms=164 floor=3 thresh=400 mode=WAKE
+  t=4.1s TAILFLUSH delta=«ءَ» norm=«ء» match=null full=«ذَرَدَءَ»
+  t=4.2s FEED-START rms=5299 floor(before)=3 thresh(before)=400 mode=WAKE
+  t=4.2s delta=«ف» norm=«ذردءف» match=null mode=WAKE
+  t=4.5s delta=«ءَفتَلَ» norm=«ذردءفءفتل» match=null mode=WAKE
+  t=5.0s delta=«حَلكَ» norm=«ذردءفءفتلحلك» match=null mode=WAKE
+  t=5.3s IDLE (feed ended) rms=113 floor=6 thresh=400 mode=WAKE
+  t=5.3s TAILFLUSH delta=«مِۦۦرَ» norm=«مير» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَ»
+  t=9.7s FEED-START rms=1025 floor(before)=9 thresh(before)=400 mode=WAKE
+  t=9.7s delta=«ت» norm=«ذردءفءفتلحلكميرت» match=null mode=WAKE
+  t=10.2s delta=«ذَ» norm=«ذردءفءفتلحلكميرتذ» match=null mode=WAKE
+  t=10.5s IDLE (feed ended) rms=90 floor=11 thresh=400 mode=WAKE
+  t=10.5s TAILFLUSH delta=«رَاادَ» norm=«راد» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَ»
+  t=12.3s FEED-START rms=952 floor(before)=8 thresh(before)=400 mode=WAKE
+  t=12.5s IDLE (feed ended) rms=351 floor=14 thresh=400 mode=WAKE
+  t=12.5s TAILFLUSH delta=«» norm=«» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَ»
+  t=12.6s FEED-START rms=3919 floor(before)=14 thresh(before)=400 mode=WAKE
+  t=13.0s delta=«ءَفتَتَ» norm=«ذردءفءفتلحلكميرتذرادءفت» match=null mode=WAKE
+  t=13.5s delta=«حَلكَاا» norm=«ذردءفءفتلحلكميرتذرادءفتحلكا» match=null mode=WAKE
+  t=13.8s IDLE (feed ended) rms=22 floor=15 thresh=400 mode=WAKE
+  t=13.8s TAILFLUSH delta=«مِۦۦرَت» norm=«ميرت» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَت»
+  t=18.1s FEED-START rms=710 floor(before)=6 thresh(before)=400 mode=WAKE
+  t=19.0s IDLE (feed ended) rms=33 floor=7 thresh=400 mode=WAKE
+  t=19.0s TAILFLUSH delta=«ذَاارَاادَ» norm=«ذاراد» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَاارَاادَ»
+  t=20.8s FEED-START rms=6046 floor(before)=5 thresh(before)=400 mode=WAKE
+  t=21.0s IDLE (feed ended) rms=162 floor=8 thresh=400 mode=WAKE
+  t=21.0s TAILFLUSH delta=«ءَ» norm=«ء» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَاارَاادَءَ»
+  t=21.1s FEED-START rms=5304 floor(before)=8 thresh(before)=400 mode=WAKE
+  t=21.1s delta=«ف» norm=«ذردءفءفتلحلكميرتذرادءفتحلكاميرتذارادءف» match=null mode=WAKE
+  t=21.4s delta=«ءَفتَلِ» norm=«ذردءفءفتلحلكميرتذرادءفتحلكاميرتذارادءفءفتل» match=null mode=WAKE
+  t=21.9s delta=«حَلكَاا» norm=«ذردءفءفتلحلكميرتذرادءفتحلكاميرتذارادءفءفتلحلكا» match=null mode=WAKE
+  t=22.2s IDLE (feed ended) rms=103 floor=10 thresh=400 mode=WAKE
+  t=22.2s TAILFLUSH delta=«مِۦۦرَت» norm=«ميرت» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَاارَاادَءَفءَفتَلِحَلكَاامِۦۦرَت»
+  t=26.6s FEED-START rms=1049 floor(before)=11 thresh(before)=400 mode=WAKE
+  t=27.1s delta=«ذَ» norm=«ذردءفءفتلحلكميرتذرادءفتحلكاميرتذارادءفءفتلحلكاميرتذ» match=null mode=WAKE
+  t=27.4s IDLE (feed ended) rms=83 floor=12 thresh=400 mode=WAKE
+  t=27.4s TAILFLUSH delta=«رَاادَ» norm=«راد» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَاارَاادَءَفءَفتَلِحَلكَاامِۦۦرَتذَرَاادَ»
+  t=29.2s FEED-START rms=1376 floor(before)=9 thresh(before)=400 mode=WAKE
+  t=29.4s IDLE (feed ended) rms=340 floor=15 thresh=400 mode=WAKE
+  t=29.4s TAILFLUSH delta=«» norm=«» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَاارَاادَءَفءَفتَلِحَلكَاامِۦۦرَتذَرَاادَ»
+  t=29.5s FEED-START rms=4116 floor(before)=15 thresh(before)=400 mode=WAKE
+  t=30.0s delta=«ءَفتَتَ» norm=«ذردءفءفتلحلكميرتذرادءفتحلكاميرتذارادءفءفتلحلكاميرتذرادءفت» match=null mode=WAKE
+  t=30.4s delta=«حَلكَاا» norm=«ذردءفءفتلحلكميرتذرادءفتحلكاميرتذارادءفءفتلحلكاميرتذرادءفتحلكا» match=null mode=WAKE
+  t=30.7s IDLE (feed ended) rms=22 floor=15 thresh=400 mode=WAKE
+  t=30.7s TAILFLUSH delta=«مِۦۦرَت» norm=«ميرت» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَاارَاادَءَفءَفتَلِحَلكَاامِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَت»
+  t=35.0s FEED-START rms=712 floor(before)=6 thresh(before)=400 mode=WAKE
+  t=35.5s delta=«ذَ» norm=«ذردءفءفتلحلكميرتذرادءفتحلكاميرتذارادءفءفتلحلكاميرتذرادءفتحلكاميرتذ» match=null mode=WAKE
+  t=35.9s IDLE (feed ended) rms=33 floor=7 thresh=400 mode=WAKE
+  t=35.9s TAILFLUSH delta=«رَاادَ» norm=«راد» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَاارَاادَءَفءَفتَلِحَلكَاامِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَرَاادَ»
+  t=37.7s FEED-START rms=6192 floor(before)=5 thresh(before)=400 mode=WAKE
+  t=37.9s IDLE (feed ended) rms=156 floor=8 thresh=400 mode=WAKE
+  t=37.9s TAILFLUSH delta=«ءَف» norm=«ءف» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَاارَاادَءَفءَفتَلِحَلكَاامِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَرَاادَءَف»
+  t=38.0s FEED-START rms=5306 floor(before)=8 thresh(before)=400 mode=WAKE
+  t=38.4s delta=«فتَ» norm=«ذردءفءفتلحلكميرتذرادءفتحلكاميرتذارادءفءفتلحلكاميرتذرادءفتحلكاميرتذرادءفت» match=null mode=WAKE
+  t=38.9s delta=«حَلكَاا» norm=«ذردءفءفتلحلكميرتذرادءفتحلكاميرتذارادءفءفتلحلكاميرتذرادءفتحلكاميرتذرادءفتحلكا» match=null mode=WAKE
+  t=39.1s IDLE (feed ended) rms=97 floor=10 thresh=400 mode=WAKE
+  t=39.1s TAILFLUSH delta=«مِۦۦرَت» norm=«ميرت» match=null full=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَاارَاادَءَفءَفتَلِحَلكَاامِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَرَاادَءَففتَحَلكَاامِۦۦرَت»
+[RESULT] 6_tts_repeat5_gap feedFrames=110 idleFrames=313 oldGateFeedFrames=110 engineFeeds=140 decodes=68 wakeHits=0 dispatches=[] maFahemtesh=0 finalMode=WAKE floorEnd=5 threshEnd=400 maxFloor=15 maxThresh=400
+[RESULT] 6_tts_repeat5_gap events=[] dictTexts=[] finalStreamText=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَاارَاادَءَفءَفتَلِحَلكَاامِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَرَاادَءَففتَحَلكَاامِۦۦرَت»
+[CASE] 7_tts_wake_noise_snr10 wav=tts_wake_noise_snr10.wav dur=8.20s dictation=false
+  t=0.0s FEED-START rms=2309 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=0.4s gate floor=0 thresh=400 rms=2419 FEED
+  t=0.9s gate floor=0 thresh=400 rms=2550 FEED
+  t=1.9s gate floor=0 thresh=400 rms=2885 FEED
+  t=2.9s delta=«ذَ» norm=«ذ» match=null mode=WAKE
+  t=3.4s delta=«رَ» norm=«ذر» match=null mode=WAKE
+[RESULT] 7_tts_wake_noise_snr10 feedFrames=82 idleFrames=0 oldGateFeedFrames=82 engineFeeds=83 decodes=16 wakeHits=0 dispatches=[] maFahemtesh=0 finalMode=WAKE floorEnd=0 threshEnd=400 maxFloor=0 maxThresh=400
+[RESULT] 7_tts_wake_noise_snr10 events=[] dictTexts=[] finalStreamText=«ذَرَ»
+[CASE] 7_tts_wake_noise_snr5 wav=tts_wake_noise_snr5.wav dur=8.20s dictation=false
+  t=0.0s FEED-START rms=3732 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=0.4s gate floor=0 thresh=400 rms=4426 FEED
+  t=0.9s gate floor=0 thresh=400 rms=4867 FEED
+  t=1.9s gate floor=0 thresh=400 rms=4991 FEED
+  t=2.9s delta=«فَ» norm=«ف» match=null mode=WAKE
+  t=3.4s delta=«رَ» norm=«فر» match=null mode=WAKE
+[RESULT] 7_tts_wake_noise_snr5 feedFrames=82 idleFrames=0 oldGateFeedFrames=82 engineFeeds=83 decodes=16 wakeHits=0 dispatches=[] maFahemtesh=0 finalMode=WAKE floorEnd=0 threshEnd=400 maxFloor=0 maxThresh=400
+[RESULT] 7_tts_wake_noise_snr5 events=[] dictTexts=[] finalStreamText=«فَرَ»
+[CASE] 7_tts_wakecmd_gap_noise_snr10 wav=tts_wakecmd_gap_noise_snr10.wav dur=11.45s dictation=false
+  t=0.0s FEED-START rms=2242 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=0.4s gate floor=0 thresh=400 rms=2311 FEED
+  t=0.9s gate floor=0 thresh=400 rms=2407 FEED
+  t=1.9s gate floor=0 thresh=400 rms=2539 FEED
+  t=2.9s delta=«ذَ» norm=«ذ» match=null mode=WAKE
+  t=3.4s delta=«رَ» norm=«ذر» match=null mode=WAKE
+  t=5.3s delta=«ءَ» norm=«ذرء» match=null mode=WAKE
+  t=5.8s delta=«فتَحُ» norm=«ذرءفتح» match=null mode=WAKE
+  t=6.2s delta=«لكَاامِ» norm=«ذرءفتحلكام» match=null mode=WAKE
+  t=6.7s delta=«ۦۦرَت» norm=«ذرءفتحلكاميرت» match=null mode=WAKE
+[RESULT] 7_tts_wakecmd_gap_noise_snr10 feedFrames=115 idleFrames=0 oldGateFeedFrames=115 engineFeeds=116 decodes=23 wakeHits=0 dispatches=[] maFahemtesh=0 finalMode=WAKE floorEnd=0 threshEnd=400 maxFloor=0 maxThresh=400
+[RESULT] 7_tts_wakecmd_gap_noise_snr10 events=[] dictTexts=[] finalStreamText=«ذَرَءَفتَحُلكَاامِۦۦرَت»
+[CASE] 7_tts_wakecmd_gap_noise_snr5 wav=tts_wakecmd_gap_noise_snr5.wav dur=11.45s dictation=false
+  t=0.0s FEED-START rms=3613 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=0.4s gate floor=0 thresh=400 rms=4004 FEED
+  t=0.9s gate floor=0 thresh=400 rms=4622 FEED
+  t=1.9s gate floor=0 thresh=400 rms=4504 FEED
+  t=2.9s delta=«زَ» norm=«ز» match=null mode=WAKE
+  t=3.4s delta=«رَت» norm=«زرت» match=null mode=WAKE
+  t=5.3s delta=«ءَ» norm=«زرتء» match=null mode=WAKE
+  t=5.8s delta=«فتَحُعَ» norm=«زرتءفتحع» match=null mode=WAKE
+  t=6.2s delta=«نكَاامِ» norm=«زرتءفتحعنكام» match=null mode=WAKE
+  t=6.7s delta=«ۦۦرَت» norm=«زرتءفتحعنكاميرت» match=null mode=WAKE
+[RESULT] 7_tts_wakecmd_gap_noise_snr5 feedFrames=115 idleFrames=0 oldGateFeedFrames=115 engineFeeds=116 decodes=23 wakeHits=0 dispatches=[] maFahemtesh=0 finalMode=WAKE floorEnd=0 threshEnd=400 maxFloor=0 maxThresh=400
+[RESULT] 7_tts_wakecmd_gap_noise_snr5 events=[] dictTexts=[] finalStreamText=«زَرَتءَفتَحُعَنكَاامِۦۦرَت»
+[CASE] 9_noise_only_snr5level wav=noise_only_snr5level.wav dur=12.00s dictation=false
+  t=0.0s FEED-START rms=4244 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=0.4s gate floor=0 thresh=400 rms=4564 FEED
+  t=0.9s gate floor=0 thresh=400 rms=5125 FEED
+  t=1.9s gate floor=0 thresh=400 rms=4477 FEED
+[RESULT] 9_noise_only_snr5level feedFrames=120 idleFrames=0 oldGateFeedFrames=120 engineFeeds=121 decodes=24 wakeHits=0 dispatches=[] maFahemtesh=0 finalMode=WAKE floorEnd=0 threshEnd=400 maxFloor=0 maxThresh=400
+[RESULT] 9_noise_only_snr5level events=[] dictTexts=[] finalStreamText=«»
+
+===== SUMMARY =====
+2_user_wake_clear                  feed=16   oldGateFeed=16   decodes=5    wake=1 dispatch=[] maFahemtesh=0 floorEnd=0 threshEnd=400 dict=[] final=«يَاارَاادَاارِيَاارَدَاا»
+2b_tts_wake_clear                  feed=9    oldGateFeed=9    decodes=3    wake=0 dispatch=[] maFahemtesh=0 floorEnd=0 threshEnd=400 dict=[] final=«ذَرَ»
+3_tts_wakecmd_clear                feed=23   oldGateFeed=23   decodes=10   wake=0 dispatch=[] maFahemtesh=0 floorEnd=2 threshEnd=400 dict=[] final=«يَاارَدَرءِفتَحَلءَحَلكِرَاامِۦۦرَت»
+3b_tts_wakecmd_gap_clear           feed=22   oldGateFeed=22   decodes=12   wake=0 dispatch=[] maFahemtesh=0 floorEnd=2 threshEnd=400 dict=[] final=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَ»
+3c_user_wakecmd_clear              feed=27   oldGateFeed=27   decodes=7    wake=0 dispatch=[] maFahemtesh=0 floorEnd=0 threshEnd=400 dict=[] final=«يَاارَدَرفِۦۦهُنَاامُطِبِيَاارَاادَت»
+6_tts_repeat5_gap                  feed=110  oldGateFeed=110  decodes=68   wake=0 dispatch=[] maFahemtesh=0 floorEnd=5 threshEnd=400 dict=[] final=«ذَرَدَءَفءَفتَلَحَلكَمِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَاارَاادَءَفءَفتَلِحَلكَاامِۦۦرَتذَرَاادَءَفتَتَحَلكَاامِۦۦرَتذَرَاادَءَففتَحَلكَاامِۦۦرَت»
+7_tts_wake_noise_snr10             feed=82   oldGateFeed=82   decodes=16   wake=0 dispatch=[] maFahemtesh=0 floorEnd=0 threshEnd=400 dict=[] final=«ذَرَ»
+7_tts_wake_noise_snr5              feed=82   oldGateFeed=82   decodes=16   wake=0 dispatch=[] maFahemtesh=0 floorEnd=0 threshEnd=400 dict=[] final=«فَرَ»
+7_tts_wakecmd_gap_noise_snr10      feed=115  oldGateFeed=115  decodes=23   wake=0 dispatch=[] maFahemtesh=0 floorEnd=0 threshEnd=400 dict=[] final=«ذَرَءَفتَحُلكَاامِۦۦرَت»
+7_tts_wakecmd_gap_noise_snr5       feed=115  oldGateFeed=115  decodes=23   wake=0 dispatch=[] maFahemtesh=0 floorEnd=0 threshEnd=400 dict=[] final=«زَرَتءَفتَحُعَنكَاامِۦۦرَت»
+9_noise_only_snr5level             feed=120  oldGateFeed=120  decodes=24   wake=0 dispatch=[] maFahemtesh=0 floorEnd=0 threshEnd=400 dict=[] final=«»

@@ -1,0 +1,22 @@
+raw_batal_med.wav 1.04 s activeRMS 0.1828
+batal_med_clear.wav 7.04 s activeRMS 0.1828
+raw_batal_med_slow.wav 1.27 s activeRMS 0.1947
+batal_med_slow_clear.wav 7.27 s activeRMS 0.1947
+raw_batal_med_fast.wav 0.87 s activeRMS 0.188
+batal_med_fast_clear.wav 6.87 s activeRMS 0.188
+raw_batal_low.wav 0.86 s activeRMS 0.1897
+batal_low_clear.wav 6.86 s activeRMS 0.1897
+raw_batal_repeat.wav 1.79 s activeRMS 0.1803
+batal_repeat_clear.wav 7.79 s activeRMS 0.1803
+raw_batal_cmd.wav 2.53 s activeRMS 0.1801
+batal_cmd_clear.wav 8.53 s activeRMS 0.1801
+ mix SNR=10 speechActiveRMS=0.1828 noiseRMS=0.0578 int16=1894
+batal_med_noise_snr10.wav 8.04 s activeRMS 0.0884
+ mix SNR=10 speechActiveRMS=0.1803 noiseRMS=0.0570 int16=1868
+batal_repeat_noise_snr10.wav 8.79 s activeRMS 0.1
+ mix SNR=5 speechActiveRMS=0.1828 noiseRMS=0.1028 int16=3368
+batal_med_noise_snr5.wav 8.04 s activeRMS 0.1243
+ mix SNR=5 speechActiveRMS=0.1803 noiseRMS=0.1014 int16=3322
+batal_repeat_noise_snr5.wav 8.79 s activeRMS 0.1298
+batal_gap_cmd_clear.wav 10.3 s activeRMS 0.1825
+batal_repeat5_clear.wav 30.22 s activeRMS 0.1828

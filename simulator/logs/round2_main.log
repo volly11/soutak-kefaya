@@ -1,0 +1,785 @@
+registry rows=21 entries(forms)=44
+  OPEN_STORE «افتحملجربوغلبليش»
+  OPEN_HOME_MENU «افتحقيملرئيسيت»
+  OPEN_CAMERA «افتحلكمر»
+  OPEN_STORE «افتحملجر»
+  OPEN_CAMERA «افتحكمر»
+  OPEN_NOTES «افتحنوت»
+  WAKE_RADAR «يارابار»
+  WAKE_RADAR «يارادار»
+  WAKE_RADAR «ياراضار»
+  WAKE_RADAR «ءرادار»
+  NUM_40 «اربعين»
+  NUM_30 «تلاتين»
+  NUM_8 «تمانيت»
+  WAKE_RADAR «ياردار»
+  WAKE_RADAR «يارضار»
+  WAKE_RADAR «يارضان»
+  WAKE_RADAR «ءردار»
+  WAKE_RADAR «ءرضار»
+  NUM_4 «اربعت»
+  NUM_3 «قلاتا»
+  OPEN_CAMERA «كامير»
+  WAKE_BATAL «يابطر»
+  WAKE_BATAL «يابطل»
+  WAKE_BATAL «يابطن»
+  WAKE_RADAR «يردار»
+  WAKE_RADAR «يرضار»
+  WAKE_MIYUS «يميوس»
+  WAKE_RADAR «ءرضر»
+  WAKE_RADAR «ردار»
+  NUM_7 «سبعت»
+  NUM_60 «سكين»
+  NUM_20 «شرين»
+  NUM_10 «عشرت»
+  NUM_5 «عمست»
+  NUM_50 «مسين»
+  OPEN_STORE «ملجر»
+  WAKE_BATAL «يابت»
+  WAKE_MIYUS «يميس»
+  OPEN_CAMERA «كبر»
+  OPEN_CAMERA «كمر»
+  NUM_5 «مست»
+  OPEN_NOTES «نوت»
+  NUM_6 «ست»
+  NUM_9 «كس»
+[UNIT] matchNorm(«يابطل») -> WAKE_BATAL(يابطل@0) all=[WAKE_BATAL(يابطل@0)]
+[UNIT] matchNorm(«يابطرءفتحلكاميرت») -> OPEN_CAMERA(كامير@10) all=[OPEN_CAMERA(كامير@10), WAKE_BATAL(يابطر@0)]
+[UNIT] matchNorm(«يابطلافتحلكاميرت») -> OPEN_CAMERA(كامير@10) all=[OPEN_CAMERA(كامير@10), WAKE_BATAL(يابطل@0)]
+[UNIT] matchNorm(«افتحلكمر») -> OPEN_CAMERA(افتحلكمر@0) all=[OPEN_CAMERA(افتحلكمر@0)]
+[UNIT] matchNorm(«يارادار») -> WAKE_RADAR(يارادار@0) all=[WAKE_RADAR(يارادار@0)]
+[UNIT] matchNorm(«كامير») -> OPEN_CAMERA(كامير@0) all=[OPEN_CAMERA(كامير@0)]
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/jni/online-recognizer.cc:Java_com_k2fsa_sherpa_onnx_OnlineRecognizer_newFromFile:332 OnlineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False, is_mfcc=False, num_ceps=13, use_energy=True), model_config=OnlineModelConfig(transducer=OnlineTransducerModelConfig(encoder="", decoder="", joiner=""), paraformer=OnlineParaformerModelConfig(encoder="", decoder=""), wenet_ctc=OnlineWenetCtcModelConfig(model="", chunk_size=16, num_left_chunks=4), zipformer2_ctc=OnlineZipformer2CtcModelConfig(model="/home/hatch/workspace/soutak-kefaya/tree-full/assets/ousha_sherpa/zipformer_p_arabic_v3.1.int8.onnx"), nemo_ctc=OnlineNeMoCtcModelConfig(model=""), t_one_ctc=OnlineToneCtcModelConfig(model=""), kaldi=KaldiModelConfig(model_dir=""), provider_config=ProviderConfig(device=0, provider="cpu", cuda_config=CudaConfig(cudnn_conv_algo_search=1), trt_config=TensorrtConfig(trt_max_workspace_size=2147483647, trt_max_partition_iterations=10, trt_min_subgraph_size=5, trt_fp16_enable="True", trt_detailed_build_log="False", trt_engine_cache_enable="True", trt_engine_cache_path=".", trt_timing_cache_enable="True", trt_timing_cache_path=".",trt_dump_subgraphs="False" )), tokens="/home/hatch/workspace/soutak-kefaya/tree-full/assets/ousha_sherpa/tokens.txt", num_threads=2, warm_up=0, debug=True, model_type="", modeling_unit="cjkchar", bpe_vocab=""), lm_config=OnlineLMConfig(model="", scale=1, lodr_scale=0.01, lodr_fst="", lodr_backoff_id=-1, shallow_fusion=True), endpoint_config=EndpointConfig(rule1=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=2.4, min_utterance_length=0), rule2=EndpointRule(must_contain_nonsilence=True, min_trailing_silence=1.4, min_utterance_length=0), rule3=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=0, min_utterance_length=20)), ctc_fst_decoder_config=OnlineCtcFstDecoderConfig(graph="", max_active=3000), enable_endpoint=False, max_active_paths=4, hotwords_score=1.5, hotwords_file="", decoding_method="greedy_search", blank_penalty=0, temperature_scale=2, rule_fsts="", rule_fars="", reset_encoder=False, hr=HomophoneReplacerConfig(lexicon="", rule_fsts=""))
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:276 ---zipformer2_ctc---
+onnx.infer=onnxruntime.quant
+model_type=zipformer2
+model_author=k2-fsa
+comment=streaming ctc zipformer2
+num_encoder_layers=2,2,3,4,3,2
+decode_chunk_len=48
+value_head_dims=12,12,12,12,12,12
+left_context_len=256,128,64,32,64,128
+T=61
+version=1
+query_head_dims=32,32,32,32,32,32
+num_heads=4,4,4,8,4,4
+encoder_dims=192,256,384,512,384,256
+cnn_module_kernels=31,31,15,15,15,31
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 encoder_dims: 192 256 384 512 384 256 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 query_head_dims: 32 32 32 32 32 32 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 value_head_dims: 12 12 12 12 12 12 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 num_heads: 4 4 4 8 4 4 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 num_encoder_layers: 2 2 3 4 3 2 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 cnn_module_kernels: 31 31 15 15 15 31 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:operator():311 left_context_len: 256 128 64 32 64 128 
+
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:320 T: 61
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:321 decode_chunk_len_: 48
+/home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc:Init:322 vocab_size_: 251
+recognizer loaded in 2352ms
+[CASE] R2-1_silence10 wav=silence10.wav dur=10.00s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.4s gateTrace frame=14 floor=0 thresh=400 rms=0 IDLE
+  t=1.9s gateTrace frame=19 floor=0 thresh=400 rms=0 IDLE
+  t=2.0s gateTrace frame=20 floor=0 thresh=400 rms=0 IDLE
+  t=2.9s gateTrace frame=29 floor=0 thresh=400 rms=0 IDLE
+  t=4.9s gateTrace frame=49 floor=0 thresh=400 rms=0 IDLE
+[RESULT] R2-1_silence10 feed=0 (warmup=0 afterWarmup=0) idle=100 transcribeCalls=0 decodes=0 flushes=0 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=0 threshEnd=400 maxFloor=0 maxThresh=400
+[RESULT] R2-1_silence10 events=[] utterances=[]
+[CASE] R2-2_batal_med_clear wav=batal_med_clear.wav dur=7.04s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=1026 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.2s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=1269 thresh=1714 rms=8052 FEED
+  t=1.7s IDLE (feed ended) rms=644 floor=2090 thresh=2822 mode=WAKE buffered=17600
+  t=1.8s FEED-START rms=3890 floor(before)=2090 thresh(before)=2822 mode=WAKE
+  t=1.9s gateTrace frame=19 floor=2126 thresh=2871 rms=1055 IDLE
+  t=1.9s IDLE (feed ended) rms=1055 floor=2126 thresh=2871 mode=WAKE buffered=19200
+  t=2.0s gateTrace frame=20 floor=2084 thresh=2814 rms=21 IDLE
+  t=2.5s FLUSH utterance=19200 samples (1.20s) decoded=«ءِيَاابَرَب» norm=«ءيابرب»
+  t=2.5s handleRecognized text=«ءِيَاابَرَب» norm=«ءيابرب» match=null allMatches=[] modeBefore=WAKE
+  t=2.5s -> no match, mode stays WAKE
+  t=2.9s gateTrace frame=29 floor=1738 thresh=2346 rms=0 IDLE
+  t=4.9s gateTrace frame=49 floor=1160 thresh=1566 rms=0 IDLE
+[RESULT] R2-2_batal_med_clear feed=6 (warmup=6 afterWarmup=0) idle=65 transcribeCalls=1 decodes=4 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=759 threshEnd=1024 maxFloor=2270 maxThresh=3064
+[RESULT] R2-2_batal_med_clear events=[2.5s NO_MATCH norm=«ءيابرب»] utterances=[ءِيَاابَرَب]
+[CASE] R2-2_batal_med_slow_clear wav=batal_med_slow_clear.wav dur=7.27s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.3s FEED-START rms=1110 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.3s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=543 thresh=733 rms=4432 FEED
+  t=1.9s gateTrace frame=19 floor=2551 thresh=3444 rms=1496 IDLE
+  t=1.9s IDLE (feed ended) rms=1496 floor=2551 thresh=3444 mode=WAKE buffered=19200
+  t=2.0s gateTrace frame=20 floor=2551 thresh=3444 rms=3652 FEED
+  t=2.0s FEED-START rms=3652 floor(before)=2551 thresh(before)=3444 mode=WAKE
+  t=2.1s IDLE (feed ended) rms=886 floor=2518 thresh=3399 mode=WAKE buffered=20800
+  t=2.7s FLUSH utterance=20800 samples (1.30s) decoded=«ءِييَاابَ» norm=«ءياب»
+  t=2.7s handleRecognized text=«ءِييَاابَ» norm=«ءياب» match=null allMatches=[] modeBefore=WAKE
+  t=2.7s -> no match, mode stays WAKE
+  t=2.9s gateTrace frame=29 floor=2142 thresh=2892 rms=0 IDLE
+  t=4.9s gateTrace frame=49 floor=1430 thresh=1931 rms=0 IDLE
+[RESULT] R2-2_batal_med_slow_clear feed=7 (warmup=6 afterWarmup=1) idle=66 transcribeCalls=1 decodes=4 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=898 threshEnd=1213 maxFloor=2692 maxThresh=3635
+[RESULT] R2-2_batal_med_slow_clear events=[2.7s NO_MATCH norm=«ءياب»] utterances=[ءِييَاابَ]
+[CASE] R2-2_batal_med_fast_clear wav=batal_med_fast_clear.wav dur=6.87s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=3135 floor(before)=2 thresh(before)=400 mode=WAKE
+  t=1.2s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=1522 thresh=2054 rms=5390 FEED
+  t=1.7s IDLE (feed ended) rms=2380 floor=2162 thresh=2918 mode=WAKE buffered=17600
+  t=1.9s gateTrace frame=19 floor=1722 thresh=2325 rms=0 IDLE
+  t=2.0s gateTrace frame=20 floor=1688 thresh=2279 rms=0 IDLE
+  t=2.3s FLUSH utterance=17600 samples (1.10s) decoded=«ءِيَاابَطَط» norm=«ءيابط»
+  t=2.3s handleRecognized text=«ءِيَاابَطَط» norm=«ءيابط» match=null allMatches=[] modeBefore=WAKE
+  t=2.3s -> no match, mode stays WAKE
+  t=2.9s gateTrace frame=29 floor=1407 thresh=1900 rms=0 IDLE
+  t=4.9s gateTrace frame=49 floor=939 thresh=1268 rms=0 IDLE
+[RESULT] R2-2_batal_med_fast_clear feed=5 (warmup=5 afterWarmup=0) idle=64 transcribeCalls=1 decodes=4 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=640 threshEnd=864 maxFloor=2162 maxThresh=2918
+[RESULT] R2-2_batal_med_fast_clear events=[2.3s NO_MATCH norm=«ءيابط»] utterances=[ءِيَاابَطَط]
+[CASE] R2-2_batal_low_clear wav=batal_low_clear.wav dur=6.86s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.0s FEED-START rms=1587 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.0s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=2292 thresh=3095 rms=6570 FEED
+  t=1.5s IDLE (feed ended) rms=1370 floor=2200 thresh=2970 mode=WAKE buffered=17600
+  t=1.6s FEED-START rms=4838 floor(before)=2200 thresh(before)=2970 mode=WAKE
+  t=1.7s IDLE (feed ended) rms=1011 floor=2319 thresh=3130 mode=WAKE buffered=19200
+  t=1.9s gateTrace frame=19 floor=1849 thresh=2497 rms=0 IDLE
+  t=2.0s gateTrace frame=20 floor=1812 thresh=2447 rms=0 IDLE
+  t=2.3s FLUSH utterance=19200 samples (1.20s) decoded=«ءِيَاابَرَد» norm=«ءيابرد»
+  t=2.3s handleRecognized text=«ءِيَاابَرَد» norm=«ءيابرد» match=null allMatches=[] modeBefore=WAKE
+  t=2.3s -> no match, mode stays WAKE
+  t=2.9s gateTrace frame=29 floor=1511 thresh=2040 rms=0 IDLE
+  t=4.9s gateTrace frame=49 floor=1009 thresh=1362 rms=0 IDLE
+[RESULT] R2-2_batal_low_clear feed=6 (warmup=6 afterWarmup=0) idle=63 transcribeCalls=1 decodes=4 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=687 threshEnd=928 maxFloor=2464 maxThresh=3326
+[RESULT] R2-2_batal_low_clear events=[2.3s NO_MATCH norm=«ءيابرد»] utterances=[ءِيَاابَرَد]
+[CASE] R2-2x_batal_repeat_clear wav=batal_repeat_clear.wav dur=7.79s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=794 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.2s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=1152 thresh=1555 rms=7665 FEED
+  t=1.7s IDLE (feed ended) rms=2750 floor=2311 thresh=3121 mode=WAKE buffered=17600
+  t=1.8s FEED-START rms=4809 floor(before)=2311 thresh(before)=3121 mode=WAKE
+  t=1.9s gateTrace frame=19 floor=2782 thresh=3756 rms=4771 FEED
+  t=2.0s gateTrace frame=20 floor=2782 thresh=3756 rms=5333 FEED
+  t=2.4s IDLE (feed ended) rms=715 floor=2741 thresh=3700 mode=WAKE buffered=27200
+  t=2.9s gateTrace frame=29 floor=2554 thresh=3448 rms=0 IDLE
+  t=3.0s FLUSH utterance=27200 samples (1.70s) decoded=«يَاابَرَيَاابَت» norm=«يابريابت»
+  t=3.0s handleRecognized text=«يَاابَرَيَاابَت» norm=«يابريابت» match=WAKE_BATAL(يابت@4) allMatches=[WAKE_BATAL(يابت@4)] modeBefore=WAKE
+  t=3.0s -> جاهز (WAKE_BATAL form «يابت»), mode=COMMAND (listening)
+  t=3.0s one-breath remainder=«يابر» rematch=null
+  t=4.9s gateTrace frame=49 floor=1705 thresh=2302 rms=0 IDLE
+[RESULT] R2-2x_batal_repeat_clear feed=11 (warmup=7 afterWarmup=4) idle=67 transcribeCalls=1 decodes=5 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=1 dispatches=[] timeouts=0 finalMode=COMMAND floorEnd=968 threshEnd=1307 maxFloor=2782 maxThresh=3756
+[RESULT] R2-2x_batal_repeat_clear events=[3.0s WAKE WAKE_BATAL form=«يابت» -> جاهز] utterances=[يَاابَرَيَاابَت]
+[CASE] R2-3_batal_med_noise_snr10 wav=batal_med_noise_snr10.wav dur=8.04s dictation=false
+  t=0.0s gateTrace frame=0 floor=1863 thresh=2515 rms=1863 IDLE
+  t=0.4s gateTrace frame=4 floor=1962 thresh=2649 rms=2168 IDLE
+  t=0.9s gateTrace frame=9 floor=2101 thresh=2837 rms=2490 IDLE
+  t=1.4s gateTrace frame=14 floor=2242 thresh=3027 rms=2503 IDLE
+  t=1.9s gateTrace frame=19 floor=2381 thresh=3215 rms=2779 IDLE
+  t=2.0s gateTrace frame=20 floor=2384 thresh=3219 rms=2541 IDLE
+  t=2.3s FEED-START rms=4944 floor(before)=2387 thresh(before)=3222 mode=WAKE
+  t=2.3s pre-roll buffered 9600 samples (0.60s)
+  t=2.7s IDLE (feed ended) rms=2491 floor=2389 thresh=3225 mode=WAKE buffered=16000
+  t=2.8s FEED-START rms=4864 floor(before)=2389 thresh(before)=3225 mode=WAKE
+  t=2.9s gateTrace frame=29 floor=2389 thresh=3225 rms=2385 IDLE
+  t=2.9s IDLE (feed ended) rms=2385 floor=2389 thresh=3225 mode=WAKE buffered=17600
+  t=3.5s FLUSH utterance=17600 samples (1.10s) decoded=«ءِيَاابَلَب» norm=«ءيابلب»
+  t=3.5s handleRecognized text=«ءِيَاابَلَب» norm=«ءيابلب» match=null allMatches=[] modeBefore=WAKE
+  t=3.5s -> no match, mode stays WAKE
+  t=4.9s gateTrace frame=49 floor=2173 thresh=2934 rms=1405 IDLE
+[RESULT] R2-3_batal_med_noise_snr10 feed=5 (warmup=0 afterWarmup=5) idle=76 transcribeCalls=1 decodes=4 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=1757 threshEnd=2373 maxFloor=2389 maxThresh=3225
+[RESULT] R2-3_batal_med_noise_snr10 events=[3.5s NO_MATCH norm=«ءيابلب»] utterances=[ءِيَاابَلَب]
+[CASE] R2-3_batal_med_noise_snr5 wav=batal_med_noise_snr5.wav dur=8.04s dictation=false
+  t=0.0s gateTrace frame=0 floor=3452 thresh=4660 rms=3452 IDLE
+  t=0.4s gateTrace frame=4 floor=3515 thresh=4745 rms=3694 IDLE
+  t=0.9s gateTrace frame=9 floor=3760 thresh=5077 rms=4084 IDLE
+  t=1.4s gateTrace frame=14 floor=4042 thresh=5456 rms=4331 IDLE
+  t=1.9s gateTrace frame=19 floor=4276 thresh=5773 rms=4597 IDLE
+  t=2.0s gateTrace frame=20 floor=4283 thresh=5782 rms=4601 IDLE
+  t=2.3s FEED-START rms=6003 floor(before)=4288 thresh(before)=5789 mode=WAKE
+  t=2.3s pre-roll buffered 9600 samples (0.60s)
+  t=2.7s IDLE (feed ended) rms=4388 floor=4290 thresh=5791 mode=WAKE buffered=16000
+  t=2.9s gateTrace frame=29 floor=4308 thresh=5816 rms=4078 IDLE
+  t=3.3s FLUSH utterance=16000 samples (1.00s) decoded=«ءِذَاابَ» norm=«ءذاب»
+  t=3.3s handleRecognized text=«ءِذَاابَ» norm=«ءذاب» match=null allMatches=[] modeBefore=WAKE
+  t=3.3s -> no match, mode stays WAKE
+  t=4.9s gateTrace frame=49 floor=3876 thresh=5232 rms=2275 IDLE
+[RESULT] R2-3_batal_med_noise_snr5 feed=4 (warmup=0 afterWarmup=4) idle=77 transcribeCalls=1 decodes=3 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=3131 threshEnd=4227 maxFloor=4312 maxThresh=5822
+[RESULT] R2-3_batal_med_noise_snr5 events=[3.3s NO_MATCH norm=«ءذاب»] utterances=[ءِذَاابَ]
+[CASE] R2-3x_batal_repeat_noise_snr10 wav=batal_repeat_noise_snr10.wav dur=8.79s dictation=false
+  t=0.0s gateTrace frame=0 floor=1918 thresh=2589 rms=1918 IDLE
+  t=0.4s gateTrace frame=4 floor=1967 thresh=2656 rms=2156 IDLE
+  t=0.9s gateTrace frame=9 floor=2084 thresh=2813 rms=2352 IDLE
+  t=1.4s gateTrace frame=14 floor=2214 thresh=2989 rms=2480 IDLE
+  t=1.9s gateTrace frame=19 floor=2355 thresh=3179 rms=2655 IDLE
+  t=2.0s gateTrace frame=20 floor=2360 thresh=3186 rms=2592 IDLE
+  t=2.3s FEED-START rms=4463 floor(before)=2367 thresh(before)=3196 mode=WAKE
+  t=2.3s pre-roll buffered 9600 samples (0.60s)
+  t=2.9s gateTrace frame=29 floor=2367 thresh=3196 rms=5000 FEED
+  t=3.4s IDLE (feed ended) rms=2209 floor=2364 thresh=3192 mode=WAKE buffered=27200
+  t=3.5s FEED-START rms=3589 floor(before)=2364 thresh(before)=3192 mode=WAKE
+  t=3.6s IDLE (feed ended) rms=2208 floor=2361 thresh=3188 mode=WAKE buffered=28800
+  t=4.2s FLUSH utterance=28800 samples (1.80s) decoded=«ءِيَاابَطَرَيَاابَرَ» norm=«ءيابطريابر»
+  t=4.2s handleRecognized text=«ءِيَاابَطَرَيَاابَرَ» norm=«ءيابطريابر» match=WAKE_BATAL(يابطر@1) allMatches=[WAKE_BATAL(يابطر@1)] modeBefore=WAKE
+  t=4.2s -> جاهز (WAKE_BATAL form «يابطر»), mode=COMMAND (listening)
+  t=4.2s one-breath remainder=«ءيابر» rematch=null
+  t=4.9s gateTrace frame=49 floor=2164 thresh=2921 rms=1253 IDLE
+[RESULT] R2-3x_batal_repeat_noise_snr10 feed=12 (warmup=0 afterWarmup=12) idle=76 transcribeCalls=1 decodes=5 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=1 dispatches=[] timeouts=0 finalMode=COMMAND floorEnd=1750 threshEnd=2362 maxFloor=2367 maxThresh=3196
+[RESULT] R2-3x_batal_repeat_noise_snr10 events=[4.2s WAKE WAKE_BATAL form=«يابطر» -> جاهز] utterances=[ءِيَاابَطَرَيَاابَرَ]
+[CASE] R2-3x_batal_repeat_noise_snr5 wav=batal_repeat_noise_snr5.wav dur=8.79s dictation=false
+  t=0.0s gateTrace frame=0 floor=3819 thresh=5155 rms=3819 IDLE
+  t=0.4s gateTrace frame=4 floor=3756 thresh=5071 rms=3874 IDLE
+  t=0.9s gateTrace frame=9 floor=3872 thresh=5227 rms=4030 IDLE
+  t=1.4s gateTrace frame=14 floor=4075 thresh=5501 rms=4547 IDLE
+  t=1.9s gateTrace frame=19 floor=4184 thresh=5648 rms=4188 IDLE
+  t=2.0s gateTrace frame=20 floor=4187 thresh=5653 rms=4348 IDLE
+  t=2.4s FEED-START rms=8193 floor(before)=4227 thresh(before)=5706 mode=WAKE
+  t=2.4s pre-roll buffered 9600 samples (0.60s)
+  t=2.7s IDLE (feed ended) rms=4737 floor=4237 thresh=5720 mode=WAKE buffered=14400
+  t=2.8s FEED-START rms=6335 floor(before)=4237 thresh(before)=5720 mode=WAKE
+  t=2.9s gateTrace frame=29 floor=4237 thresh=5720 rms=6057 FEED
+  t=3.4s IDLE (feed ended) rms=3794 floor=4228 thresh=5708 mode=WAKE buffered=24000
+  t=4.0s FLUSH utterance=24000 samples (1.50s) decoded=«يَاابَرَيَاابَط» norm=«يابريابط»
+  t=4.0s handleRecognized text=«يَاابَرَيَاابَط» norm=«يابريابط» match=null allMatches=[] modeBefore=WAKE
+  t=4.0s -> no match, mode stays WAKE
+  t=4.9s gateTrace frame=49 floor=3870 thresh=5224 rms=2077 IDLE
+[RESULT] R2-3x_batal_repeat_noise_snr5 feed=9 (warmup=0 afterWarmup=9) idle=79 transcribeCalls=1 decodes=4 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=3122 threshEnd=4215 maxFloor=4237 maxThresh=5720
+[RESULT] R2-3x_batal_repeat_noise_snr5 events=[4.0s NO_MATCH norm=«يابريابط»] utterances=[يَاابَرَيَاابَط]
+[CASE] R2-4_user_wake_clear wav=user_wake_clear.wav dur=7.60s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.0s FEED-START rms=1500 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.0s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=2933 thresh=3959 rms=8697 FEED
+  t=1.9s gateTrace frame=19 floor=4480 thresh=6048 rms=7456 FEED
+  t=2.0s gateTrace frame=20 floor=4480 thresh=6048 rms=7380 FEED
+  t=2.1s IDLE (feed ended) rms=5801 floor=4506 thresh=6084 mode=WAKE buffered=27200
+  t=2.7s FLUSH utterance=27200 samples (1.70s) decoded=«يَاارَاادَاارِيَاا» norm=«ياراداريا»
+  t=2.7s handleRecognized text=«يَاارَاادَاارِيَاا» norm=«ياراداريا» match=WAKE_RADAR(يارادار@0) allMatches=[WAKE_RADAR(يارادار@0)] modeBefore=WAKE
+  t=2.7s -> جاهز (WAKE_RADAR form «يارادار»), mode=COMMAND (listening)
+  t=2.7s one-breath remainder=«يا» rematch=null
+  t=2.9s gateTrace frame=29 floor=4110 thresh=5548 rms=0 IDLE
+  t=4.9s gateTrace frame=49 floor=2743 thresh=3704 rms=0 IDLE
+[RESULT] R2-4_user_wake_clear feed=11 (warmup=10 afterWarmup=1) idle=65 transcribeCalls=1 decodes=5 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=1 dispatches=[] timeouts=0 finalMode=COMMAND floorEnd=1622 threshEnd=2190 maxFloor=4535 maxThresh=6123
+[RESULT] R2-4_user_wake_clear events=[2.7s WAKE WAKE_RADAR form=«يارادار» -> جاهز] utterances=[يَاارَاادَاارِيَاا]
+[CASE] R2-4_user_wake_noise_snr10 wav=user_wake_noise_snr10.wav dur=8.60s dictation=false
+  t=0.0s gateTrace frame=0 floor=2433 thresh=3284 rms=2433 IDLE
+  t=0.4s gateTrace frame=4 floor=2463 thresh=3325 rms=2584 IDLE
+  t=0.9s gateTrace frame=9 floor=2579 thresh=3482 rms=2727 IDLE
+  t=1.4s gateTrace frame=14 floor=2724 thresh=3677 rms=3118 IDLE
+  t=1.9s gateTrace frame=19 floor=2889 thresh=3900 rms=3054 IDLE
+  t=2.0s gateTrace frame=20 floor=2895 thresh=3909 rms=3234 IDLE
+  t=2.1s FEED-START rms=8299 floor(before)=2895 thresh(before)=3909 mode=WAKE
+  t=2.1s pre-roll buffered 9600 samples (0.60s)
+  t=2.9s gateTrace frame=29 floor=2895 thresh=3909 rms=7906 FEED
+  t=3.5s IDLE (feed ended) rms=2770 floor=2893 thresh=3906 mode=WAKE buffered=32000
+  t=4.1s FLUSH utterance=32000 samples (2.00s) decoded=«يَاارَاادَاارِيَاارَدَاا» norm=«يارادارياردا»
+  t=4.1s handleRecognized text=«يَاارَاادَاارِيَاارَدَاا» norm=«يارادارياردا» match=WAKE_RADAR(يارادار@0) allMatches=[WAKE_RADAR(يارادار@0)] modeBefore=WAKE
+  t=4.1s -> جاهز (WAKE_RADAR form «يارادار»), mode=COMMAND (listening)
+  t=4.1s one-breath remainder=«ياردا» rematch=null
+  t=4.9s gateTrace frame=49 floor=2636 thresh=3559 rms=1540 IDLE
+[RESULT] R2-4_user_wake_noise_snr10 feed=14 (warmup=0 afterWarmup=14) idle=72 transcribeCalls=1 decodes=5 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=1 dispatches=[] timeouts=0 finalMode=COMMAND floorEnd=2134 threshEnd=2882 maxFloor=2895 maxThresh=3909
+[RESULT] R2-4_user_wake_noise_snr10 events=[4.1s WAKE WAKE_RADAR form=«يارادار» -> جاهز] utterances=[يَاارَاادَاارِيَاارَدَاا]
+[CASE] R2-4_user_wake_noise_snr5 wav=user_wake_noise_snr5.wav dur=8.60s dictation=false
+  t=0.0s gateTrace frame=0 floor=3945 thresh=5325 rms=3945 IDLE
+  t=0.4s gateTrace frame=4 floor=4151 thresh=5604 rms=4718 IDLE
+  t=0.9s gateTrace frame=9 floor=4446 thresh=6002 rms=5130 IDLE
+  t=1.4s gateTrace frame=14 floor=4808 thresh=6491 rms=5355 IDLE
+  t=1.9s gateTrace frame=19 floor=5031 thresh=6793 rms=5249 IDLE
+  t=2.0s gateTrace frame=20 floor=5048 thresh=6815 rms=5854 IDLE
+  t=2.1s FEED-START rms=9148 floor(before)=5048 thresh(before)=6815 mode=WAKE
+  t=2.1s pre-roll buffered 9600 samples (0.60s)
+  t=2.9s gateTrace frame=29 floor=5048 thresh=6815 rms=8950 FEED
+  t=3.3s IDLE (feed ended) rms=5796 floor=5063 thresh=6835 mode=WAKE buffered=28800
+  t=3.9s FLUSH utterance=28800 samples (1.80s) decoded=«ءِلَاارَاادَاارِيَاارَت» norm=«ءلاراداريارت»
+  t=3.9s handleRecognized text=«ءِلَاارَاادَاارِيَاارَت» norm=«ءلاراداريارت» match=null allMatches=[] modeBefore=WAKE
+  t=3.9s -> no match, mode stays WAKE
+  t=4.9s gateTrace frame=49 floor=4644 thresh=6270 rms=2834 IDLE
+[RESULT] R2-4_user_wake_noise_snr5 feed=12 (warmup=0 afterWarmup=12) idle=74 transcribeCalls=1 decodes=5 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=3761 threshEnd=5078 maxFloor=5086 maxThresh=6867
+[RESULT] R2-4_user_wake_noise_snr5 events=[3.9s NO_MATCH norm=«ءلاراداريارت»] utterances=[ءِلَاارَاادَاارِيَاارَت]
+[CASE] R2-4x_user_wakecmd_clear wav=user_wakecmd_clear.wav dur=8.75s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.0s FEED-START rms=1247 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.0s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=3165 thresh=4273 rms=9411 FEED
+  t=1.8s IDLE (feed ended) rms=2660 floor=4248 thresh=5735 mode=WAKE buffered=22400
+  t=1.9s gateTrace frame=19 floor=4003 thresh=5404 rms=2174 IDLE
+  t=2.0s gateTrace frame=20 floor=4003 thresh=5404 rms=8887 FEED
+  t=2.0s FEED-START rms=8887 floor(before)=4003 thresh(before)=5404 mode=WAKE
+  t=2.7s IDLE (feed ended) rms=2932 floor=3982 thresh=5376 mode=WAKE buffered=33600
+  t=2.9s gateTrace frame=29 floor=4024 thresh=5432 rms=4806 IDLE
+  t=3.0s FEED-START rms=8474 floor(before)=4024 thresh(before)=5432 mode=WAKE
+  t=3.4s IDLE (feed ended) rms=2815 floor=4000 thresh=5400 mode=WAKE buffered=40000
+  t=4.0s FLUSH utterance=40000 samples (2.50s) decoded=«ءِيَاارَدَۦۦهُنَاامُجَاارَت» norm=«ءيارديتنامجارت»
+  t=4.0s handleRecognized text=«ءِيَاارَدَۦۦهُنَاامُجَاارَت» norm=«ءيارديتنامجارت» match=null allMatches=[] modeBefore=WAKE
+  t=4.0s -> no match, mode stays WAKE
+  t=4.9s gateTrace frame=49 floor=3014 thresh=4069 rms=0 IDLE
+[RESULT] R2-4x_user_wakecmd_clear feed=19 (warmup=8 afterWarmup=11) idle=69 transcribeCalls=1 decodes=6 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=1399 threshEnd=1888 maxFloor=4424 maxThresh=5973
+[RESULT] R2-4x_user_wakecmd_clear events=[4.0s NO_MATCH norm=«ءيارديتنامجارت»] utterances=[ءِيَاارَدَۦۦهُنَاامُجَاارَت]
+[CASE] R2-4x_user_wakecmd_noise_snr10 wav=user_wakecmd_noise_snr10.wav dur=9.75s dictation=false
+  t=0.0s gateTrace frame=0 floor=2675 thresh=3611 rms=2675 IDLE
+  t=0.4s gateTrace frame=4 floor=2670 thresh=3605 rms=2757 IDLE
+  t=0.9s gateTrace frame=9 floor=2745 thresh=3706 rms=2881 IDLE
+  t=1.4s gateTrace frame=14 floor=2850 thresh=3848 rms=2955 IDLE
+  t=1.9s gateTrace frame=19 floor=3005 thresh=4057 rms=3067 IDLE
+  t=2.0s gateTrace frame=20 floor=3007 thresh=4060 rms=3117 IDLE
+  t=2.1s FEED-START rms=7072 floor(before)=3007 thresh(before)=4060 mode=WAKE
+  t=2.1s pre-roll buffered 9600 samples (0.60s)
+  t=2.8s IDLE (feed ended) rms=3891 floor=3025 thresh=4084 mode=WAKE buffered=20800
+  t=2.9s gateTrace frame=29 floor=3034 thresh=4096 rms=3500 IDLE
+  t=3.0s FEED-START rms=9618 floor(before)=3034 thresh(before)=4096 mode=WAKE
+  t=3.7s IDLE (feed ended) rms=3827 floor=3050 thresh=4118 mode=WAKE buffered=32000
+  t=3.8s FEED-START rms=5598 floor(before)=3050 thresh(before)=4118 mode=WAKE
+  t=4.4s IDLE (feed ended) rms=3415 floor=3057 thresh=4128 mode=WAKE buffered=41600
+  t=4.9s gateTrace frame=49 floor=2961 thresh=3998 rms=1639 IDLE
+  t=5.0s FLUSH utterance=41600 samples (2.60s) decoded=«ءِلَاارَدَرِهُنَاامُبيَاارَت» norm=«ءلاردرتنامبيارت»
+  t=5.0s handleRecognized text=«ءِلَاارَدَرِهُنَاامُبيَاارَت» norm=«ءلاردرتنامبيارت» match=null allMatches=[] modeBefore=WAKE
+  t=5.0s -> no match, mode stays WAKE
+[RESULT] R2-4x_user_wakecmd_noise_snr10 feed=20 (warmup=0 afterWarmup=20) idle=78 transcribeCalls=1 decodes=7 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=2350 threshEnd=3173 maxFloor=3068 maxThresh=4142
+[RESULT] R2-4x_user_wakecmd_noise_snr10 events=[5.0s NO_MATCH norm=«ءلاردرتنامبيارت»] utterances=[ءِلَاارَدَرِهُنَاامُبيَاارَت]
+[CASE] R2-5_batal_cmd_onebreath wav=batal_cmd_clear.wav dur=8.53s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=661 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.2s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=1458 thresh=1968 rms=10096 FEED
+  t=1.7s IDLE (feed ended) rms=892 floor=2405 thresh=3246 mode=WAKE buffered=17600
+  t=1.8s FEED-START rms=6741 floor(before)=2405 thresh(before)=3246 mode=WAKE
+  t=1.9s gateTrace frame=19 floor=3257 thresh=4397 rms=7029 FEED
+  t=2.0s gateTrace frame=20 floor=3271 thresh=4416 rms=3930 IDLE
+  t=2.0s IDLE (feed ended) rms=3930 floor=3271 thresh=4416 mode=WAKE buffered=20800
+  t=2.3s FEED-START rms=4444 floor(before)=3178 thresh(before)=4290 mode=WAKE
+  t=2.4s IDLE (feed ended) rms=1034 floor=3135 thresh=4233 mode=WAKE buffered=22400
+  t=2.8s FEED-START rms=6984 floor(before)=3112 thresh(before)=4201 mode=WAKE
+  t=2.9s gateTrace frame=29 floor=3112 thresh=4201 rms=5321 FEED
+  t=3.0s IDLE (feed ended) rms=4126 floor=3132 thresh=4228 mode=WAKE buffered=25600
+  t=3.6s FLUSH utterance=25600 samples (1.60s) decoded=«يَاابَرَرَءَحيَااء» norm=«يابرءحياء»
+  t=3.6s handleRecognized text=«يَاابَرَرَءَحيَااء» norm=«يابرءحياء» match=null allMatches=[] modeBefore=WAKE
+  t=3.6s -> no match, mode stays WAKE
+  t=4.9s gateTrace frame=49 floor=2252 thresh=3040 rms=0 IDLE
+[RESULT] R2-5_batal_cmd_onebreath feed=10 (warmup=7 afterWarmup=3) idle=76 transcribeCalls=1 decodes=5 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=1088 threshEnd=1469 maxFloor=3271 maxThresh=4416
+[RESULT] R2-5_batal_cmd_onebreath events=[3.6s NO_MATCH norm=«يابرءحياء»] utterances=[يَاابَرَرَءَحيَااء]
+[CASE] R2-5_batal_gap_cmd wav=batal_gap_cmd_clear.wav dur=10.30s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=1026 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.2s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=1269 thresh=1714 rms=8052 FEED
+  t=1.7s IDLE (feed ended) rms=644 floor=2090 thresh=2822 mode=WAKE buffered=17600
+  t=1.8s FEED-START rms=3890 floor(before)=2090 thresh(before)=2822 mode=WAKE
+  t=1.9s gateTrace frame=19 floor=2126 thresh=2871 rms=1055 IDLE
+  t=1.9s IDLE (feed ended) rms=1055 floor=2126 thresh=2871 mode=WAKE buffered=19200
+  t=2.0s gateTrace frame=20 floor=2084 thresh=2814 rms=21 IDLE
+  t=2.5s FLUSH utterance=19200 samples (1.20s) decoded=«ءِيَاابَرَب» norm=«ءيابرب»
+  t=2.5s handleRecognized text=«ءِيَاابَرَب» norm=«ءيابرب» match=null allMatches=[] modeBefore=WAKE
+  t=2.5s -> no match, mode stays WAKE
+  t=2.9s gateTrace frame=29 floor=1738 thresh=2346 rms=0 IDLE
+  t=3.8s FEED-START rms=6677 floor(before)=1497 thresh(before)=2021 mode=WAKE
+  t=3.8s pre-roll buffered 9600 samples (0.60s)
+  t=3.9s IDLE (feed ended) rms=353 floor=1474 thresh=1990 mode=WAKE buffered=11200
+  t=4.0s FEED-START rms=3891 floor(before)=1474 thresh(before)=1990 mode=WAKE
+  t=4.2s IDLE (feed ended) rms=1173 floor=1468 thresh=1982 mode=WAKE buffered=14400
+  t=4.3s FEED-START rms=5944 floor(before)=1468 thresh(before)=1982 mode=WAKE
+  t=4.9s gateTrace frame=49 floor=1468 thresh=1982 rms=5632 FEED
+  t=5.1s IDLE (feed ended) rms=416 floor=1447 thresh=1953 mode=WAKE buffered=27200
+  t=5.7s FLUSH utterance=27200 samples (1.70s) decoded=«ءَرَفتَحَلكَاامِۦۦرَ» norm=«ءرفتحلكامير»
+  t=5.7s handleRecognized text=«ءَرَفتَحَلكَاامِۦۦرَ» norm=«ءرفتحلكامير» match=OPEN_CAMERA(كامير@6) allMatches=[OPEN_CAMERA(كامير@6)] modeBefore=WAKE
+  t=5.7s -> non-wake OPEN_CAMERA in WAKE mode, ignored
+[RESULT] R2-5_batal_gap_cmd feed=17 (warmup=6 afterWarmup=11) idle=86 transcribeCalls=2 decodes=9 flushes=2 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=516 threshEnd=697 maxFloor=2270 maxThresh=3064
+[RESULT] R2-5_batal_gap_cmd events=[2.5s NO_MATCH norm=«ءيابرب», 5.7s IGNORED non-wake OPEN_CAMERA in WAKE mode] utterances=[ءِيَاابَرَب, ءَرَفتَحَلكَاامِۦۦرَ]
+[CASE] R2-6_tts_nonwake wav=tts_nonwake.wav dur=10.11s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=731 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.2s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=912 thresh=1232 rms=4467 FEED
+  t=1.9s gateTrace frame=19 floor=2971 thresh=4011 rms=1305 IDLE
+  t=1.9s IDLE (feed ended) rms=1305 floor=2971 thresh=4011 mode=WAKE buffered=20800
+  t=2.0s gateTrace frame=20 floor=2971 thresh=4011 rms=6458 FEED
+  t=2.0s FEED-START rms=6458 floor(before)=2971 thresh(before)=4011 mode=WAKE
+  t=2.5s IDLE (feed ended) rms=3945 floor=2991 thresh=4038 mode=WAKE buffered=28800
+  t=2.7s FEED-START rms=6116 floor(before)=2987 thresh(before)=4033 mode=WAKE
+  t=2.9s gateTrace frame=29 floor=2987 thresh=4033 rms=6201 FEED
+  t=3.1s IDLE (feed ended) rms=2723 floor=2982 thresh=4025 mode=WAKE buffered=35200
+  t=3.3s FEED-START rms=4938 floor(before)=2980 thresh(before)=4023 mode=WAKE
+  t=3.9s IDLE (feed ended) rms=3843 floor=2997 thresh=4046 mode=WAKE buffered=44800
+  t=4.0s FEED-START rms=4775 floor(before)=2997 thresh(before)=4046 mode=WAKE
+  t=4.1s IDLE (feed ended) rms=810 floor=2953 thresh=3987 mode=WAKE buffered=46400
+  t=4.3s FEED-START rms=5005 floor(before)=2937 thresh(before)=3965 mode=WAKE
+  t=4.5s IDLE (feed ended) rms=291 floor=2884 thresh=3894 mode=WAKE buffered=49600
+  t=4.6s FEED-START rms=5089 floor(before)=2884 thresh(before)=3894 mode=WAKE
+  t=4.8s IDLE (feed ended) rms=2071 floor=2868 thresh=3872 mode=WAKE buffered=52800
+  t=4.9s gateTrace frame=49 floor=2813 thresh=3798 rms=141 IDLE
+  t=5.4s FLUSH utterance=52800 samples (3.30s) decoded=«لجَووُلوَننَاارِدَلِوَاانَاانَتُۥۥضَ» norm=«لجولوناردلوانانتوض»
+  t=5.4s handleRecognized text=«لجَووُلوَننَاارِدَلِوَاانَاانَتُۥۥضَ» norm=«لجولوناردلوانانتوض» match=null allMatches=[] modeBefore=WAKE
+  t=5.4s -> no match, mode stays WAKE
+[RESULT] R2-6_tts_nonwake feed=27 (warmup=7 afterWarmup=20) idle=75 transcribeCalls=1 decodes=8 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=984 threshEnd=1328 maxFloor=3194 maxThresh=4312
+[RESULT] R2-6_tts_nonwake events=[5.4s NO_MATCH norm=«لجولوناردلوانانتوض»] utterances=[لجَووُلوَننَاارِدَلِوَاانَاانَتُۥۥضَ]
+[CASE] R2-6_user_nonwake wav=user_nonwake.wav dur=9.07s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.0s FEED-START rms=1169 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.0s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=2225 thresh=3004 rms=11065 FEED
+  t=1.7s IDLE (feed ended) rms=1431 floor=2933 thresh=3960 mode=WAKE buffered=20800
+  t=1.8s FEED-START rms=7606 floor(before)=2933 thresh(before)=3960 mode=WAKE
+  t=1.9s gateTrace frame=19 floor=3879 thresh=5237 rms=8185 FEED
+  t=2.0s gateTrace frame=20 floor=3879 thresh=5237 rms=9901 FEED
+  t=2.6s IDLE (feed ended) rms=4637 floor=3894 thresh=5257 mode=WAKE buffered=33600
+  t=2.9s gateTrace frame=29 floor=3934 thresh=5311 rms=4570 IDLE
+  t=3.1s FEED-START rms=5329 floor(before)=3885 thresh(before)=5245 mode=WAKE
+  t=3.5s IDLE (feed ended) rms=4186 floor=3891 thresh=5253 mode=WAKE buffered=40000
+  t=4.1s FLUSH utterance=40000 samples (2.50s) decoded=«لجَوولوَليَومِحَللُم» norm=«لجولوليومحلم»
+  t=4.1s handleRecognized text=«لجَوولوَليَومِحَللُم» norm=«لجولوليومحلم» match=null allMatches=[] modeBefore=WAKE
+  t=4.1s -> no match, mode stays WAKE
+  t=4.9s gateTrace frame=49 floor=3038 thresh=4101 rms=0 IDLE
+[RESULT] R2-6_user_nonwake feed=19 (warmup=9 afterWarmup=10) idle=72 transcribeCalls=1 decodes=6 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=1327 threshEnd=1791 maxFloor=3934 maxThresh=5311
+[RESULT] R2-6_user_nonwake events=[4.1s NO_MATCH norm=«لجولوليومحلم»] utterances=[لجَوولوَليَومِحَللُم]
+[CASE] R2-7_user_wake_silence_wake wav=user_wake_silence_wake.wav dur=15.20s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.0s FEED-START rms=1500 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.0s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=2933 thresh=3959 rms=8697 FEED
+  t=1.9s gateTrace frame=19 floor=4480 thresh=6048 rms=7456 FEED
+  t=2.0s gateTrace frame=20 floor=4480 thresh=6048 rms=7380 FEED
+  t=2.1s IDLE (feed ended) rms=5801 floor=4506 thresh=6084 mode=WAKE buffered=27200
+  t=2.7s FLUSH utterance=27200 samples (1.70s) decoded=«يَاارَاادَاارِيَاا» norm=«ياراداريا»
+  t=2.7s handleRecognized text=«يَاارَاادَاارِيَاا» norm=«ياراداريا» match=WAKE_RADAR(يارادار@0) allMatches=[WAKE_RADAR(يارادار@0)] modeBefore=WAKE
+  t=2.7s -> جاهز (WAKE_RADAR form «يارادار»), mode=COMMAND (listening)
+  t=2.7s one-breath remainder=«يا» rematch=null
+  t=2.9s gateTrace frame=29 floor=4110 thresh=5548 rms=0 IDLE
+  t=4.9s gateTrace frame=49 floor=2743 thresh=3704 rms=0 IDLE
+  t=8.7s FEED-START rms=7728 floor(before)=1329 thresh(before)=1794 mode=COMMAND
+  t=8.7s pre-roll buffered 9600 samples (0.60s)
+  t=10.1s IDLE (feed ended) rms=1473 floor=1332 thresh=1798 mode=COMMAND buffered=32000
+  t=10.7s FLUSH utterance=32000 samples (2.00s) decoded=«يَاارَاادَاارِيَاارَدَاا» norm=«يارادارياردا»
+  t=10.7s handleRecognized text=«يَاارَاادَاارِيَاارَدَاا» norm=«يارادارياردا» match=WAKE_RADAR(يارادار@0) allMatches=[WAKE_RADAR(يارادار@0)] modeBefore=COMMAND
+  t=10.7s -> جاهز (WAKE_RADAR form «يارادار»), mode=COMMAND (listening)
+  t=10.7s one-breath remainder=«ياردا» rematch=null
+[RESULT] R2-7_user_wake_silence_wake feed=25 (warmup=10 afterWarmup=15) idle=127 transcribeCalls=2 decodes=10 flushes=2 eofFlushes=0 droppedShort=0 wakeHits=2 dispatches=[] timeouts=0 finalMode=COMMAND floorEnd=485 threshEnd=655 maxFloor=4535 maxThresh=6123
+[RESULT] R2-7_user_wake_silence_wake events=[2.7s WAKE WAKE_RADAR form=«يارادار» -> جاهز, 10.7s WAKE WAKE_RADAR form=«يارادار» -> جاهز] utterances=[يَاارَاادَاارِيَاا, يَاارَاادَاارِيَاارَدَاا]
+[CASE] R2-7_batal_wake_silence11_wake wav=round2_batal_wake_silence11_wake.wav dur=19.09s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=1026 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.2s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=1269 thresh=1714 rms=8052 FEED
+  t=1.7s IDLE (feed ended) rms=644 floor=2090 thresh=2822 mode=WAKE buffered=17600
+  t=1.8s FEED-START rms=3890 floor(before)=2090 thresh(before)=2822 mode=WAKE
+  t=1.9s gateTrace frame=19 floor=2126 thresh=2871 rms=1055 IDLE
+  t=1.9s IDLE (feed ended) rms=1055 floor=2126 thresh=2871 mode=WAKE buffered=19200
+  t=2.0s gateTrace frame=20 floor=2084 thresh=2814 rms=21 IDLE
+  t=2.5s FLUSH utterance=19200 samples (1.20s) decoded=«ءِيَاابَرَب» norm=«ءيابرب»
+  t=2.5s handleRecognized text=«ءِيَاابَرَب» norm=«ءيابرب» match=null allMatches=[] modeBefore=WAKE
+  t=2.5s -> no match, mode stays WAKE
+  t=2.9s gateTrace frame=29 floor=1738 thresh=2346 rms=0 IDLE
+  t=4.9s gateTrace frame=49 floor=1160 thresh=1566 rms=0 IDLE
+  t=13.3s FEED-START rms=2453 floor(before)=219 thresh(before)=400 mode=WAKE
+  t=13.3s pre-roll buffered 9600 samples (0.60s)
+  t=14.0s IDLE (feed ended) rms=99 floor=216 thresh=400 mode=WAKE buffered=20800
+  t=14.6s FLUSH utterance=20800 samples (1.30s) decoded=«ءِيَاابَطَل» norm=«ءيابطل»
+  t=14.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) allMatches=[WAKE_BATAL(يابطل@1)] modeBefore=WAKE
+  t=14.6s -> جاهز (WAKE_BATAL form «يابطل»), mode=COMMAND (listening)
+  t=14.6s one-breath remainder=«ء» rematch=null
+[RESULT] R2-7_batal_wake_silence11_wake feed=13 (warmup=6 afterWarmup=7) idle=178 transcribeCalls=2 decodes=8 flushes=2 eofFlushes=0 droppedShort=0 wakeHits=1 dispatches=[] timeouts=0 finalMode=COMMAND floorEnd=78 threshEnd=400 maxFloor=2270 maxThresh=3064
+[RESULT] R2-7_batal_wake_silence11_wake events=[2.5s NO_MATCH norm=«ءيابرب», 14.6s WAKE WAKE_BATAL form=«يابطل» -> جاهز] utterances=[ءِيَاابَرَب, ءِيَاابَطَل]
+[CASE] R2-7x_tts_radar_wake_silence11_wake wav=tts_wake_silence11_wake.wav dur=19.39s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=637 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.2s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=1182 thresh=1595 rms=8728 FEED
+  t=1.8s IDLE (feed ended) rms=2846 floor=2781 thresh=3755 mode=WAKE buffered=19200
+  t=1.9s gateTrace frame=19 floor=2864 thresh=3867 rms=3482 IDLE
+  t=2.0s gateTrace frame=20 floor=2816 thresh=3802 rms=482 IDLE
+  t=2.4s FLUSH utterance=19200 samples (1.20s) decoded=«ذَرَت» norm=«ذرت»
+  t=2.4s handleRecognized text=«ذَرَت» norm=«ذرت» match=null allMatches=[] modeBefore=WAKE
+  t=2.4s -> no match, mode stays WAKE
+  t=2.9s gateTrace frame=29 floor=2349 thresh=3171 rms=0 IDLE
+  t=4.9s gateTrace frame=49 floor=1568 thresh=2117 rms=0 IDLE
+  t=13.4s FEED-START rms=678 floor(before)=287 thresh(before)=400 mode=WAKE
+  t=13.4s pre-roll buffered 9600 samples (0.60s)
+  t=14.3s IDLE (feed ended) rms=32 floor=282 thresh=400 mode=WAKE buffered=24000
+  t=14.9s FLUSH utterance=24000 samples (1.50s) decoded=«ذَرَدَ» norm=«ذرد»
+  t=14.9s handleRecognized text=«ذَرَدَ» norm=«ذرد» match=null allMatches=[] modeBefore=WAKE
+  t=14.9s -> no match, mode stays WAKE
+[RESULT] R2-7x_tts_radar_wake_silence11_wake feed=15 (warmup=6 afterWarmup=9) idle=179 transcribeCalls=2 decodes=8 flushes=2 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=102 threshEnd=400 maxFloor=2864 maxThresh=3867
+[RESULT] R2-7x_tts_radar_wake_silence11_wake events=[2.4s NO_MATCH norm=«ذرت», 14.9s NO_MATCH norm=«ذرد»] utterances=[ذَرَت, ذَرَدَ]
+[CASE] R2-8_batal_repeat5 wav=batal_repeat5_clear.wav dur=30.22s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=1026 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.2s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=1269 thresh=1714 rms=8052 FEED
+  t=1.7s IDLE (feed ended) rms=644 floor=2090 thresh=2822 mode=WAKE buffered=17600
+  t=1.8s FEED-START rms=3890 floor(before)=2090 thresh(before)=2822 mode=WAKE
+  t=1.9s gateTrace frame=19 floor=2126 thresh=2871 rms=1055 IDLE
+  t=1.9s IDLE (feed ended) rms=1055 floor=2126 thresh=2871 mode=WAKE buffered=19200
+  t=2.0s gateTrace frame=20 floor=2084 thresh=2814 rms=21 IDLE
+  t=2.5s FLUSH utterance=19200 samples (1.20s) decoded=«ءِيَاابَرَب» norm=«ءيابرب»
+  t=2.5s handleRecognized text=«ءِيَاابَرَب» norm=«ءيابرب» match=null allMatches=[] modeBefore=WAKE
+  t=2.5s -> no match, mode stays WAKE
+  t=2.9s gateTrace frame=29 floor=1738 thresh=2346 rms=0 IDLE
+  t=4.9s gateTrace frame=49 floor=1160 thresh=1566 rms=0 IDLE
+  t=7.3s FEED-START rms=2453 floor(before)=731 thresh(before)=987 mode=WAKE
+  t=7.3s pre-roll buffered 9600 samples (0.60s)
+  t=8.0s IDLE (feed ended) rms=99 floor=718 thresh=970 mode=WAKE buffered=20800
+  t=8.6s FLUSH utterance=20800 samples (1.30s) decoded=«ءِيَاابَطَل» norm=«ءيابطل»
+  t=8.6s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) allMatches=[WAKE_BATAL(يابطل@1)] modeBefore=WAKE
+  t=8.6s -> جاهز (WAKE_BATAL form «يابطل»), mode=COMMAND (listening)
+  t=8.6s one-breath remainder=«ء» rematch=null
+  t=13.3s FEED-START rms=1267 floor(before)=251 thresh(before)=400 mode=COMMAND
+  t=13.3s pre-roll buffered 9600 samples (0.60s)
+  t=14.1s IDLE (feed ended) rms=14 floor=246 thresh=400 mode=COMMAND buffered=22400
+  t=14.7s FLUSH utterance=22400 samples (1.40s) decoded=«ءِيَاابَطَل» norm=«ءيابطل»
+  t=14.7s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) allMatches=[WAKE_BATAL(يابطل@1)] modeBefore=COMMAND
+  t=14.7s -> جاهز (WAKE_BATAL form «يابطل»), mode=COMMAND (listening)
+  t=14.7s one-breath remainder=«ء» rematch=null
+  t=19.4s FEED-START rms=2781 floor(before)=92 thresh(before)=400 mode=COMMAND
+  t=19.4s pre-roll buffered 9600 samples (0.60s)
+  t=20.1s IDLE (feed ended) rms=74 floor=92 thresh=400 mode=COMMAND buffered=20800
+  t=20.7s FLUSH utterance=20800 samples (1.30s) decoded=«ءِيَاابَطَل» norm=«ءيابطل»
+  t=20.7s handleRecognized text=«ءِيَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) allMatches=[WAKE_BATAL(يابطل@1)] modeBefore=COMMAND
+  t=20.7s -> جاهز (WAKE_BATAL form «يابطل»), mode=COMMAND (listening)
+  t=20.7s one-breath remainder=«ء» rematch=null
+  t=25.4s FEED-START rms=1507 floor(before)=32 thresh(before)=400 mode=COMMAND
+  t=25.4s pre-roll buffered 9600 samples (0.60s)
+  t=26.2s IDLE (feed ended) rms=10 floor=31 thresh=400 mode=COMMAND buffered=22400
+  t=26.8s FLUSH utterance=22400 samples (1.40s) decoded=«ءِييَاابَطَل» norm=«ءيابطل»
+  t=26.8s handleRecognized text=«ءِييَاابَطَل» norm=«ءيابطل» match=WAKE_BATAL(يابطل@1) allMatches=[WAKE_BATAL(يابطل@1)] modeBefore=COMMAND
+  t=26.8s -> جاهز (WAKE_BATAL form «يابطل»), mode=COMMAND (listening)
+  t=26.8s one-breath remainder=«ء» rematch=null
+[RESULT] R2-8_batal_repeat5 feed=36 (warmup=6 afterWarmup=30) idle=267 transcribeCalls=5 decodes=20 flushes=5 eofFlushes=0 droppedShort=0 wakeHits=4 dispatches=[] timeouts=0 finalMode=COMMAND floorEnd=14 threshEnd=400 maxFloor=2270 maxThresh=3064
+[RESULT] R2-8_batal_repeat5 events=[2.5s NO_MATCH norm=«ءيابرب», 8.6s WAKE WAKE_BATAL form=«يابطل» -> جاهز, 14.7s WAKE WAKE_BATAL form=«يابطل» -> جاهز, 20.7s WAKE WAKE_BATAL form=«يابطل» -> جاهز, 26.8s WAKE WAKE_BATAL form=«يابطل» -> جاهز] utterances=[ءِيَاابَرَب, ءِيَاابَطَل, ءِيَاابَطَل, ءِيَاابَطَل, ءِييَاابَطَل]
+[CASE] R2-8x_user_repeat5 wav=user_repeat5.wav dur=33.76s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.0s FEED-START rms=1247 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.0s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=3165 thresh=4273 rms=9411 FEED
+  t=1.8s IDLE (feed ended) rms=2660 floor=4248 thresh=5735 mode=WAKE buffered=22400
+  t=1.9s gateTrace frame=19 floor=4003 thresh=5404 rms=2174 IDLE
+  t=2.0s gateTrace frame=20 floor=4003 thresh=5404 rms=8887 FEED
+  t=2.0s FEED-START rms=8887 floor(before)=4003 thresh(before)=5404 mode=WAKE
+  t=2.7s IDLE (feed ended) rms=2932 floor=3982 thresh=5376 mode=WAKE buffered=33600
+  t=2.9s gateTrace frame=29 floor=4024 thresh=5432 rms=4806 IDLE
+  t=3.0s FEED-START rms=8474 floor(before)=4024 thresh(before)=5432 mode=WAKE
+  t=3.4s IDLE (feed ended) rms=2815 floor=4000 thresh=5400 mode=WAKE buffered=40000
+  t=4.0s FLUSH utterance=40000 samples (2.50s) decoded=«ءِيَاارَدَۦۦهُنَاامُجَاارَت» norm=«ءيارديتنامجارت»
+  t=4.0s handleRecognized text=«ءِيَاارَدَۦۦهُنَاامُجَاارَت» norm=«ءيارديتنامجارت» match=null allMatches=[] modeBefore=WAKE
+  t=4.0s -> no match, mode stays WAKE
+  t=4.9s gateTrace frame=49 floor=3014 thresh=4069 rms=0 IDLE
+  t=7.8s FEED-START rms=3203 floor(before)=1712 thresh(before)=2311 mode=WAKE
+  t=7.8s pre-roll buffered 9600 samples (0.60s)
+  t=8.6s IDLE (feed ended) rms=786 floor=1693 thresh=2286 mode=WAKE buffered=22400
+  t=8.7s FEED-START rms=5908 floor(before)=1693 thresh(before)=2286 mode=WAKE
+  t=10.3s IDLE (feed ended) rms=2241 floor=1704 thresh=2301 mode=WAKE buffered=48000
+  t=10.9s FLUSH utterance=48000 samples (3.00s) decoded=«ءِييَاارَدَفِۦۦهُنَاامَطِبيَاارَاات» norm=«ءياردفيتنامطبيارات»
+  t=10.9s handleRecognized text=«ءِييَاارَدَفِۦۦهُنَاامَطِبيَاارَاات» norm=«ءياردفيتنامطبيارات» match=null allMatches=[] modeBefore=WAKE
+  t=10.9s -> no match, mode stays WAKE
+  t=14.5s FEED-START rms=1137 floor(before)=745 thresh(before)=1006 mode=WAKE
+  t=14.5s pre-roll buffered 9600 samples (0.60s)
+  t=17.1s IDLE (feed ended) rms=899 floor=748 thresh=1010 mode=WAKE buffered=51200
+  t=17.7s FLUSH utterance=51200 samples (3.20s) decoded=«يَاارَدَرفِۦۦهُنَاامَطِبِيَاارَاادَت» norm=«ياردرفيتنامطبيارادت»
+  t=17.7s handleRecognized text=«يَاارَدَرفِۦۦهُنَاامَطِبِيَاارَاادَت» norm=«ياردرفيتنامطبيارادت» match=null allMatches=[] modeBefore=WAKE
+  t=17.7s -> no match, mode stays WAKE
+  t=21.3s FEED-START rms=2952 floor(before)=327 thresh(before)=441 mode=WAKE
+  t=21.3s pre-roll buffered 9600 samples (0.60s)
+  t=23.9s IDLE (feed ended) rms=125 floor=323 thresh=436 mode=WAKE buffered=51200
+  t=24.5s FLUSH utterance=51200 samples (3.20s) decoded=«ءِييَاارَدَرفِۦۦهُنَاامَطِبيَاارَاادَاا» norm=«ءياردرفيتنامطبيارادا»
+  t=24.5s handleRecognized text=«ءِييَاارَدَرفِۦۦهُنَاامَطِبيَاارَاادَاا» norm=«ءياردرفيتنامطبيارادا» match=null allMatches=[] modeBefore=WAKE
+  t=24.5s -> no match, mode stays WAKE
+  t=28.0s FEED-START rms=872 floor(before)=144 thresh(before)=400 mode=WAKE
+  t=28.0s pre-roll buffered 9600 samples (0.60s)
+  t=30.7s IDLE (feed ended) rms=25 floor=141 thresh=400 mode=WAKE buffered=52800
+  t=31.3s FLUSH utterance=52800 samples (3.30s) decoded=«يَاارَدَرفِۦۦهُنَاامَطِبيَاارَاادَاا» norm=«ياردرفيتنامطبيارادا»
+  t=31.3s handleRecognized text=«يَاارَدَرفِۦۦهُنَاامَطِبيَاارَاادَاا» norm=«ياردرفيتنامطبيارادا» match=null allMatches=[] modeBefore=WAKE
+  t=31.3s -> no match, mode stays WAKE
+[RESULT] R2-8x_user_repeat5 feed=122 (warmup=8 afterWarmup=114) idle=216 transcribeCalls=5 decodes=38 flushes=5 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=77 threshEnd=400 maxFloor=4424 maxThresh=5973
+[RESULT] R2-8x_user_repeat5 events=[4.0s NO_MATCH norm=«ءيارديتنامجارت», 10.9s NO_MATCH norm=«ءياردفيتنامطبيارات», 17.7s NO_MATCH norm=«ياردرفيتنامطبيارادت», 24.5s NO_MATCH norm=«ءياردرفيتنامطبيارادا», 31.3s NO_MATCH norm=«ياردرفيتنامطبيارادا»] utterances=[ءِيَاارَدَۦۦهُنَاامُجَاارَت, ءِييَاارَدَفِۦۦهُنَاامَطِبيَاارَاات, يَاارَدَرفِۦۦهُنَاامَطِبِيَاارَاادَت, ءِييَاارَدَرفِۦۦهُنَاامَطِبيَاارَاادَاا, يَاارَدَرفِۦۦهُنَاامَطِبيَاارَاادَاا]
+[CASE] R2-9_noise_only_snr5level_10s wav=round2_noise_only_snr5level_10s.wav dur=10.00s dictation=false
+  t=0.0s gateTrace frame=0 floor=4210 thresh=5683 rms=4210 IDLE
+  t=0.4s gateTrace frame=4 floor=4192 thresh=5660 rms=4508 IDLE
+  t=0.9s gateTrace frame=9 floor=4357 thresh=5882 rms=5093 IDLE
+  t=1.4s gateTrace frame=14 floor=4552 thresh=6146 rms=4793 IDLE
+  t=1.9s gateTrace frame=19 floor=4716 thresh=6366 rms=4367 IDLE
+  t=2.0s gateTrace frame=20 floor=4723 thresh=6376 rms=5099 IDLE
+  t=2.9s gateTrace frame=29 floor=4709 thresh=6358 rms=4485 IDLE
+  t=4.9s gateTrace frame=49 floor=4259 thresh=5750 rms=2514 IDLE
+[RESULT] R2-9_noise_only_snr5level_10s feed=0 (warmup=0 afterWarmup=0) idle=100 transcribeCalls=0 decodes=0 flushes=0 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=3588 threshEnd=4844 maxFloor=4762 maxThresh=6429
+[RESULT] R2-9_noise_only_snr5level_10s events=[] utterances=[]
+[CASE] R2-9x_noise_only_snr5level_12s wav=noise_only_snr5level.wav dur=12.00s dictation=false
+  t=0.0s gateTrace frame=0 floor=4211 thresh=5684 rms=4211 IDLE
+  t=0.4s gateTrace frame=4 floor=4193 thresh=5661 rms=4509 IDLE
+  t=0.9s gateTrace frame=9 floor=4358 thresh=5883 rms=5093 IDLE
+  t=1.4s gateTrace frame=14 floor=4553 thresh=6147 rms=4794 IDLE
+  t=1.9s gateTrace frame=19 floor=4716 thresh=6367 rms=4367 IDLE
+  t=2.0s gateTrace frame=20 floor=4724 thresh=6377 rms=5099 IDLE
+  t=2.9s gateTrace frame=29 floor=4710 thresh=6359 rms=4485 IDLE
+  t=4.9s gateTrace frame=49 floor=4260 thresh=5751 rms=2515 IDLE
+[RESULT] R2-9x_noise_only_snr5level_12s feed=0 (warmup=0 afterWarmup=0) idle=120 transcribeCalls=0 decodes=0 flushes=0 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=3501 threshEnd=4726 maxFloor=4763 maxThresh=6430
+[RESULT] R2-9x_noise_only_snr5level_12s events=[] utterances=[]
+[CASE] R2-10_dictation_clear wav=tts_dictation_clear.wav dur=7.88s dictation=true
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=1164 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.4s gateTrace frame=14 floor=1509 thresh=2038 rms=8255 FEED
+  t=1.9s gateTrace frame=19 floor=4040 thresh=5454 rms=5621 FEED
+  t=2.0s gateTrace frame=20 floor=3988 thresh=5384 rms=1444 IDLE
+  t=2.0s IDLE (feed ended) rms=1444 floor=3988 thresh=5384 mode=WAKE buffered=12800
+  t=2.4s FEED-START rms=7098 floor(before)=3919 thresh(before)=5291 mode=WAKE
+  t=2.5s IDLE (feed ended) rms=939 floor=3859 thresh=5210 mode=WAKE buffered=14400
+  t=2.6s FEED-START rms=5245 floor(before)=3859 thresh(before)=5210 mode=WAKE
+  t=2.8s IDLE (feed ended) rms=4282 floor=3868 thresh=5222 mode=WAKE buffered=17600
+  t=2.9s gateTrace frame=29 floor=3863 thresh=5216 rms=3647 IDLE
+  t=3.0s FEED-START rms=6947 floor(before)=3863 thresh(before)=5216 mode=WAKE
+  t=3.1s IDLE (feed ended) rms=2912 floor=3844 thresh=5190 mode=WAKE buffered=19200
+  t=4.1s DICTATION flush utterance=1.20s text=«ءَنَاارَاايُرُبرَ» stripped=«ءنااراايربر»
+  t=4.9s gateTrace frame=49 floor=2812 thresh=3797 rms=0 IDLE
+[RESULT] R2-10_dictation_clear feed=12 (warmup=8 afterWarmup=4) idle=67 transcribeCalls=1 decodes=4 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=1565 threshEnd=2113 maxFloor=4040 maxThresh=5454
+[RESULT] R2-10_dictation_clear events=[] utterances=[ءَنَاارَاايُرُبرَ || stripped: ءنااراايربر]
+[CASE] R2-10_dictation_noise_snr10 wav=tts_dictation_noise_snr10.wav dur=8.88s dictation=true
+  t=0.0s gateTrace frame=0 floor=2076 thresh=2802 rms=2076 IDLE
+  t=0.4s gateTrace frame=4 floor=2115 thresh=2856 rms=2189 IDLE
+  t=0.9s gateTrace frame=9 floor=2224 thresh=3002 rms=2477 IDLE
+  t=1.4s gateTrace frame=14 floor=2384 thresh=3219 rms=2881 IDLE
+  t=1.9s gateTrace frame=19 floor=2522 thresh=3405 rms=2719 IDLE
+  t=2.0s gateTrace frame=20 floor=2520 thresh=3402 rms=2419 IDLE
+  t=2.3s FEED-START rms=7176 floor(before)=2530 thresh(before)=3416 mode=WAKE
+  t=2.9s gateTrace frame=29 floor=2530 thresh=3416 rms=6078 FEED
+  t=3.0s IDLE (feed ended) rms=2709 floor=2533 thresh=3420 mode=WAKE buffered=11200
+  t=3.1s FEED-START rms=3425 floor(before)=2533 thresh(before)=3420 mode=WAKE
+  t=3.2s IDLE (feed ended) rms=2841 floor=2540 thresh=3429 mode=WAKE buffered=12800
+  t=3.3s FEED-START rms=4394 floor(before)=2540 thresh(before)=3429 mode=WAKE
+  t=3.5s IDLE (feed ended) rms=2264 floor=2534 thresh=3421 mode=WAKE buffered=16000
+  t=3.6s FEED-START rms=5735 floor(before)=2534 thresh(before)=3421 mode=WAKE
+  t=4.2s IDLE (feed ended) rms=2861 floor=2541 thresh=3430 mode=WAKE buffered=25600
+  t=4.4s FEED-START rms=4752 floor(before)=2535 thresh(before)=3422 mode=WAKE
+  t=4.5s IDLE (feed ended) rms=1682 floor=2518 thresh=3399 mode=WAKE buffered=27200
+  t=4.9s gateTrace frame=49 floor=2436 thresh=3289 rms=1449 IDLE
+  t=5.5s DICTATION flush utterance=1.70s text=«ءَنَاارَيسُۥۥربَككِرَهُ» stripped=«ءنااريسۥۥربككره»
+[RESULT] R2-10_dictation_noise_snr10 feed=17 (warmup=0 afterWarmup=17) idle=72 transcribeCalls=1 decodes=5 flushes=1 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=1931 threshEnd=2607 maxFloor=2541 maxThresh=3430
+[RESULT] R2-10_dictation_noise_snr10 events=[] utterances=[ءَنَاارَيسُۥۥربَككِرَهُ || stripped: ءنااريسۥۥربككره]
+[CASE] R2-11_batal_wake_cmd_sep25 wav=round2_batal_wake_cmd_sep25.wav dur=11.30s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=1026 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.2s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=1269 thresh=1714 rms=8052 FEED
+  t=1.7s IDLE (feed ended) rms=644 floor=2090 thresh=2822 mode=WAKE buffered=17600
+  t=1.8s FEED-START rms=3890 floor(before)=2090 thresh(before)=2822 mode=WAKE
+  t=1.9s gateTrace frame=19 floor=2126 thresh=2871 rms=1055 IDLE
+  t=1.9s IDLE (feed ended) rms=1055 floor=2126 thresh=2871 mode=WAKE buffered=19200
+  t=2.0s gateTrace frame=20 floor=2084 thresh=2814 rms=21 IDLE
+  t=2.5s FLUSH utterance=19200 samples (1.20s) decoded=«ءِيَاابَرَب» norm=«ءيابرب»
+  t=2.5s handleRecognized text=«ءِيَاابَرَب» norm=«ءيابرب» match=null allMatches=[] modeBefore=WAKE
+  t=2.5s -> no match, mode stays WAKE
+  t=2.9s gateTrace frame=29 floor=1738 thresh=2346 rms=0 IDLE
+  t=4.8s FEED-START rms=6677 floor(before)=1226 thresh(before)=1655 mode=WAKE
+  t=4.8s pre-roll buffered 9600 samples (0.60s)
+  t=4.9s gateTrace frame=49 floor=1209 thresh=1632 rms=353 IDLE
+  t=4.9s IDLE (feed ended) rms=353 floor=1209 thresh=1632 mode=WAKE buffered=11200
+  t=5.0s FEED-START rms=3891 floor(before)=1209 thresh(before)=1632 mode=WAKE
+  t=5.2s IDLE (feed ended) rms=1173 floor=1208 thresh=1631 mode=WAKE buffered=14400
+  t=5.3s FEED-START rms=5944 floor(before)=1208 thresh(before)=1631 mode=WAKE
+  t=6.1s IDLE (feed ended) rms=416 floor=1192 thresh=1610 mode=WAKE buffered=27200
+  t=6.7s FLUSH utterance=27200 samples (1.70s) decoded=«ءَرَفتَحَلكَاامِۦۦرَ» norm=«ءرفتحلكامير»
+  t=6.7s handleRecognized text=«ءَرَفتَحَلكَاامِۦۦرَ» norm=«ءرفتحلكامير» match=OPEN_CAMERA(كامير@6) allMatches=[OPEN_CAMERA(كامير@6)] modeBefore=WAKE
+  t=6.7s -> non-wake OPEN_CAMERA in WAKE mode, ignored
+[RESULT] R2-11_batal_wake_cmd_sep25 feed=17 (warmup=6 afterWarmup=11) idle=96 transcribeCalls=2 decodes=9 flushes=2 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=425 threshEnd=574 maxFloor=2270 maxThresh=3064
+[RESULT] R2-11_batal_wake_cmd_sep25 events=[2.5s NO_MATCH norm=«ءيابرب», 6.7s IGNORED non-wake OPEN_CAMERA in WAKE mode] utterances=[ءِيَاابَرَب, ءَرَفتَحَلكَاامِۦۦرَ]
+[CASE] R2-11x_tts_radar_wakecmd_gap wav=tts_wakecmd_gap_clear.wav dur=10.45s dictation=false
+  t=0.0s gateTrace frame=0 floor=0 thresh=400 rms=0 IDLE
+  t=0.4s gateTrace frame=4 floor=0 thresh=400 rms=0 IDLE
+  t=0.9s gateTrace frame=9 floor=0 thresh=400 rms=0 IDLE
+  t=1.2s FEED-START rms=637 floor(before)=0 thresh(before)=400 mode=WAKE
+  t=1.2s pre-roll buffered 9600 samples (0.60s)
+  t=1.4s gateTrace frame=14 floor=1182 thresh=1595 rms=8728 FEED
+  t=1.8s IDLE (feed ended) rms=2846 floor=2781 thresh=3755 mode=WAKE buffered=19200
+  t=1.9s gateTrace frame=19 floor=2864 thresh=3867 rms=3482 IDLE
+  t=2.0s gateTrace frame=20 floor=2816 thresh=3802 rms=482 IDLE
+  t=2.4s FLUSH utterance=19200 samples (1.20s) decoded=«ذَرَت» norm=«ذرت»
+  t=2.4s handleRecognized text=«ذَرَت» norm=«ذرت» match=null allMatches=[] modeBefore=WAKE
+  t=2.4s -> no match, mode stays WAKE
+  t=2.9s gateTrace frame=29 floor=2349 thresh=3171 rms=0 IDLE
+  t=3.9s FEED-START rms=5681 floor(before)=1958 thresh(before)=2644 mode=WAKE
+  t=3.9s pre-roll buffered 9600 samples (0.60s)
+  t=4.1s IDLE (feed ended) rms=165 floor=1922 thresh=2595 mode=WAKE buffered=12800
+  t=4.2s FEED-START rms=5261 floor(before)=1922 thresh(before)=2595 mode=WAKE
+  t=4.3s IDLE (feed ended) rms=1264 floor=1909 thresh=2577 mode=WAKE buffered=14400
+  t=4.4s FEED-START rms=3264 floor(before)=1909 thresh(before)=2577 mode=WAKE
+  t=4.6s IDLE (feed ended) rms=1487 floor=1901 thresh=2566 mode=WAKE buffered=17600
+  t=4.7s FEED-START rms=6668 floor(before)=1901 thresh(before)=2566 mode=WAKE
+  t=4.9s gateTrace frame=49 floor=1901 thresh=2566 rms=5518 FEED
+  t=5.2s IDLE (feed ended) rms=1851 floor=1900 thresh=2565 mode=WAKE buffered=25600
+  t=5.8s FLUSH utterance=25600 samples (1.60s) decoded=«ءَفَحَلكَاامِۦۦر» norm=«ءفحلكامير»
+  t=5.8s handleRecognized text=«ءَفَحَلكَاامِۦۦر» norm=«ءفحلكامير» match=OPEN_CAMERA(كامير@4) allMatches=[OPEN_CAMERA(كامير@4)] modeBefore=WAKE
+  t=5.8s -> non-wake OPEN_CAMERA in WAKE mode, ignored
+[RESULT] R2-11x_tts_radar_wakecmd_gap feed=16 (warmup=6 afterWarmup=10) idle=89 transcribeCalls=2 decodes=9 flushes=2 eofFlushes=0 droppedShort=0 wakeHits=0 dispatches=[] timeouts=0 finalMode=WAKE floorEnd=665 threshEnd=898 maxFloor=2864 maxThresh=3867
+[RESULT] R2-11x_tts_radar_wakecmd_gap events=[2.4s NO_MATCH norm=«ذرت», 5.8s IGNORED non-wake OPEN_CAMERA in WAKE mode] utterances=[ذَرَت, ءَفَحَلكَاامِۦۦر]
+
+===== ROUND2 SUMMARY =====
+R2-1_silence10                         feed=0   (warm=0,after=0) transcribe=0 decodes=0    flush=0(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=0 threshEnd=400 utterances=[]
+R2-2_batal_med_clear                   feed=6   (warm=6,after=0) transcribe=1 decodes=4    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=759 threshEnd=1024 utterances=[ءِيَاابَرَب]
+R2-2_batal_med_slow_clear              feed=7   (warm=6,after=1) transcribe=1 decodes=4    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=898 threshEnd=1213 utterances=[ءِييَاابَ]
+R2-2_batal_med_fast_clear              feed=5   (warm=5,after=0) transcribe=1 decodes=4    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=640 threshEnd=864 utterances=[ءِيَاابَطَط]
+R2-2_batal_low_clear                   feed=6   (warm=6,after=0) transcribe=1 decodes=4    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=687 threshEnd=928 utterances=[ءِيَاابَرَد]
+R2-2x_batal_repeat_clear               feed=11  (warm=7,after=4) transcribe=1 decodes=5    flush=1(eof=0,drop=0) wake=1 dispatch=[] timeout=0 finalMode=COMMAND floorEnd=968 threshEnd=1307 utterances=[يَاابَرَيَاابَت]
+R2-3_batal_med_noise_snr10             feed=5   (warm=0,after=5) transcribe=1 decodes=4    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=1757 threshEnd=2373 utterances=[ءِيَاابَلَب]
+R2-3_batal_med_noise_snr5              feed=4   (warm=0,after=4) transcribe=1 decodes=3    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=3131 threshEnd=4227 utterances=[ءِذَاابَ]
+R2-3x_batal_repeat_noise_snr10         feed=12  (warm=0,after=12) transcribe=1 decodes=5    flush=1(eof=0,drop=0) wake=1 dispatch=[] timeout=0 finalMode=COMMAND floorEnd=1750 threshEnd=2362 utterances=[ءِيَاابَطَرَيَاابَرَ]
+R2-3x_batal_repeat_noise_snr5          feed=9   (warm=0,after=9) transcribe=1 decodes=4    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=3122 threshEnd=4215 utterances=[يَاابَرَيَاابَط]
+R2-4_user_wake_clear                   feed=11  (warm=10,after=1) transcribe=1 decodes=5    flush=1(eof=0,drop=0) wake=1 dispatch=[] timeout=0 finalMode=COMMAND floorEnd=1622 threshEnd=2190 utterances=[يَاارَاادَاارِيَاا]
+R2-4_user_wake_noise_snr10             feed=14  (warm=0,after=14) transcribe=1 decodes=5    flush=1(eof=0,drop=0) wake=1 dispatch=[] timeout=0 finalMode=COMMAND floorEnd=2134 threshEnd=2882 utterances=[يَاارَاادَاارِيَاارَدَاا]
+R2-4_user_wake_noise_snr5              feed=12  (warm=0,after=12) transcribe=1 decodes=5    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=3761 threshEnd=5078 utterances=[ءِلَاارَاادَاارِيَاارَت]
+R2-4x_user_wakecmd_clear               feed=19  (warm=8,after=11) transcribe=1 decodes=6    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=1399 threshEnd=1888 utterances=[ءِيَاارَدَۦۦهُنَاامُجَاارَت]
+R2-4x_user_wakecmd_noise_snr10         feed=20  (warm=0,after=20) transcribe=1 decodes=7    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=2350 threshEnd=3173 utterances=[ءِلَاارَدَرِهُنَاامُبيَاارَت]
+R2-5_batal_cmd_onebreath               feed=10  (warm=7,after=3) transcribe=1 decodes=5    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=1088 threshEnd=1469 utterances=[يَاابَرَرَءَحيَااء]
+R2-5_batal_gap_cmd                     feed=17  (warm=6,after=11) transcribe=2 decodes=9    flush=2(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=516 threshEnd=697 utterances=[ءِيَاابَرَب, ءَرَفتَحَلكَاامِۦۦرَ]
+R2-6_tts_nonwake                       feed=27  (warm=7,after=20) transcribe=1 decodes=8    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=984 threshEnd=1328 utterances=[لجَووُلوَننَاارِدَلِوَاانَاانَتُۥۥضَ]
+R2-6_user_nonwake                      feed=19  (warm=9,after=10) transcribe=1 decodes=6    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=1327 threshEnd=1791 utterances=[لجَوولوَليَومِحَللُم]
+R2-7_user_wake_silence_wake            feed=25  (warm=10,after=15) transcribe=2 decodes=10   flush=2(eof=0,drop=0) wake=2 dispatch=[] timeout=0 finalMode=COMMAND floorEnd=485 threshEnd=655 utterances=[يَاارَاادَاارِيَاا, يَاارَاادَاارِيَاارَدَاا]
+R2-7_batal_wake_silence11_wake         feed=13  (warm=6,after=7) transcribe=2 decodes=8    flush=2(eof=0,drop=0) wake=1 dispatch=[] timeout=0 finalMode=COMMAND floorEnd=78 threshEnd=400 utterances=[ءِيَاابَرَب, ءِيَاابَطَل]
+R2-7x_tts_radar_wake_silence11_wake    feed=15  (warm=6,after=9) transcribe=2 decodes=8    flush=2(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=102 threshEnd=400 utterances=[ذَرَت, ذَرَدَ]
+R2-8_batal_repeat5                     feed=36  (warm=6,after=30) transcribe=5 decodes=20   flush=5(eof=0,drop=0) wake=4 dispatch=[] timeout=0 finalMode=COMMAND floorEnd=14 threshEnd=400 utterances=[ءِيَاابَرَب, ءِيَاابَطَل, ءِيَاابَطَل, ءِيَاابَطَل, ءِييَاابَطَل]
+R2-8x_user_repeat5                     feed=122 (warm=8,after=114) transcribe=5 decodes=38   flush=5(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=77 threshEnd=400 utterances=[ءِيَاارَدَۦۦهُنَاامُجَاارَت, ءِييَاارَدَفِۦۦهُنَاامَطِبيَاارَاات, يَاارَدَرفِۦۦهُنَاامَطِبِيَاارَاادَت, ءِييَاارَدَرفِۦۦهُنَاامَطِبيَاارَاادَاا, يَاارَدَرفِۦۦهُنَاامَطِبيَاارَاادَاا]
+R2-9_noise_only_snr5level_10s          feed=0   (warm=0,after=0) transcribe=0 decodes=0    flush=0(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=3588 threshEnd=4844 utterances=[]
+R2-9x_noise_only_snr5level_12s         feed=0   (warm=0,after=0) transcribe=0 decodes=0    flush=0(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=3501 threshEnd=4726 utterances=[]
+R2-10_dictation_clear                  feed=12  (warm=8,after=4) transcribe=1 decodes=4    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=1565 threshEnd=2113 utterances=[ءَنَاارَاايُرُبرَ || stripped: ءنااراايربر]
+R2-10_dictation_noise_snr10            feed=17  (warm=0,after=17) transcribe=1 decodes=5    flush=1(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=1931 threshEnd=2607 utterances=[ءَنَاارَيسُۥۥربَككِرَهُ || stripped: ءنااريسۥۥربككره]
+R2-11_batal_wake_cmd_sep25             feed=17  (warm=6,after=11) transcribe=2 decodes=9    flush=2(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=425 threshEnd=574 utterances=[ءِيَاابَرَب, ءَرَفتَحَلكَاامِۦۦرَ]
+R2-11x_tts_radar_wakecmd_gap           feed=16  (warm=6,after=10) transcribe=2 decodes=9    flush=2(eof=0,drop=0) wake=0 dispatch=[] timeout=0 finalMode=WAKE floorEnd=665 threshEnd=898 utterances=[ذَرَت, ءَفَحَلكَاامِۦۦر]
