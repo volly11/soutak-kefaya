@@ -1,0 +1,17 @@
+back partial=ارجعللخلف cum(replace)=ارجعلخلف -> ACTION:BACK kind=phrase score=0.950 early=True gate=0
+back partial=ءرجعللخمف cum(replace)=ءرجعلخمف -> ACTION:BACK kind=phrase score=0.950 early=True gate=1
+back DISPATCH ACTION:BACK via=early-gate expect=ACTION:BACK OK
+back NEG-CONTROL append cum=ارجعلخلفءرجعلخمف -> None kind=none score=0.303 phrase=('ACTION:CALL_ANSWER', 0.067, 0.5, 'ردعليالمكالمت')
+close partial=قفلعليكبرس cum(replace)=قفلعليكبرس -> CLOSE:com.ali.aliexpresshd kind=close score=0.711 early=True gate=0
+close partial=تجااهزقفلعليكبرس cum(replace)=تجاتزقفلعليكبرس -> CLOSE:com.ali.aliexpresshd kind=close score=0.711 early=True gate=1
+close DISPATCH CLOSE:com.ali.aliexpresshd via=early-gate expect=CLOSE:com.ali.aliexpresshd OK
+close NEG-CONTROL append cum=قفلعليكبرستجاتزقفلعليكبرس -> CLOSE:com.ali.aliexpresshd kind=close score=0.711 phrase=None
+hangup-trap partial=اقفلتاعليكسبريس cum(replace)=اقفلتاعليكسبريس -> CLOSE:com.ali.aliexpresshd kind=close score=0.883 early=True gate=0
+hangup-trap DISPATCH CLOSE:com.ali.aliexpresshd via=pollPending#2 expect=CLOSE:com.ali.aliexpresshd OK
+hangup-trap NEG-CONTROL append cum=اقفلتاعليكسبريس -> CLOSE:com.ali.aliexpresshd kind=close score=0.883 phrase=('ACTION:RECENTS', 0.209, 0.7, 'التطبيقاليقبلت')
+hangup-real partial=اقفلها cum(replace)=اقفلتا -> ACTION:CALL_HANGUP kind=call score=1.000 early=True gate=0
+hangup-real DISPATCH ACTION:CALL_HANGUP via=flush expect=ACTION:CALL_HANGUP OK
+hangup-real NEG-CONTROL append cum=اقفلتا -> ACTION:CALL_HANGUP kind=call score=1.000 phrase=('ACTION:CALL_HANGUP', 1.0, 1.0, 'اقفلتا')
+hangup-real2 partial=ءقفلتا cum(replace)=ءقفلتا -> ACTION:CALL_HANGUP kind=call score=0.960 early=True gate=0
+hangup-real2 DISPATCH ACTION:CALL_HANGUP via=flush expect=ACTION:CALL_HANGUP OK
+hangup-real2 NEG-CONTROL append cum=ءقفلتا -> ACTION:CALL_HANGUP kind=call score=0.960 phrase=('ACTION:CALL_HANGUP', 0.96, 1.0, 'ءقفلتا')

@@ -1,0 +1,11 @@
+APK soutak-kefaya-1.0.10-release.apk
+dexes=['classes.dex'] defined=4799 referenced=5760
+unresolved_nonframework=3
+  UNRESOLVED Lorg/xmlpull/v1/XmlPullParser;
+  UNRESOLVED Lorg/xmlpull/v1/XmlPullParserException;
+  UNRESOLVED Lorg/xmlpull/v1/XmlSerializer;
+malformed_Ljava_types=0 []
+method_refs_to_defined_checked=36331 bad_methods=0
+field_refs_to_defined_checked=13837 bad_fields=0
+duplicates=0 defpackage=0 moonshine=0
+CLOSURE110 PASS
