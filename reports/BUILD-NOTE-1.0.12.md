@@ -93,8 +93,9 @@ Teachings preserved (no DB/schema change; update over 1.0.11).
   (ID `1wnUa3n_s7804mj3CUowYf71C0n7K2Tql`, size + MD5 readback verified;
   no approval card appeared)
 - GitHub: https://github.com/volly11/soutak-kefaya/releases/tag/v1.0.12
-  (commit `COMMIT_SHA` via clone: fix112/ + source-1.0.12/ changed
-  files + reports/; release APK asset verified via gh)
+  (commit `a487159` via clone: fix112/ + source-1.0.12/ changed
+  files + reports/; release APK asset 102,228,957 B verified via gh,
+  sha256 `a42f2847545658aeb05934f4c0dae4dfbe8ebfe08f7cdeb72b2d9183d29ca2aa`)
 - Size: 102,228,957 B (~102 MB full, model in APK — download on Wi-Fi)
 - MD5: `5c76c240f75f6251c6346fff46da2afa`
 - vc13 / vn1.0.12, package `com.ousha.voiceaccess`, arm64-v8a only
